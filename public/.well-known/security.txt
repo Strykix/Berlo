@@ -1,0 +1,5 @@
+# Signaler une faille de sécurité sur berlo.fr
+Contact: mailto:loic@berlo.fr
+Expires: 2027-12-11T00:00:00.000Z
+Preferred-Languages: fr, en
+Canonical: https://berlo.fr/.well-known/security.txt

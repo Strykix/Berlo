@@ -36,6 +36,11 @@ export default function Footer() {
             <li><Link href="/#offres" className="hover:text-white">Offres</Link></li>
             <li><Link href="/#faq" className="hover:text-white">Questions fréquentes</Link></li>
             <li><Link href="/#contact" className="hover:text-white">Contact</Link></li>
+            <li>
+              <a href={site.profiles.linkedin} className="hover:text-white" target="_blank" rel="noopener me">
+                LinkedIn<span className="sr-only"> (nouvelle fenêtre)</span>
+              </a>
+            </li>
             <li><Link href="/mentions-legales" className="hover:text-white">Mentions légales</Link></li>
             <li><Link href="/politique-de-confidentialite" className="hover:text-white">Confidentialité</Link></li>
             <li><Link href="/politique-cookies" className="hover:text-white">Cookies</Link></li>

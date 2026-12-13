@@ -165,7 +165,7 @@ function PillarHead({ i }: { i: number }) {
   return (
     <Reveal className="mb-1">
       <p className="font-mono text-xs text-dim">0{i + 1}</p>
-      <p className={`${p.gradient} gt text-[34px] font-semibold leading-tight tracking-[-0.04em]`}>{p.label}</p>
+      <p className={`${p.gradient} gt gt-accent text-[34px] font-semibold leading-tight tracking-[-0.04em]`}>{p.label}</p>
       <p className="mt-1 text-[15px] text-muted">{p.text}</p>
     </Reveal>
   );

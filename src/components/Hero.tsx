@@ -126,7 +126,7 @@ export default function Hero() {
             <p className="eyebrow mb-6">La méthode en trois mots</p>
             <p className="text-[clamp(44px,10vw,132px)] font-semibold leading-[0.95] tracking-[-0.05em]">
               {triple.map((t, i) => (
-                <span key={t} ref={(el) => { words.current[i] = el; }} className={`${grads[i]} gt block will-change-transform`}>
+                <span key={t} ref={(el) => { words.current[i] = el; }} className={`${grads[i]} gt gt-accent block will-change-transform`}>
                   {t}
                 </span>
               ))}

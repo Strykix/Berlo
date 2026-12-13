@@ -49,6 +49,9 @@ body {
 .g-2 { background: linear-gradient(90deg, #7928ca, #ff0080); }
 .g-3 { background: linear-gradient(90deg, #ff4d4d, #f9cb28); }
 .gt { -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* Texte en dégradé avec interligne serré : le fond est découpé à la boîte du texte, ce qui coupait
+   les accents des majuscules (le « Ê » de « Être »). On agrandit la boîte vers le haut sans rien déplacer. */
+.gt-accent { padding-top: .2em; margin-top: -.2em; }
 
 /* Grille de fond et croix aux coins */
 .grid-bg {

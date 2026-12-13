@@ -34,6 +34,7 @@ export function GET() {
     `- E-mail : ${site.contact.email}`,
     `- Téléphone : ${site.contact.phone}`,
     `- Formulaire : ${site.url}/#contact`,
+    `- LinkedIn (${site.name}) : ${site.profiles.linkedin}`,
     `- LinkedIn (${site.founder}) : ${site.profiles.founderLinkedin}`,
     "",
   ].join("\n");

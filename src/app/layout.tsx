@@ -88,8 +88,9 @@ const jsonLd = {
         areaServed: ["FR", "US"],
         availableLanguage: ["fr", "en"],
       },
-      // sameAs de l'organisation : à ajouter avec les profils de Berlo qui existent vraiment (page LinkedIn Berlo, Malt, fiche Google…).
-      // Le profil LinkedIn personnel est relié au fondateur ci-dessus.
+      // Profils de l'entreprise elle-même (le profil LinkedIn personnel est relié au fondateur ci-dessus).
+      // À compléter avec les autres profils réels de Berlo (fiche Google, Malt…).
+      sameAs: [site.profiles.linkedin],
     },
     {
       "@type": "WebSite",

@@ -1,26 +1,20 @@
 import Link from "next/link";
+import Relief from "./Relief";
+import { cubeFaces, pileCards } from "@/lib/relief";
 
-/** Formats d'un pack vidéo motion 3D : carré (fil) et 16:9, animés en CSS 3D. */
+/** Formats d'un pack vidéo motion 3D : carré (fil) et 16:9, animés en CSS 3D (en WebGL sur PC Windows, voir Relief). */
 
 function Cube() {
-  const faces = [
-    { t: "rotateY(0deg)", c: "from-[#7928ca] to-[#ff0080]" },
-    { t: "rotateY(90deg)", c: "from-[#007cf0] to-[#00dfd8]" },
-    { t: "rotateY(180deg)", c: "from-[#ff4d4d] to-[#f9cb28]" },
-    { t: "rotateY(-90deg)", c: "from-[#00dfd8] to-[#7928ca]" },
-    { t: "rotateX(90deg)", c: "from-[#ff0080] to-[#f9cb28]" },
-    { t: "rotateX(-90deg)", c: "from-[#007cf0] to-[#7928ca]" },
-  ];
   return (
-    <div className="[perspective:600px]">
-      <div className="relative size-20 [transform-style:preserve-3d] sm:size-24" style={{ animation: "spin3d 9s linear infinite" }}>
-        {faces.map((f, i) => (
+    <div data-relief-persp className="[perspective:600px]">
+      <div data-relief-box className="relative size-20 [transform-style:preserve-3d] sm:size-24" style={{ animation: "spin3d 9s linear infinite" }}>
+        {cubeFaces.map((f, i) => (
           <div
             key={i}
             className={`absolute inset-0 grid place-items-center rounded-xl border border-white/30 bg-gradient-to-br ${f.c} text-sm font-bold text-white/95 [backface-visibility:hidden]`}
-            style={{ transform: `${f.t} translateZ(var(--half))` }}
+            style={{ transform: `rotate${f.axis}(${f.deg}deg) translateZ(var(--half))` }}
           >
-            {i === 0 ? "LOGO" : ""}
+            {f.label}
           </div>
         ))}
       </div>
@@ -57,24 +51,28 @@ export default function MotionPacks() {
         <Frame ratio="aspect-square" label="Fil Instagram · 1:1">
           <div className="absolute inset-0 grid place-items-center [--half:2.5rem] sm:[--half:3rem]">
             <div aria-hidden className="absolute size-40 rounded-full bg-[radial-gradient(closest-side,rgba(121,40,202,.55),transparent)] blur-xl" />
-            <Cube />
+            <Relief scene="cube">
+              <Cube />
+            </Relief>
           </div>
         </Frame>
         <Frame ratio="aspect-video" label="YouTube, LinkedIn, site · 16:9">
-          <div className="absolute inset-0 flex items-center gap-4 px-[7%] [perspective:900px]">
-            <div className="relative h-[62%] w-[46%] shrink-0 [transform-style:preserve-3d]" style={{ animation: "tilt 6s ease-in-out infinite" }}>
-              {[0, 1, 2].map((i) => (
-                <div
-                  key={i}
-                  className="absolute inset-0 rounded-xl border border-white/20"
-                  style={{
-                    transform: `translateZ(${i * -26}px) translateX(${i * 12}px) translateY(${i * -8}px)`,
-                    background: i === 0 ? "linear-gradient(135deg,#ff4d4d,#f9cb28)" : i === 1 ? "linear-gradient(135deg,#7928ca,#ff0080)" : "linear-gradient(135deg,#007cf0,#00dfd8)",
-                    opacity: 1 - i * 0.25,
-                  }}
-                />
-              ))}
-            </div>
+          <div data-relief-persp className="absolute inset-0 flex items-center gap-4 px-[7%] [perspective:900px]">
+            <Relief scene="pile">
+              <div data-relief-box className="relative h-[62%] w-[46%] shrink-0 [transform-style:preserve-3d]" style={{ animation: "tilt 6s ease-in-out infinite" }}>
+                {pileCards.map((c, i) => (
+                  <div
+                    key={i}
+                    className="absolute inset-0 rounded-xl border border-white/20"
+                    style={{
+                      transform: `translateZ(${i * -26}px) translateX(${i * 12}px) translateY(${i * -8}px)`,
+                      background: `linear-gradient(135deg,${c.from},${c.to})`,
+                      opacity: 1 - i * 0.25,
+                    }}
+                  />
+                ))}
+              </div>
+            </Relief>
             <div className="min-w-0">
               <p className="font-mono text-[10px] uppercase tracking-wider text-white/60">Offre de lancement</p>
               <p className="mt-1 text-[clamp(16px,2.2vw,26px)] font-semibold leading-[1.05] tracking-tight">

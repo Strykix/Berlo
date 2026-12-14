@@ -1,6 +1,8 @@
 import Link from "next/link";
 import Reveal from "./Reveal";
+import Relief from "./Relief";
 import { pillars } from "@/lib/site";
+import { formatTiles } from "@/lib/relief";
 
 function Card({
   href,
@@ -76,17 +78,15 @@ export default function System() {
           </div>
         </Card>
         <Card grow href="/services/packs-video-motion-3d" kicker="Vidéo & motion" title="Packs vidéo motion 3D" text="Votre logo, vos offres et vos produits animés en 3D, aux formats Reels, TikTok, stories et YouTube." delay={80}>
-          <div className="absolute inset-0 flex items-center justify-center gap-3 [perspective:700px]">
-            {[
-              { r: "aspect-[9/16] w-[17%]", g: "from-[#7928ca] to-[#ff0080]", l: "9:16", d: "0s" },
-              { r: "aspect-square w-[26%]", g: "from-[#007cf0] to-[#00dfd8]", l: "1:1", d: ".4s" },
-              { r: "aspect-video w-[38%]", g: "from-[#ff4d4d] to-[#f9cb28]", l: "16:9", d: ".8s" },
-            ].map((f) => (
-              <div key={f.l} className={`${f.r} relative grid place-items-center rounded-lg bg-gradient-to-br ${f.g} shadow-[0_20px_50px_-20px_rgba(0,0,0,.9)]`} style={{ animation: `tilt 5s ease-in-out ${f.d} infinite` }}>
-                <span className="font-mono text-[10px] font-semibold text-white/90">{f.l}</span>
-              </div>
-            ))}
-          </div>
+          <Relief scene="formats">
+            <div data-relief-persp className="absolute inset-0 flex items-center justify-center gap-3 [perspective:700px]">
+              {formatTiles.map((f) => (
+                <div key={f.l} data-relief-box className={`${f.r} relative grid place-items-center rounded-lg bg-gradient-to-br ${f.g} shadow-[0_20px_50px_-20px_rgba(0,0,0,.9)]`} style={{ animation: `tilt 5s ease-in-out ${f.d}s infinite` }}>
+                  <span className="font-mono text-[10px] font-semibold text-white/90">{f.l}</span>
+                </div>
+              ))}
+            </div>
+          </Relief>
         </Card>
       </div>
 

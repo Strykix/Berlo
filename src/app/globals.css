@@ -107,6 +107,10 @@ body {
 .marquee { display: flex; width: max-content; animation: marquee 40s linear infinite; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .marquee, [style*="spin3d"], [style*="tilt"] { animation: none !important; } }
+
+/* Scènes 3D redessinées en WebGL (PC Windows, voir Relief.tsx) : la version CSS reste en place, invisible et immobile. */
+[data-relief="gl"] { visibility: hidden; }
+[data-relief="gl"] * { animation: none !important; }
 /* Mouvement réduit demandé par le système : toutes les animations et transitions restantes sont coupées. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }

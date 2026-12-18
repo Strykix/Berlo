@@ -14,7 +14,7 @@ import JsonLd from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: { absolute: `Création de sites 3D, SEO et GEO pour PME · ${site.name}` },
+  title: { absolute: `${site.name} · Création de sites 3D, SEO et GEO · ${site.founder}` },
   description:
     "Sites vitrines 3D sur mesure, référencement Google et IA, Google Ads et vidéos motion 3D pour PME et indépendants. Site livré en 7 à 14 jours.",
   path: "/",

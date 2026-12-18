@@ -60,7 +60,7 @@ const jsonLd = {
         { "@type": "Country", name: "France" },
         { "@type": "Country", name: "United States" },
       ],
-      founder: { "@type": "Person", name: site.founder, sameAs: [site.profiles.founderLinkedin] },
+      founder: { "@id": `${site.url}/#loic` },
       knowsAbout: [
         "Création de site web",
         "Site web 3D",
@@ -91,6 +91,18 @@ const jsonLd = {
       // Profils de l'entreprise elle-même (le profil LinkedIn personnel est relié au fondateur ci-dessus).
       // À compléter avec les autres profils réels de Berlo (fiche Google, Malt…).
       sameAs: [site.profiles.linkedin],
+    },
+    {
+      // Le fondateur, présenté dans la section « Qui est derrière » de l'accueil : relie les recherches
+      // sur son nom au site, à Berlo et à ses profils publics.
+      "@type": "Person",
+      "@id": `${site.url}/#loic`,
+      name: site.founder,
+      url: `${site.url}/#loic`,
+      jobTitle: `Fondateur de ${site.name}`,
+      worksFor: { "@id": `${site.url}/#studio` },
+      knowsLanguage: ["fr", "en"],
+      sameAs: [site.profiles.founderLinkedin, site.profiles.founderX],
     },
     {
       "@type": "WebSite",

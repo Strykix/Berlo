@@ -25,6 +25,7 @@ export const site = {
   // Profils publics reliés au site (données structurées et llms.txt). N'ajouter que des profils réels et tenus à jour.
   profiles: {
     founderLinkedin: "https://www.linkedin.com/in/loic-berger/",
+    founderX: "https://x.com/Strykix",
     linkedin: "https://www.linkedin.com/company/berlo-studio/",
   },
 } as const;

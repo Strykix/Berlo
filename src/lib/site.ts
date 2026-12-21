@@ -27,6 +27,23 @@ export const site = {
     founderLinkedin: "https://www.linkedin.com/in/loic-berger/",
     founderX: "https://x.com/Strykix",
     linkedin: "https://www.linkedin.com/company/berlo-studio/",
+    // Autres profils de Berlo et du fondateur, vérifiés publics le 21/12/2026 (données structurées sameAs).
+    // Pas encore ici, car pas encore publics ou en validation : Malt, fiche Google, Bing Places, Clutch,
+    // GoodFirms, La Fabrique du Net, DesignRush, Instagram.
+    studioOther: [
+      "https://www.sortlist.fr/agency/berlo",
+      "https://www.crunchbase.com/organization/berlo",
+      "https://www.youtube.com/@berlofr",
+      "https://www.facebook.com/profile.php?id=61597699238810",
+      "https://www.tiktok.com/@berlofr",
+    ],
+    founderOther: [
+      "https://www.behance.net/locberger2",
+      "https://dribbble.com/strykix",
+      "https://github.com/Strykix",
+      "https://peerlist.io/loicberger",
+      "https://www.pinterest.com/lbloicberger/",
+    ],
   },
 } as const;
 

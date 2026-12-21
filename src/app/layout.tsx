@@ -89,8 +89,7 @@ const jsonLd = {
         availableLanguage: ["fr", "en"],
       },
       // Profils de l'entreprise elle-même (le profil LinkedIn personnel est relié au fondateur ci-dessus).
-      // À compléter avec les autres profils réels de Berlo (fiche Google, Malt…).
-      sameAs: [site.profiles.linkedin],
+      sameAs: [site.profiles.linkedin, ...site.profiles.studioOther],
     },
     {
       // Le fondateur, présenté dans la section « Qui est derrière » de l'accueil : relie les recherches
@@ -103,7 +102,7 @@ const jsonLd = {
       jobTitle: `Fondateur de ${site.name}`,
       worksFor: { "@id": `${site.url}/#studio` },
       knowsLanguage: ["fr", "en"],
-      sameAs: [site.profiles.founderLinkedin, site.profiles.founderX],
+      sameAs: [site.profiles.founderLinkedin, site.profiles.founderX, ...site.profiles.founderOther],
     },
     {
       "@type": "WebSite",

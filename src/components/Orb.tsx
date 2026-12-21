@@ -168,173 +168,208 @@ export default function Orb() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const small = window.innerWidth < 768;
 
-    let renderer: THREE.WebGLRenderer | null = null;
-    try {
-      renderer = new THREE.WebGLRenderer({ canvas, antialias: !small, alpha: true, powerPreference: "high-performance" });
-    } catch {
-      canvas.style.display = "none";
-      return;
-    }
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
-    camera.position.set(0, 0, 7);
-    const halfH = Math.tan(THREE.MathUtils.degToRad(16)) * 7;
-
-    const uniforms = {
-      uTime: { value: 0 },
-      uMorph: { value: 0 },
-      uVel: { value: 0 },
-      uHue: { value: 0 },
-      uFade: { value: 1 },
-    };
-    const geo = new THREE.IcosahedronGeometry(1, small ? 28 : 56);
-    const mat = new THREE.ShaderMaterial({ vertexShader: vert, fragmentShader: frag, uniforms });
-    const group = new THREE.Group();
-    group.add(new THREE.Mesh(geo, mat));
-    scene.add(group);
-
-    // Poussière d'étoiles
-    const N = small ? 700 : 1600;
-    const pos = new Float32Array(N * 3);
-    const seed = new Float32Array(N);
-    for (let i = 0; i < N; i++) {
-      const r = 2.2 + Math.random() * 5.5;
-      const th = Math.random() * Math.PI * 2;
-      const ph = Math.acos(2 * Math.random() - 1);
-      pos[i * 3] = r * Math.sin(ph) * Math.cos(th);
-      pos[i * 3 + 1] = r * Math.cos(ph) * 0.6;
-      pos[i * 3 + 2] = r * Math.sin(ph) * Math.sin(th);
-      seed[i] = Math.random();
-    }
-    const pGeo = new THREE.BufferGeometry();
-    pGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-    pGeo.setAttribute("aSeed", new THREE.BufferAttribute(seed, 1));
-    const pUniforms = { uTime: uniforms.uTime, uPx: { value: 22 } };
-    const pMat = new THREE.ShaderMaterial({
-      vertexShader: pVert,
-      fragmentShader: pFrag,
-      uniforms: pUniforms,
-      transparent: true,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending,
-    });
-    const stars = new THREE.Points(pGeo, pMat);
-    scene.add(stars);
-
-    let w = 0;
-    let h = 0;
-    const resize = () => {
-      w = window.innerWidth;
-      h = window.innerHeight;
-      const dpr = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 1.75);
-      renderer!.setPixelRatio(dpr);
-      renderer!.setSize(w, h, false);
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      pUniforms.uPx.value = 22 * dpr * (h / 900);
-    };
-    resize();
-    window.addEventListener("resize", resize);
-
-    const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
-    const onMove = (e: PointerEvent) => {
-      mouse.tx = (e.clientX / window.innerWidth) * 2 - 1;
-      mouse.ty = (e.clientY / window.innerHeight) * 2 - 1;
-    };
-    window.addEventListener("pointermove", onMove, { passive: true });
-
-    /** Où doit être la boule pour la position de scroll actuelle ? */
-    const target = (): State => {
-      const wide = w > 900;
-      const mid = h / 2;
-      const hero = document.querySelector("[data-orb-hero]");
-      let start: State | null = null;
-      let startAt = -Infinity;
-      if (hero) {
-        const r = hero.getBoundingClientRect();
-        const total = r.height - h;
-        const p = total > 0 ? clamp(-r.top / total) : 0;
-        startAt = r.bottom - mid; // centre de l'écran quand le héros se libère
-        start = heroState(p, wide);
-        if (startAt > mid) return start;
+    // Sur téléphone, la sphère est allégée : maillage plus simple, résolution 1x, 30 images/s,
+    // et elle ne démarre qu'une fois la page chargée et le processeur libre, en fondu.
+    const start = (): (() => void) => {
+      let renderer: THREE.WebGLRenderer | null = null;
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: !small, alpha: true, powerPreference: small ? "low-power" : "high-performance" });
+      } catch {
+        canvas.style.display = "none";
+        return () => {};
       }
-      const pts: { at: number; st: State }[] = start ? [{ at: startAt, st: start }] : [];
-      document.querySelectorAll("[data-orb]").forEach((el) => {
-        const r = el.getBoundingClientRect();
-        pts.push({ at: r.top + Math.min(r.height, h) / 2, st: readState(el, wide) });
+      if (small) {
+        canvas.style.opacity = "0";
+        canvas.style.transition = "opacity 0.9s ease";
+        void getComputedStyle(canvas).opacity; // fixe l'état de départ pour que le fondu se joue
+      }
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+      camera.position.set(0, 0, 7);
+      const halfH = Math.tan(THREE.MathUtils.degToRad(16)) * 7;
+
+      const uniforms = {
+        uTime: { value: 0 },
+        uMorph: { value: 0 },
+        uVel: { value: 0 },
+        uHue: { value: 0 },
+        uFade: { value: 1 },
+      };
+      const geo = new THREE.IcosahedronGeometry(1, small ? 16 : 56);
+      const mat = new THREE.ShaderMaterial({ vertexShader: vert, fragmentShader: frag, uniforms });
+      const group = new THREE.Group();
+      group.add(new THREE.Mesh(geo, mat));
+      scene.add(group);
+
+      // Poussière d'étoiles
+      const N = small ? 700 : 1600;
+      const pos = new Float32Array(N * 3);
+      const seed = new Float32Array(N);
+      for (let i = 0; i < N; i++) {
+        const r = 2.2 + Math.random() * 5.5;
+        const th = Math.random() * Math.PI * 2;
+        const ph = Math.acos(2 * Math.random() - 1);
+        pos[i * 3] = r * Math.sin(ph) * Math.cos(th);
+        pos[i * 3 + 1] = r * Math.cos(ph) * 0.6;
+        pos[i * 3 + 2] = r * Math.sin(ph) * Math.sin(th);
+        seed[i] = Math.random();
+      }
+      const pGeo = new THREE.BufferGeometry();
+      pGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+      pGeo.setAttribute("aSeed", new THREE.BufferAttribute(seed, 1));
+      const pUniforms = { uTime: uniforms.uTime, uPx: { value: 22 } };
+      const pMat = new THREE.ShaderMaterial({
+        vertexShader: pVert,
+        fragmentShader: pFrag,
+        uniforms: pUniforms,
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
       });
-      if (!pts.length) return wide ? DEFAULT : { ...DEFAULT, x: 0.1, y: 0.4, f: 0.42 };
-      if (mid <= pts[0].at) return pts[0].st;
-      for (let i = 0; i < pts.length - 1; i++) {
-        const a = pts[i];
-        const b = pts[i + 1];
-        if (mid >= a.at && mid < b.at) return mixState(a.st, b.st, ease((mid - a.at) / Math.max(1, b.at - a.at)));
-      }
-      return pts[pts.length - 1].st;
-    };
+      const stars = new THREE.Points(pGeo, pMat);
+      scene.add(stars);
 
-    let raf = 0;
-    let last = performance.now();
-    let lastY = window.scrollY;
-    let vel = 0;
-    let spin = 0;
-    const cur: State = { ...target() };
-    const t0 = performance.now();
+      let w = 0;
+      let h = 0;
+      const resize = () => {
+        w = window.innerWidth;
+        h = window.innerHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 1.75);
+        renderer!.setPixelRatio(dpr);
+        renderer!.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        pUniforms.uPx.value = 22 * dpr * (h / 900);
+      };
+      resize();
+      window.addEventListener("resize", resize);
 
-    const frame = (now: number) => {
+      const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+      const onMove = (e: PointerEvent) => {
+        mouse.tx = (e.clientX / window.innerWidth) * 2 - 1;
+        mouse.ty = (e.clientY / window.innerHeight) * 2 - 1;
+      };
+      window.addEventListener("pointermove", onMove, { passive: true });
+
+      /** Où doit être la boule pour la position de scroll actuelle ? */
+      const target = (): State => {
+        const wide = w > 900;
+        const mid = h / 2;
+        const hero = document.querySelector("[data-orb-hero]");
+        let start: State | null = null;
+        let startAt = -Infinity;
+        if (hero) {
+          const r = hero.getBoundingClientRect();
+          const total = r.height - h;
+          const p = total > 0 ? clamp(-r.top / total) : 0;
+          startAt = r.bottom - mid; // centre de l'écran quand le héros se libère
+          start = heroState(p, wide);
+          if (startAt > mid) return start;
+        }
+        const pts: { at: number; st: State }[] = start ? [{ at: startAt, st: start }] : [];
+        document.querySelectorAll("[data-orb]").forEach((el) => {
+          const r = el.getBoundingClientRect();
+          pts.push({ at: r.top + Math.min(r.height, h) / 2, st: readState(el, wide) });
+        });
+        if (!pts.length) return wide ? DEFAULT : { ...DEFAULT, x: 0.1, y: 0.4, f: 0.42 };
+        if (mid <= pts[0].at) return pts[0].st;
+        for (let i = 0; i < pts.length - 1; i++) {
+          const a = pts[i];
+          const b = pts[i + 1];
+          if (mid >= a.at && mid < b.at) return mixState(a.st, b.st, ease((mid - a.at) / Math.max(1, b.at - a.at)));
+        }
+        return pts[pts.length - 1].st;
+      };
+
+      let raf = 0;
+      let last = performance.now();
+      let lastY = window.scrollY;
+      let vel = 0;
+      let spin = 0;
+      const cur: State = { ...target() };
+      const t0 = performance.now();
+
+      const frame = (now: number) => {
+        raf = requestAnimationFrame(frame);
+        if (document.hidden) return;
+        if (small && now - last < 30) return; // 30 images/s sur téléphone
+        const dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
+
+        const y = window.scrollY;
+        const dy = y - lastY;
+        lastY = y;
+        vel += (clamp(Math.abs(dy) / Math.max(dt, 0.001) / 2800) - vel) * Math.min(1, dt * 6);
+        spin += dy * 0.0016;
+
+        const tg = target();
+        const k = Math.min(1, dt * 3.2);
+        cur.x += (tg.x - cur.x) * k;
+        cur.y += (tg.y - cur.y) * k;
+        cur.s += (tg.s - cur.s) * k;
+        cur.m += (tg.m - cur.m) * k;
+        cur.f += (tg.f - cur.f) * k;
+        cur.h += (tg.h - cur.h) * k;
+
+        const time = reduce ? 0 : (now - t0) / 1000;
+        uniforms.uTime.value = time;
+        uniforms.uMorph.value = cur.m;
+        uniforms.uVel.value = reduce ? 0 : vel;
+        uniforms.uHue.value = cur.h;
+        uniforms.uFade.value = cur.f;
+
+        mouse.x += (mouse.tx - mouse.x) * Math.min(1, dt * 3);
+        mouse.y += (mouse.ty - mouse.y) * Math.min(1, dt * 3);
+
+        const wide = w > 900;
+        const halfW = halfH * camera.aspect;
+        group.position.x = cur.x * halfW;
+        group.position.y = cur.y * halfH;
+        group.scale.setScalar((wide ? 1.15 : w < 600 ? 0.74 : 0.86) * cur.s);
+        group.rotation.y = time * 0.12 + mouse.x * 0.5 + spin;
+        group.rotation.x = mouse.y * 0.3 + cur.m * 0.4;
+        stars.rotation.x = y * 0.00012;
+        renderer!.render(scene, camera);
+        if (small && canvas.style.opacity === "0") canvas.style.opacity = "1";
+      };
       raf = requestAnimationFrame(frame);
-      if (document.hidden) return;
-      const dt = Math.min(0.05, (now - last) / 1000);
-      last = now;
 
-      const y = window.scrollY;
-      const dy = y - lastY;
-      lastY = y;
-      vel += (clamp(Math.abs(dy) / Math.max(dt, 0.001) / 2800) - vel) * Math.min(1, dt * 6);
-      spin += dy * 0.0016;
-
-      const tg = target();
-      const k = Math.min(1, dt * 3.2);
-      cur.x += (tg.x - cur.x) * k;
-      cur.y += (tg.y - cur.y) * k;
-      cur.s += (tg.s - cur.s) * k;
-      cur.m += (tg.m - cur.m) * k;
-      cur.f += (tg.f - cur.f) * k;
-      cur.h += (tg.h - cur.h) * k;
-
-      const time = reduce ? 0 : (now - t0) / 1000;
-      uniforms.uTime.value = time;
-      uniforms.uMorph.value = cur.m;
-      uniforms.uVel.value = reduce ? 0 : vel;
-      uniforms.uHue.value = cur.h;
-      uniforms.uFade.value = cur.f;
-
-      mouse.x += (mouse.tx - mouse.x) * Math.min(1, dt * 3);
-      mouse.y += (mouse.ty - mouse.y) * Math.min(1, dt * 3);
-
-      const wide = w > 900;
-      const halfW = halfH * camera.aspect;
-      group.position.x = cur.x * halfW;
-      group.position.y = cur.y * halfH;
-      group.scale.setScalar((wide ? 1.15 : w < 600 ? 0.74 : 0.86) * cur.s);
-      group.rotation.y = time * 0.12 + mouse.x * 0.5 + spin;
-      group.rotation.x = mouse.y * 0.3 + cur.m * 0.4;
-      stars.rotation.x = y * 0.00012;
-      renderer!.render(scene, camera);
+      return () => {
+        cancelAnimationFrame(raf);
+        window.removeEventListener("resize", resize);
+        window.removeEventListener("pointermove", onMove);
+        geo.dispose();
+        mat.dispose();
+        pGeo.dispose();
+        pMat.dispose();
+        renderer?.dispose();
+        renderer?.forceContextLoss(); // rend le contexte WebGL au navigateur tout de suite
+      };
     };
-    raf = requestAnimationFrame(frame);
 
+    if (!small) return start();
+
+    let stop: (() => void) | null = null;
+    let cancelIdle = () => {};
+    const go = () => {
+      stop = start();
+    };
+    const schedule = () => {
+      if (typeof window.requestIdleCallback === "function") {
+        const id = window.requestIdleCallback(go, { timeout: 2500 });
+        cancelIdle = () => window.cancelIdleCallback(id);
+      } else {
+        const id = window.setTimeout(go, 1200);
+        cancelIdle = () => window.clearTimeout(id);
+      }
+    };
+    if (document.readyState === "complete") schedule();
+    else window.addEventListener("load", schedule, { once: true });
     return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("resize", resize);
-      window.removeEventListener("pointermove", onMove);
-      geo.dispose();
-      mat.dispose();
-      pGeo.dispose();
-      pMat.dispose();
-      renderer?.dispose();
-      renderer?.forceContextLoss(); // rend le contexte WebGL au navigateur tout de suite
+      window.removeEventListener("load", schedule);
+      cancelIdle();
+      stop?.();
     };
   }, []);
 

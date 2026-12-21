@@ -92,7 +92,6 @@ export default function Nav() {
               <li key={l.href}>
                 <Link href={l.href} onClick={() => setOpen(false)} className="flex items-center justify-between py-4 text-lg">
                   {l.label}
-                  <span className="text-dim">→</span>
                 </Link>
               </li>
             ))}

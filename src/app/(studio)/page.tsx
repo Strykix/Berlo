@@ -120,13 +120,9 @@ export default function Home() {
       <section id="systeme" className="relative py-24 sm:py-32" data-orb="0.62,0.35,0.55,0.35,0.8,0.15">
         <div className="wrap">
           <SectionHead
-            index="01"
-            kicker="Le système"
             title={
               <>
-                Trois objectifs.
-                <br />
-                <span className="text-muted">Un seul interlocuteur.</span>
+                Trois objectifs, un seul interlocuteur.
               </>
             }
             text="Un site seul ne suffit pas, une pub seule non plus. Je construis les trois briques qui font venir des clients, et je les fais travailler ensemble."
@@ -137,16 +133,11 @@ export default function Home() {
 
       {/* 02 Votre site en direct */}
       <section id="direct" className="relative overflow-hidden border-t border-white/10 py-24 sm:py-32" data-orb="0.7,-0.25,0.75,0.5,0.75,0.3">
-        <div aria-hidden className="pointer-events-none absolute left-1/2 top-0 h-[480px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(0,112,243,.22),transparent)] blur-3xl" />
         <div className="wrap relative">
           <SectionHead
-            index="02"
-            kicker="Votre site en direct"
             title={
               <>
-                Tapez votre nom.
-                <br />
-                <span className="g-1 gt">Regardez.</span>
+                Tapez votre nom, regardez le résultat.
               </>
             }
             text="En dix secondes, voyez votre futur site, votre place sur Google, votre nom dans la réponse d'un assistant IA et votre annonce. Les mêmes outils que ceux qui ont construit cette page."
@@ -160,7 +151,7 @@ export default function Home() {
       {/* 03 Avant / après */}
       <section id="comparatif" data-orb="0.68,0.3,0.5,0.2,0.7,0.45" className="border-t border-white/10 py-24 sm:py-32">
         <div className="wrap">
-          <SectionHead index="03" kicker="Ce qui change" title={<>Un site classique, ou un site <span className="g-3 gt">qui travaille</span>.</>} />
+          <SectionHead title="Un site classique, ou un site qui travaille." />
           <Reveal className="card overflow-hidden">
             <div className="grid grid-cols-[1fr_1fr] border-b border-white/10 text-sm sm:grid-cols-[200px_1fr_1fr]">
               <span className="hidden p-4 sm:block" />
@@ -192,13 +183,9 @@ export default function Home() {
       <section id="demos" data-orb="0.62,0.12,0.8,0.6,0.6,0.6" className="border-t border-white/10 py-24 sm:py-32">
         <div className="wrap">
           <SectionHead
-            index="04"
-            kicker="Démos"
             title={
               <>
-                Une direction artistique
-                <br />
-                <span className="text-muted">par métier, jamais un modèle.</span>
+                Une direction artistique par métier, jamais un modèle.
               </>
             }
             text="Clair ou sombre, chic ou énergique : chaque site part de votre clientèle. Quatre démos, dessinées ici en direct."
@@ -228,13 +215,9 @@ export default function Home() {
       <section id="experiences" data-orb="0.66,0.36,0.5,0.5,0.6,0.7" className="border-t border-white/10 py-24 sm:py-32">
         <div className="wrap">
           <SectionHead
-            index="05"
-            kicker="Expériences"
             title={
               <>
-                Des sites qu&apos;on visite,
-                <br />
-                <span className="g-3 gt">pas qu&apos;on lit.</span>
+                Des sites qu&apos;on visite, pas qu&apos;on lit.
               </>
             }
             text="Séquences cinématiques au scroll, scènes 3D, mini-jeux qui offrent une réduction : des expériences à l'image de votre marque, légères et utiles. Deux concepts imaginés pour vous, à ouvrir en plein écran."
@@ -245,16 +228,11 @@ export default function Home() {
 
       {/* 06 Studio */}
       <section id="studio" className="relative overflow-hidden border-t border-white/10 py-24 sm:py-32" data-orb="0.72,0.32,0.55,0.4,0.8,0.75">
-        <div aria-hidden className="pointer-events-none absolute -right-40 top-20 h-[520px] w-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(255,0,128,.18),transparent)] blur-3xl" />
         <div className="wrap relative">
           <SectionHead
-            index="06"
-            kicker="Vidéo motion 3D"
             title={
               <>
-                Des vidéos 3D
-                <br />
-                <span className="g-2 gt">qui arrêtent le scroll.</span>
+                Des vidéos 3D qui arrêtent le scroll.
               </>
             }
             text="Des packs de vidéos en motion design 3D pour votre entreprise : votre logo, vos offres et vos produits animés à vos couleurs, prêts à publier sur Instagram, TikTok, Facebook, LinkedIn et YouTube. Sans tournage, sans passer devant la caméra."
@@ -275,11 +253,8 @@ export default function Home() {
       <section id="loic" data-orb="0.55,0,0.8,0.3,0.75,0.9" className="border-t border-white/10 py-24 sm:py-32">
         <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-center">
           <Reveal>
-            <p className="eyebrow mb-5">Qui est derrière</p>
             <h2 className="text-[clamp(30px,4.4vw,50px)] font-semibold leading-[1.04] tracking-[-0.04em]">
-              Loïc Berger.
-              <br />
-              <span className="text-muted">Ingénieur avant d&apos;être créateur de sites.</span>
+              Loïc Berger, ingénieur avant d&apos;être créateur de sites.
             </h2>
             <p className="mt-6 max-w-[520px] text-[17px] leading-relaxed text-muted">
               J&apos;ai passé des années à concevoir des systèmes pour de très grandes entreprises. Aujourd&apos;hui, je mets ces outils au service des PME et des indépendants : un site qui impressionne, qui est trouvé, et qui fait appeler. Avec une seule personne au bout du fil.
@@ -307,7 +282,7 @@ export default function Home() {
       {/* 06 Méthode */}
       <section id="methode" data-orb="0.7,0.38,0.5,0.55,0.8,1.05" className="border-t border-white/10 py-24 sm:py-32">
         <div className="wrap">
-          <SectionHead index="07" kicker="Méthode" title={<>De l&apos;appel à vos premiers clients, <span className="text-muted">en cinq étapes.</span></>} />
+          <SectionHead title="De l'appel à vos premiers clients, en cinq étapes." />
           <ol className="relative grid gap-4 md:grid-cols-5">
             <span aria-hidden className="absolute left-0 right-0 top-[22px] hidden h-px bg-gradient-to-r from-[#007cf0] via-[#ff0080] to-[#f9cb28] opacity-50 md:block" />
             {steps.map((s, i) => (
@@ -326,13 +301,9 @@ export default function Home() {
       <section id="offres" data-orb="0,-0.28,1.05,0.7,0.75,1.2" className="border-t border-white/10 py-24 sm:py-32">
         <div className="wrap">
           <SectionHead
-            index="08"
-            kicker="Offres"
             title={
               <>
-                Choisissez votre point de départ.
-                <br />
-                <span className="text-muted">On grandit ensuite.</span>
+                Choisissez votre point de départ, on grandit ensuite.
               </>
             }
             text="Site à partir de 2 997 €, gestion du référencement à partir de 300 € par mois. Le tarif exact dépend de votre projet : il est annoncé après l'appel de 20 minutes, par écrit, sans surprise. Le nom de domaine est toujours à votre nom."
@@ -365,7 +336,7 @@ export default function Home() {
       {/* 08 FAQ */}
       <section id="faq" data-orb="-0.62,-0.35,0.6,0.3,0.7,1.35" className="border-t border-white/10 py-24 sm:py-32">
         <div className="wrap grid gap-10 lg:grid-cols-[1fr_1.4fr]">
-          <SectionHead index="09" kicker="Questions" title={<>Les questions qu&apos;on me pose <span className="text-muted">le plus.</span></>} />
+          <SectionHead title="Les questions qu'on me pose le plus." />
           <Reveal className="divide-y divide-white/10 border-y border-white/10">
             {faq.map((f) => (
               <details key={f.q} className="group py-1">
@@ -383,18 +354,12 @@ export default function Home() {
       {/* 09 Contact */}
       <section id="contact" className="relative overflow-hidden border-t border-white/10 py-24 sm:py-32" data-orb="0.5,0,0.95,0.85,0.85,1.5">
         <div aria-hidden className="grid-bg mask-radial pointer-events-none absolute inset-0 opacity-50" />
-        <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/3 h-[420px] w-[820px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(121,40,202,.25),transparent)] blur-3xl" />
         <div className="wrap relative grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:items-start">
           <Reveal>
-            <p className="eyebrow mb-5 flex items-center gap-3">
-              <span className="text-white">10</span>
-              <span className="h-px w-8 bg-white/20" />
-              Contact
-            </p>
             <h2 className="text-[clamp(36px,5.4vw,64px)] font-semibold leading-[1] tracking-[-0.045em]">
               Votre prochain client vous cherche déjà.
               <br />
-              <span className="g-2 gt">Soyez celui qu&apos;il trouve.</span>
+              Soyez celui qu&apos;il trouve.
             </h2>
             <ul className="mt-8 space-y-4 text-[15.5px] text-muted">
               {["Un appel de 20 minutes, sans engagement.", "Une démo dans votre métier.", "Un prix clair, par écrit, avant de commencer."].map((t) => (

@@ -12,9 +12,7 @@ export default function Footer() {
             {site.name}
           </Link>
           <p className="mt-4 max-w-[340px] text-sm leading-relaxed text-muted">{site.tagline}. Basé dans les {site.region}, à distance en France et aux États-Unis.</p>
-          <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/10 px-3 py-1.5 text-xs text-muted">
-            <span className="pulse-dot" /> Nouveaux projets ouverts
-          </p>
+          <p className="mt-4 text-sm text-muted">Premier appel de 20 minutes, sans engagement.</p>
         </div>
         <nav aria-label="Services">
           <p className="eyebrow mb-4">Services</p>

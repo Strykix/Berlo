@@ -64,7 +64,7 @@ export default function MiniSite({
             className="mt-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[10px] font-semibold sm:text-[11px]"
             style={{ background: `linear-gradient(90deg, ${trade.a}, ${trade.b})`, color: "#0b0b0b" }}
           >
-            {trade.cta} →
+            {trade.cta}
           </span>
         </div>
         <div className="grid grid-cols-3 gap-2">

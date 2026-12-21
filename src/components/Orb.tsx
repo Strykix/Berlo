@@ -146,16 +146,19 @@ function readState(el: Element, wide: boolean): State {
     cache.set(el, st);
   }
   if (wide) return st;
-  // Sur téléphone : la boule reste centrée, monte ou descend, et s'efface derrière le texte.
-  return { x: st.x * 0.25, y: st.x >= 0 ? 0.38 : -0.38, s: st.s * 1.05, m: st.m, f: Math.min(st.f, 0.42), h: st.h };
+  // Sur téléphone : la boule reste au centre de l'écran, monte ou descend, et s'efface derrière le texte.
+  return { x: 0, y: st.x >= 0 ? 0.38 : -0.38, s: st.s * 1.05, m: st.m, f: Math.min(st.f, 0.3), h: st.h };
 }
 
-function heroState(p: number, wide: boolean): State {
+/** fit : position et taille de départ sur téléphone, calées sur l'espace libre au-dessus du titre. */
+function heroState(p: number, wide: boolean, fit: { y: number; s: number } | null = null): State {
   const e = ease(clamp(p));
   const bump = Math.sin(Math.PI * clamp(p)) * 0.2 + clamp(p) * 0.05;
-  return wide
-    ? { x: 0.42 * (1 - e), y: 0, s: 1 + bump, m: p, f: 1, h: 0 }
-    : { x: 0, y: 0.58 - 0.55 * e, s: 1 + bump, m: p, f: 1, h: 0 };
+  if (wide) return { x: 0.42 * (1 - e), y: 0, s: 1 + bump, m: p, f: 1, h: 0 };
+  // Téléphone : au départ, entière entre la barre du haut et le titre, puis elle grandit au centre.
+  const y0 = fit ? fit.y : 0.6;
+  const s0 = fit ? fit.s : 0.6;
+  return { x: 0, y: mix(y0, 0.03, e), s: mix(s0, 1, e) + bump, m: p, f: 1, h: 0 };
 }
 
 const DEFAULT: State = { x: 0.55, y: 0.05, s: 0.7, m: 0.3, f: 0.6, h: 0.2 };
@@ -252,6 +255,22 @@ export default function Orb() {
       };
       window.addEventListener("pointermove", onMove, { passive: true });
 
+      /** Téléphone : centre et taille de la boule pour qu'elle tienne entière entre la barre du haut et le titre. */
+      const heroFit = (): { y: number; s: number } | null => {
+        const text = document.querySelector("[data-orb-text]");
+        if (!text) return null;
+        const top = (document.querySelector("header")?.getBoundingClientRect().bottom ?? 64) + 12;
+        const bottom = text.getBoundingClientRect().top - 16;
+        const band = bottom - top;
+        if (band < 80) return null;
+        const pxPerUnit = h / (2 * halfH);
+        const radiusPx = Math.min(band * 0.46, w * 0.36);
+        const base = w < 600 ? 0.74 : 0.86;
+        const center = (top + bottom) / 2;
+        // 1.3 : rayon maximal de la forme déformée, pour un rayon de base de 1.
+        return { y: (h / 2 - center) / (h / 2), s: radiusPx / pxPerUnit / (1.3 * base) };
+      };
+
       /** Où doit être la boule pour la position de scroll actuelle ? */
       const target = (): State => {
         const wide = w > 900;
@@ -264,7 +283,7 @@ export default function Orb() {
           const total = r.height - h;
           const p = total > 0 ? clamp(-r.top / total) : 0;
           startAt = r.bottom - mid; // centre de l'écran quand le héros se libère
-          start = heroState(p, wide);
+          start = heroState(p, wide, wide ? null : heroFit());
           if (startAt > mid) return start;
         }
         const pts: { at: number; st: State }[] = start ? [{ at: startAt, st: start }] : [];
@@ -386,7 +405,6 @@ export default function Orb() {
 
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 -z-10">
-      <div className="absolute left-1/2 top-[40%] h-[60vmax] w-[60vmax] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-30 blur-[120px]" style={{ background: "radial-gradient(circle, rgba(121,40,202,.55), rgba(0,112,243,.25) 45%, transparent 70%)" }} />
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
     </div>
   );

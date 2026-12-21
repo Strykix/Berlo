@@ -107,7 +107,7 @@ export default function Contact() {
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
         {/* aria-disabled plutôt que disabled : le bouton garde le focus clavier pendant l'envoi. */}
         <button type="submit" className="btn btn-primary" aria-disabled={status === "sending"}>
-          {status === "sending" ? "Envoi…" : "Réserver mon appel découverte →"}
+          {status === "sending" ? "Envoi…" : "Réserver mon appel découverte"}
         </button>
         {site.contact.booking && (
           <a href={site.contact.booking} className="btn btn-ghost" target="_blank" rel="noopener">

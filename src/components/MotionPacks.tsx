@@ -87,9 +87,8 @@ export default function MotionPacks() {
       <div className="p-5 sm:p-6">
         <p className="eyebrow mb-4">Ce que contient un pack</p>
         <ul className="grid gap-4 sm:grid-cols-2">
-          {pack.map((p, i) => (
+          {pack.map((p) => (
             <li key={p.t} className="flex gap-3">
-              <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full border border-white/15 font-mono text-[10px] text-muted">{i + 1}</span>
               <div>
                 <p className="font-medium">{p.t}</p>
                 <p className="mt-0.5 text-[14px] leading-relaxed text-muted">{p.d}</p>

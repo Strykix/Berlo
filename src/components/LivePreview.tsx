@@ -57,9 +57,6 @@ export default function LivePreview() {
     <div ref={rootRef} className="grid gap-6 lg:grid-cols-[380px_1fr] lg:gap-10">
       {/* Réglages */}
       <div className="card p-5 sm:p-6">
-        <p className="eyebrow mb-5 flex items-center gap-2">
-          <span className="pulse-dot" /> Généré en direct
-        </p>
         <label className="block text-sm text-muted" htmlFor="lp-name">
           Le nom de votre entreprise
         </label>
@@ -103,7 +100,7 @@ export default function LivePreview() {
           </div>
         </fieldset>
         <button type="button" onClick={sendToContact} className="btn btn-primary mt-7 w-full">
-          Je veux ça pour {shownName.length > 18 ? "mon entreprise" : shownName} →
+          Je veux ça pour {shownName.length > 18 ? "mon entreprise" : shownName}
         </button>
         <p className="mt-3 text-center text-xs text-dim">Aperçu calculé dans votre navigateur. Rien n&apos;est envoyé.</p>
       </div>
@@ -143,7 +140,7 @@ export default function LivePreview() {
           {tab === "ads" && <AdsView trade={trade} name={shownName} city={shownCity} domain={domain} />}
         </div>
         <p className="mt-3 text-xs leading-relaxed text-dim">
-          {tab === "site" && "Votre site : votre nom, vos couleurs, vos services. Le vrai sera dessiné sur mesure avec vous."}
+          {tab === "site" && "Votre site : votre nom, vos couleurs, vos services. Le site final sera dessiné sur mesure avec vous."}
           {tab === "google" && "L'objectif du référencement : votre fiche et votre site en haut des recherches locales. Personne ne peut garantir une position, on la travaille chaque mois."}
           {tab === "ia" && "Le GEO : que les assistants IA connaissent et citent votre entreprise. Illustration, les réponses des IA varient."}
           {tab === "ads" && "Google Ads : votre annonce en tête dès le lancement de la campagne, sur votre zone uniquement."}

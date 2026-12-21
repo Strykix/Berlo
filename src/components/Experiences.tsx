@@ -66,10 +66,9 @@ export default function Experiences() {
         ))}
       </div>
       <Reveal className="card mt-5 grid gap-6 p-6 sm:grid-cols-3 sm:p-7">
-        {features.map((f, i) => (
+        {features.map((f) => (
           <div key={f.t}>
-            <p className="font-mono text-xs text-dim">0{i + 1}</p>
-            <p className="mt-2 font-medium">{f.t}</p>
+            <p className="font-medium">{f.t}</p>
             <p className="mt-1 text-[14px] leading-relaxed text-muted">{f.d}</p>
           </div>
         ))}

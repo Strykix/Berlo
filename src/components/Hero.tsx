@@ -115,23 +115,17 @@ export default function Hero() {
         {/* Étape 1 */}
         <div ref={s1} className="absolute inset-0 flex items-end pb-[max(9vh,76px)] lg:items-center lg:pb-0">
           <div className="wrap">
-            <div className="max-w-[640px]">
-              <p className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-black/50 px-3.5 py-1.5 text-[13px] text-muted backdrop-blur">
-                <span className="pulse-dot" /> Studio web · SEO · motion 3D pour PME et indépendants
-              </p>
+            <div className="max-w-[640px]" data-orb-text>
               <h1 className="text-[clamp(40px,7.4vw,84px)] font-semibold leading-[0.98] tracking-[-0.045em]">
                 Votre site devient
                 <br />
-                <span className="g-2 gt">votre meilleur commercial.</span>
+                votre meilleur commercial.
               </h1>
               <p className="mt-6 max-w-[520px] text-[17px] leading-relaxed text-muted sm:text-lg">
-                Sites 3D nouvelle génération, référencement <strong className="font-medium text-white">SEO · SEA · GEO</strong> et vidéos motion 3D pour vos réseaux. Un seul interlocuteur, un seul objectif : vous amener de nouveaux clients.
+                Sites 3D sur mesure, référencement sur Google et dans les IA, publicité Google Ads et vidéos motion 3D pour vos réseaux. Un seul interlocuteur, un seul objectif : vous amener de nouveaux clients.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="#direct" className="btn btn-primary">
-                  Voir votre site en direct <span aria-hidden>→</span>
-                </Link>
-                <Link href="#contact" className="btn btn-ghost">
+                <Link href="#contact" className="btn btn-primary">
                   Réserver un appel
                 </Link>
               </div>
@@ -143,7 +137,6 @@ export default function Hero() {
         <div ref={s2} className="pointer-events-none absolute inset-0 grid place-items-center opacity-0" aria-hidden>
           <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_60%_48%_at_50%_50%,rgba(0,0,0,.78),rgba(0,0,0,.35)_55%,transparent_80%)]" />
           <div className="wrap relative text-center [text-shadow:0_4px_40px_rgba(0,0,0,.55)]">
-            <p className="eyebrow mb-6">La méthode en trois mots</p>
             <p className="text-[clamp(44px,10vw,132px)] font-semibold leading-[0.95] tracking-[-0.05em]">
               {triple.map((t, i) => (
                 <span key={t} ref={(el) => { words.current[i] = el; }} className={`${grads[i]} gt gt-accent block will-change-transform`}>
@@ -159,9 +152,7 @@ export default function Hero() {
           <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_60%_48%_at_50%_50%,rgba(0,0,0,.78),rgba(0,0,0,.35)_55%,transparent_80%)]" />
           <div className="wrap relative text-center [text-shadow:0_4px_40px_rgba(0,0,0,.6)]">
             <p className="text-[clamp(34px,5.6vw,68px)] font-semibold leading-[1.02] tracking-[-0.04em]">
-              Pas un site de plus.
-              <br />
-              <span className="text-white/75">Un système qui ramène des clients.</span>
+              Pas un site de plus : un système qui ramène des clients.
             </p>
             <div className="mt-9 flex flex-wrap justify-center gap-3">
               <Link href="#systeme" className="btn btn-primary">

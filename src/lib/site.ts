@@ -7,7 +7,7 @@
 export const site = {
   name: "Berlo",
   founder: "Loïc Berger",
-  tagline: "Sites 3D, référencement SEO · SEA · GEO et vidéos motion 3D pour PME et indépendants",
+  tagline: "Sites 3D, référencement SEO, SEA et GEO, et vidéos motion 3D pour PME et indépendants",
   description:
     "Studio web nouvelle génération : sites vitrines 3D sur mesure, référencement SEO, publicité Google Ads (SEA), visibilité dans ChatGPT et les assistants IA (GEO) et packs vidéo motion 3D pour les réseaux sociaux. Pour les PME et indépendants qui veulent de nouveaux clients.",
   // Sans barre finale ; à laisser vide sur Vercel ou à régler exactement sur https://berlo.fr.

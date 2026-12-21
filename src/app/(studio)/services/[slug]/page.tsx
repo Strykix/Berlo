@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { services, site, pillars } from "@/lib/site";
+import { services, site } from "@/lib/site";
 import Reveal from "@/components/Reveal";
 import JsonLd from "@/components/JsonLd";
 import AnimPause from "@/components/AnimPause";
@@ -25,7 +25,6 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const s = services.find((x) => x.slug === slug);
   if (!s) notFound();
-  const pillar = pillars.find((p) => p.id === s.pillar)!;
   const others = services.filter((x) => x.slug !== s.slug);
 
   const ld = {
@@ -78,40 +77,30 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <AnimPause />
       <section className="relative overflow-hidden pb-20 pt-36 sm:pt-44" data-orb="0.62,0.05,0.8,0.4,0.85,0.2">
         <div aria-hidden className="grid-bg mask-radial pointer-events-none absolute inset-0 opacity-60" />
-        <div aria-hidden className={`${pillar.gradient} pointer-events-none absolute left-1/2 top-24 h-72 w-[680px] -translate-x-1/2 rounded-full opacity-25 blur-[110px]`} />
         <div className="wrap relative">
           <nav aria-label="Fil d'Ariane" className="mb-8 font-mono text-xs text-dim">
             <Link href="/" className="hover:text-white">Accueil</Link>
             <span className="mx-2">/</span>
             <span className="text-muted">{s.title}</span>
           </nav>
-          <p className={`${pillar.gradient} gt mb-4 inline-block text-sm font-semibold`}>
-            {pillar.label.replace(".", "")} · {s.short}
-          </p>
           <h1 className="max-w-[900px] text-[clamp(40px,7vw,80px)] font-semibold leading-[0.98] tracking-[-0.045em]">{s.h1}</h1>
           <p className="mt-7 max-w-[680px] text-lg leading-relaxed text-muted">{s.lead}</p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Link href="/#contact" className="btn btn-primary">
-              Réserver un appel <span aria-hidden>→</span>
-            </Link>
-            <Link href="/#direct" className="btn btn-ghost">
-              Voir mon site en direct
+              Réserver un appel
             </Link>
           </div>
-          <p className="mt-6 inline-flex items-center gap-2 text-sm text-muted">
-            <span className="pulse-dot" /> {s.promise}
-          </p>
+          <p className="mt-6 text-sm text-muted">{s.promise}</p>
         </div>
       </section>
 
       <section className="border-t border-white/10 py-20 sm:py-28" data-orb="-0.62,0.2,0.6,0.3,0.7,0.5">
         <div className="wrap">
-          <h2 className="eyebrow mb-10">Ce que vous obtenez</h2>
+          <h2 className="mb-10 text-2xl font-semibold tracking-tight sm:text-3xl">Ce que vous obtenez</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             {s.deliverables.map((d, i) => (
               <Reveal key={d.title} delay={i * 60} className="card cross p-6 sm:p-7">
-                <p className="font-mono text-xs text-dim">0{i + 1}</p>
-                <h3 className="mt-3 text-xl font-semibold tracking-tight">{d.title}</h3>
+                <h3 className="text-xl font-semibold tracking-tight">{d.title}</h3>
                 <p className="mt-2 leading-relaxed text-muted">{d.text}</p>
               </Reveal>
             ))}
@@ -151,13 +140,12 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
       <section className="border-t border-white/10 py-20 sm:py-28" data-orb="0,-0.3,0.9,0.7,0.75,1.1">
         <div className="wrap">
-          <h2 className="eyebrow mb-8">Ça marche encore mieux avec</h2>
+          <h2 className="mb-8 text-2xl font-semibold tracking-tight sm:text-3xl">Ça marche encore mieux avec</h2>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {others.map((o) => (
               <Link key={o.slug} href={`/services/${o.slug}`} className="card card-hover group p-5">
                 <p className="font-mono text-xs text-dim">{o.short}</p>
                 <p className="mt-2 font-medium">{o.title}</p>
-                <span className="mt-3 inline-block text-sm text-muted transition-transform group-hover:translate-x-1">→</span>
               </Link>
             ))}
           </div>
@@ -167,7 +155,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               <p className="mt-2 text-muted">Une démo dans votre métier, un prix clair, sans engagement.</p>
             </div>
             <Link href="/#contact" className="btn btn-primary">
-              Réserver un appel →
+              Réserver un appel
             </Link>
           </div>
         </div>

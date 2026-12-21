@@ -6,7 +6,6 @@ import { formatTiles } from "@/lib/relief";
 
 function Card({
   href,
-  kicker,
   title,
   text,
   children,
@@ -15,7 +14,6 @@ function Card({
 }: {
   grow?: boolean;
   href?: string;
-  kicker: string;
   title: string;
   text: string;
   children: React.ReactNode;
@@ -26,12 +24,11 @@ function Card({
       {/* Maquette décorative : cachée aux lecteurs d'écran et exclue des extraits de Google. */}
       <div aria-hidden data-nosnippet="" className={`relative overflow-hidden border-b border-white/10 ${grow ? "min-h-36 flex-1" : "h-36"}`}>{children}</div>
       <div className="p-5">
-        <p className="eyebrow !text-[11px]">{kicker}</p>
-        <h3 className="mt-2 text-lg font-semibold tracking-tight">{title}</h3>
+        <h3 className="text-lg font-semibold tracking-tight">{title}</h3>
         <p className="mt-1.5 text-[14.5px] leading-relaxed text-muted">{text}</p>
         {href && (
           <span className="mt-3 inline-flex items-center gap-1 text-[13px] text-white/80 transition-colors group-hover:text-white">
-            En savoir plus <span className="transition-transform group-hover:translate-x-0.5">→</span>
+            En savoir plus
           </span>
         )}
       </div>
@@ -56,7 +53,7 @@ export default function System() {
       {/* Être vu */}
       <div className="flex flex-col gap-4">
         <PillarHead i={0} />
-        <Card grow href="/services/creation-site-web-3d" kicker="Création de site" title="Site 3D nouvelle génération" text="Sur mesure, animé, rapide sur mobile. L'effet « waouh » qui rend crédible en trois secondes.">
+        <Card grow href="/services/creation-site-web-3d" title="Site 3D sur mesure" text="Sur mesure, animé, rapide sur mobile. L'effet « waouh » qui rend crédible en trois secondes.">
           <div className="absolute inset-0 grid place-items-center">
             <div className="grid-bg absolute inset-0 opacity-50" />
             <div
@@ -77,7 +74,7 @@ export default function System() {
             ))}
           </div>
         </Card>
-        <Card grow href="/services/packs-video-motion-3d" kicker="Vidéo & motion" title="Packs vidéo motion 3D" text="Votre logo, vos offres et vos produits animés en 3D, aux formats Reels, TikTok, stories et YouTube." delay={80}>
+        <Card grow href="/services/packs-video-motion-3d" title="Packs vidéo motion 3D" text="Votre logo, vos offres et vos produits animés en 3D, aux formats Reels, TikTok, stories et YouTube." delay={80}>
           <Relief scene="formats">
             <div data-relief-persp className="absolute inset-0 flex items-center justify-center gap-3 [perspective:700px]">
               {formatTiles.map((f) => (
@@ -93,7 +90,7 @@ export default function System() {
       {/* Être trouvé */}
       <div className="flex flex-col gap-4">
         <PillarHead i={1} />
-        <Card href="/services/referencement-seo" kicker="SEO" title="Référencement naturel" text="Une page par service, une fiche Google soignée : vous remontez quand on cherche votre métier près de chez vous.">
+        <Card href="/services/referencement-seo" title="Référencement naturel" text="Une page par service, une fiche Google soignée : vous remontez quand on cherche votre métier près de chez vous.">
           <div className="absolute inset-x-6 top-4 space-y-2">
             {[0, 1, 2, 3].map((i) => (
               <div key={i} className="flex h-6 items-center gap-2 rounded-md border border-white/5 bg-white/[.03] px-2">
@@ -110,7 +107,7 @@ export default function System() {
           </div>
         </Card>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-1">
-          <Card href="/services/geo-referencement-ia" kicker="GEO" title="Cité par les IA" text="ChatGPT, Gemini, Perplexity : votre nom dans leurs réponses." delay={80}>
+          <Card href="/services/geo-referencement-ia" title="Cité par les IA" text="ChatGPT, Gemini, Perplexity : votre nom dans leurs réponses." delay={80}>
             <div className="absolute inset-4 flex flex-col justify-center gap-2 text-[11px]">
               <span className="ml-auto rounded-xl rounded-br-sm bg-white/10 px-2.5 py-1.5">Un bon pro près de chez moi ?</span>
               <span className="caret mr-auto rounded-xl rounded-bl-sm border border-white/10 px-2.5 py-1.5 text-muted">
@@ -118,7 +115,7 @@ export default function System() {
               </span>
             </div>
           </Card>
-          <Card href="/services/google-ads-sea" kicker="SEA" title="Google Ads" text="Vos annonces en ligne dès la première semaine." delay={140}>
+          <Card href="/services/google-ads-sea" title="Google Ads" text="Vos annonces en ligne dès la première semaine." delay={140}>
             <div className="absolute inset-4 flex flex-col justify-center overflow-hidden rounded-lg border border-white/10 bg-white/[.03] p-3">
               <span aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/[.08] to-transparent" style={{ animation: "sheen 2.6s ease-in-out infinite" }} />
               <span className="text-[10px] font-semibold">Sponsorisé</span>
@@ -132,7 +129,7 @@ export default function System() {
       {/* Être choisi */}
       <div className="flex flex-col gap-4">
         <PillarHead i={2} />
-        <Card grow href="/#direct" kicker="Conversion" title="Des pages qui font appeler" text="Bouton d'appel toujours visible, devis en trois champs, avis mis en avant : le visiteur passe à l'action.">
+        <Card grow href="/#direct" title="Des pages qui font appeler" text="Bouton d'appel toujours visible, devis en trois champs, avis mis en avant : le visiteur passe à l'action.">
           <div className="absolute inset-0 grid place-items-center">
             <span className="relative inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-black">
               <span className="absolute inset-0 animate-ping rounded-full bg-white/40" />
@@ -143,7 +140,7 @@ export default function System() {
             </span>
           </div>
         </Card>
-        <Card grow kicker="Suivi mensuel" title="Le bilan de fin de mois" text="Chaque mois : ce qui a progressé, ce qui vous a amené des contacts, et la suite. Vous n'êtes jamais seul." delay={80}>
+        <Card grow title="Le bilan de fin de mois" text="Chaque mois : ce qui a progressé, ce qui vous a amené des contacts, et la suite. Vous n'êtes jamais seul." delay={80}>
           <div className="absolute inset-x-6 bottom-4 top-6 flex items-end gap-2">
             {[28, 36, 33, 48, 55, 52, 68, 74, 88].map((v, i) => (
               <span
@@ -164,7 +161,6 @@ function PillarHead({ i }: { i: number }) {
   const p = pillars[i];
   return (
     <Reveal className="mb-1">
-      <p className="font-mono text-xs text-dim">0{i + 1}</p>
       <p className={`${p.gradient} gt gt-accent text-[34px] font-semibold leading-tight tracking-[-0.04em]`}>{p.label}</p>
       <p className="mt-1 text-[15px] text-muted">{p.text}</p>
     </Reveal>

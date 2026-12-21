@@ -64,7 +64,7 @@ export default function LivePreview() {
 
   return (
     <div ref={rootRef} className="absolute inset-0 bg-[#0b0b0d]">
-      <div className="absolute left-0 top-0 flex flex-col p-2.5" style={{ width: W, height: H, transform: `scale(${scale})`, transformOrigin: "0 0" }}>
+      <div className="absolute left-0 top-0 flex flex-col p-3" style={{ width: W, height: H, transform: `scale(${scale})`, transformOrigin: "0 0" }}>
         <div className="flex gap-1 rounded-full border border-white/10 bg-black/50 p-1">
           {TABS.map((t) => (
             <button
@@ -82,12 +82,12 @@ export default function LivePreview() {
             </button>
           ))}
         </div>
-        <div key={tab} className="mt-2 min-h-0 flex-1 animate-[fadeIn_.5s_ease] overflow-hidden rounded-xl border border-white/10 bg-white/[.02] p-2.5">
+        <div key={tab} className="flex min-h-0 flex-1 animate-[fadeIn_.5s_ease] flex-col justify-center overflow-hidden px-1 py-2">
           {tab === "google" && <GoogleView {...props} />}
           {tab === "ia" && <AiView {...props} />}
           {tab === "ads" && <AdsView {...props} />}
         </div>
-        <p className="mt-1.5 truncate text-[10.5px] text-dim">{CAPTIONS[tab]}</p>
+        <p className="truncate border-t border-white/10 pt-2 text-[10.5px] text-dim">{CAPTIONS[tab]}</p>
       </div>
     </div>
   );
@@ -131,7 +131,7 @@ function GoogleView({ trade, name, city, domain }: ViewProps) {
   return (
     <>
       <SearchBar q={`${trade.query} ${city}`} />
-      <div className="mt-2.5">
+      <div className="mt-3 px-1">
         <Site trade={trade} name={name} domain={domain} />
         <p className="mt-1 truncate text-[15px] leading-snug text-[#8ab4f8]">
           {name} : {trade.label.toLowerCase()} à {city}
@@ -179,18 +179,18 @@ function AiView({ trade, name, city, domain }: ViewProps) {
   const done = typed.length >= answer.length;
   const parts = typed.split(name);
   return (
-    <div className="flex h-full flex-col">
+    <div className="flex flex-col">
       <div className="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-white/[.08] px-3 py-1.5 text-[12.5px]">
         Tu me conseilles un {trade.query} à {city} ?
       </div>
-      <div className="mt-2.5 flex gap-2">
+      <div className="mt-3 flex gap-2.5">
         <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#00dfd8] via-[#7928ca] to-[#ff0080]">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="#fff">
             <path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z" />
           </svg>
         </span>
         <div className="min-w-0 text-[12.5px] leading-relaxed">
-          <p className={done ? "" : "caret"}>
+          <p className={`min-h-[41px] ${done ? "" : "caret"}`}>
             {parts.map((p, i) => (
               <span key={i}>
                 {p}
@@ -198,7 +198,7 @@ function AiView({ trade, name, city, domain }: ViewProps) {
               </span>
             ))}
           </p>
-          <div className={`mt-2 flex gap-1.5 transition-opacity duration-500 ${done ? "opacity-100" : "opacity-0"}`}>
+          <div className={`mt-2.5 flex gap-1.5 transition-opacity duration-500 ${done ? "opacity-100" : "opacity-0"}`}>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[.04] py-0.5 pl-0.5 pr-2.5 text-[11px] text-muted">
               <Favicon trade={trade} name={name} />
               {domain}
@@ -207,7 +207,6 @@ function AiView({ trade, name, city, domain }: ViewProps) {
           </div>
         </div>
       </div>
-      <div className="mt-auto flex h-8 items-center rounded-full border border-white/10 px-3.5 text-[11.5px] text-dim">Posez une question…</div>
     </div>
   );
 }
@@ -216,7 +215,7 @@ function AdsView({ trade, name, city, domain }: ViewProps) {
   return (
     <>
       <SearchBar q={`${trade.query} ${city}`} />
-      <div className="relative mt-2 overflow-hidden rounded-lg border border-white/10 bg-white/[.03] px-2.5 py-2">
+      <div className="relative mt-3 overflow-hidden rounded-lg border border-white/10 bg-white/[.03] px-3 py-2">
         <span className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/[.06] to-transparent" style={{ animation: "sheen 2.8s ease-in-out infinite" }} />
         <p className="text-[11px] font-semibold">Sponsorisé</p>
         <Site trade={trade} name={name} domain={domain} />

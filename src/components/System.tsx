@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Reveal from "./Reveal";
 import Relief from "./Relief";
+import { CallMock, BilanMock } from "./ChoisiMocks";
 import { pillars } from "@/lib/site";
 import { formatTiles } from "@/lib/relief";
 
@@ -11,8 +12,10 @@ function Card({
   children,
   delay = 0,
   grow = false,
+  tall = false,
 }: {
   grow?: boolean;
+  tall?: boolean;
   href?: string;
   title: string;
   text: string;
@@ -22,7 +25,7 @@ function Card({
   const inner = (
     <>
       {/* Maquette décorative : cachée aux lecteurs d'écran et exclue des extraits de Google. */}
-      <div aria-hidden data-nosnippet="" className={`relative overflow-hidden border-b border-white/10 ${grow ? "min-h-36 flex-1" : "h-36"}`}>{children}</div>
+      <div aria-hidden data-nosnippet="" className={`relative overflow-hidden border-b border-white/10 ${grow ? (tall ? "min-h-[264px] flex-1" : "min-h-36 flex-1") : tall ? "h-[264px]" : "h-36"}`}>{children}</div>
       <div className="p-5">
         <h3 className="text-lg font-semibold tracking-tight">{title}</h3>
         <p className="mt-1.5 text-[14.5px] leading-relaxed text-muted">{text}</p>
@@ -129,28 +132,11 @@ export default function System() {
       {/* Être choisi */}
       <div className="flex flex-col gap-4">
         <PillarHead i={2} />
-        <Card grow title="Des pages qui font appeler" text="Bouton d'appel toujours visible, devis en trois champs, avis mis en avant : le visiteur passe à l'action.">
-          <div className="absolute inset-0 grid place-items-center">
-            <span className="relative inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-black">
-              <span className="absolute inset-0 animate-ping rounded-full bg-white/40" />
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden className="relative">
-                <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8Z" />
-              </svg>
-              <span className="relative">Appeler maintenant</span>
-            </span>
-          </div>
+        <Card grow tall title="Des pages qui font appeler" text="Bouton d'appel toujours visible, devis en trois champs, avis mis en avant : le visiteur passe à l'action.">
+          <CallMock />
         </Card>
-        <Card grow title="Le bilan de fin de mois" text="Chaque mois : ce qui a progressé, ce qui vous a amené des contacts, et la suite. Vous n'êtes jamais seul." delay={80}>
-          <div className="absolute inset-x-6 bottom-4 top-6 flex items-end gap-2">
-            {[28, 36, 33, 48, 55, 52, 68, 74, 88].map((v, i) => (
-              <span
-                key={i}
-                className="flex-1 origin-bottom rounded-t bg-gradient-to-t from-[#ff4d4d]/40 to-[#f9cb28]"
-                style={{ height: `${v}%`, animation: `bar 1.2s cubic-bezier(.2,.8,.2,1) ${i * 0.08}s both` }}
-              />
-            ))}
-          </div>
-          <span className="absolute left-6 top-3 font-mono text-[10px] text-dim">illustration</span>
+        <Card grow tall title="Le bilan de fin de mois" text="Chaque mois : ce qui a progressé, ce qui vous a amené des contacts, et la suite. Vous n'êtes jamais seul." delay={80}>
+          <BilanMock />
         </Card>
       </div>
     </div>

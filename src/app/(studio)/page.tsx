@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Hero from "@/components/Hero";
 import System from "@/components/System";
-import MiniSite, { BrowserFrame } from "@/components/MiniSite";
 import Reel from "@/components/Reel";
 import MotionPacks from "@/components/MotionPacks";
 import Experiences from "@/components/Experiences";
@@ -21,7 +20,6 @@ export const metadata: Metadata = pageMetadata({
     "Sites vitrines 3D sur mesure, référencement Google et IA, Google Ads et vidéos motion 3D pour PME et indépendants. Site livré en 7 à 14 jours.",
   path: "/",
 });
-import { trades, slugify } from "@/lib/trades";
 
 const skills = [
   "Sites 3D",
@@ -77,11 +75,29 @@ const offers = [
   },
 ];
 
-const demos = [
-  { id: "immobilier", name: "Horizon Immobilier", city: "Lyon", theme: "light" as const },
-  { id: "esthetique", name: "Institut Lumi", city: "Paris", theme: "dark" as const },
-  { id: "coach", name: "Studio Équilibre", city: "Bordeaux", theme: "light" as const },
-  { id: "garage", name: "Garage du Centre", city: "Nantes", theme: "dark" as const },
+/** Vidéos de sites clients (ajouter une ligne par client, avec son accord). */
+const clients = [
+  {
+    name: "Brøder",
+    kind: "Agence de DJs, Paris",
+    video: "/videos/broder.mp4",
+    poster: "/videos/broder-poster.jpg",
+    label: "Refonte 3D du site de Brøder, filmée sur un écran d'ordinateur",
+  },
+  {
+    name: "SAFE-T",
+    kind: "Extincteurs design",
+    video: "/videos/safe-t.mp4",
+    poster: "/videos/safe-t-poster.jpg",
+    label: "Site de SAFE-T, extincteurs design, filmé sur un écran d'ordinateur",
+  },
+];
+
+/** Ce qui a été fait pour Brøder (faits donnés par le propriétaire). */
+const broderWork = [
+  { k: "SEO", t: "Être trouvée sur Google", v: "Une page par besoin : mariage à Paris, soirée d'entreprise, Île-de-France. Cinq articles qui répondent aux questions de ses clients." },
+  { k: "GEO", t: "Être citée par les IA", v: "Des données structurées pour que Google et les IA sachent qui elle est et où elle travaille, et un fichier llms.txt : la carte d'identité de l'agence, écrite pour les IA." },
+  { k: "SEA", t: "Passer devant les concurrents", v: "Des annonces Google Ads, pour apparaître en tête quand on cherche un DJ." },
 ];
 
 const faqLd = {
@@ -170,63 +186,44 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 04 Démos */}
-      <section id="demos" data-orb="0.62,0.12,0.8,0.6,0.6,0.6" className="border-t border-white/10 py-24 sm:py-32">
+      {/* Clients */}
+      <section id="clients" data-orb="-0.55,-0.62,0.42,0.35,0.45,0.5" className="border-t border-white/10 py-24 sm:py-32">
         <div className="wrap">
-          <SectionHead
-            title={
-              <>
-                Une direction artistique par métier, jamais un modèle.
-              </>
-            }
-            text="Clair ou sombre, chic ou énergique : chaque site part de votre clientèle. Quatre démos, dessinées ici en direct."
-          />
-          <div className="grid gap-5 sm:grid-cols-2">
-            {demos.map((d, i) => {
-              const t = trades.find((x) => x.id === d.id)!;
-              return (
-                <Reveal key={d.id} delay={i * 70}>
-                  <BrowserFrame url={`https://${slugify(d.name)}.fr`} className="transition-transform duration-500 hover:-translate-y-1">
-                    <div className="aspect-[16/10]">
-                      <MiniSite trade={t} name={d.name} city={d.city} theme={d.theme} />
-                    </div>
-                  </BrowserFrame>
-                  <p className="mt-3 flex items-center justify-between text-sm text-muted">
-                    <span>{t.label}</span>
-                    <span className="font-mono text-xs text-dim">Démo</span>
-                  </p>
-                </Reveal>
-              );
-            })}
-          </div>
+          <SectionHead title="Les clients qui me font confiance." text="Leurs sites, filmés à l'écran." />
         </div>
-      </section>
+        <div className="no-scrollbar flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 sm:scroll-px-[max(24px,calc((100vw_-_1200px)/2_+_24px))] sm:px-[max(24px,calc((100vw_-_1200px)/2_+_24px))]">
+          {clients.map((c) => (
+            <figure key={c.name} className="w-[240px] shrink-0 snap-start sm:w-[280px]">
+              <div className="relative aspect-[9/16] overflow-hidden rounded-[28px] border border-white/15 bg-black">
+                <LoopVideo src={c.video} poster={c.poster} label={c.label} />
+              </div>
+              <figcaption className="mt-3">
+                <p className="font-medium">{c.name}</p>
+                <p className="text-sm text-muted">{c.kind}</p>
+              </figcaption>
+            </figure>
+          ))}
+          <Link href="#contact" className="card card-hover flex aspect-[9/16] w-[240px] shrink-0 snap-start flex-col justify-end rounded-[28px] p-6 sm:w-[280px]">
+            <p className="text-xl font-semibold tracking-tight">Votre site ici ?</p>
+            <p className="mt-2 text-sm text-muted">Un appel de 20 minutes pour en parler, sans engagement.</p>
+            <span className="btn btn-primary mt-5 self-start">Réserver un appel</span>
+          </Link>
+        </div>
 
-      {/* Projet client : Brøder */}
-      <section id="broder" data-orb="-0.55,-0.62,0.42,0.35,0.45,0.5" className="border-t border-white/10 py-24 sm:py-32">
-        <div className="wrap grid gap-12 lg:grid-cols-[1fr_320px] lg:items-center lg:gap-16">
-          <div>
-            <SectionHead
-              title="Brøder, agence de DJs à Paris."
-              text="Je lui ai présenté une refonte 3D de son site : c'est elle que vous voyez dans la vidéo. Puis j'ai fait en sorte qu'on la trouve, quand un client cherche un DJ sur Google ou pose la question à une IA."
-            />
-            <ul className="-mt-4 space-y-4 text-[15.5px] text-muted">
-              {[
-                "Une page par besoin : mariage à Paris, soirée d'entreprise, Île-de-France.",
-                "Cinq articles qui répondent aux questions de ses clients.",
-                "Des données structurées, pour que Google sache qui elle est et où elle travaille.",
-                "Un fichier llms.txt : la carte d'identité de l'agence, écrite pour les IA.",
-              ].map((t) => (
-                <li key={t} className="flex gap-3">
-                  <Check className="mt-1 shrink-0 text-[#3ddc84]" />
-                  {t}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="relative mx-auto aspect-[9/16] w-full max-w-[300px] overflow-hidden rounded-[30px] border border-white/15 bg-black">
-            <LoopVideo src="/videos/broder.mp4" poster="/videos/broder-poster.jpg" label="Refonte 3D du site de Brøder, filmée sur un écran d'ordinateur" />
-          </div>
+        <div className="wrap mt-20">
+          <h3 className="text-[clamp(24px,3.4vw,36px)] font-semibold leading-tight tracking-[-0.03em]">Ce que j&apos;ai fait pour Brøder</h3>
+          <p className="mt-4 max-w-[680px] text-[17px] leading-relaxed text-muted">
+            Brøder est une agence de DJs à Paris. Je lui ai présenté une refonte 3D de son site, celle de la vidéo, puis j&apos;ai travaillé sa visibilité face à ses concurrents : sur Google, dans les réponses des IA et dans les annonces.
+          </p>
+          <dl className="mt-10 divide-y divide-white/10 border-y border-white/10">
+            {broderWork.map((w) => (
+              <div key={w.k} className="grid gap-2 py-6 sm:grid-cols-[90px_240px_1fr] sm:gap-6">
+                <dt className="font-mono text-sm text-dim">{w.k}</dt>
+                <dd className="font-medium">{w.t}</dd>
+                <dd className="text-[15.5px] leading-relaxed text-muted">{w.v}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 

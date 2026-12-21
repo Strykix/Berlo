@@ -134,6 +134,16 @@ body {
 @keyframes bar { 0% { transform: scaleY(.2); } 100% { transform: scaleY(1); } }
 @keyframes sheen { from { transform: translateX(-120%); } to { transform: translateX(220%); } }
 
+/* Carte « Des pages qui font appeler » : la page défile, un doigt appuie, l'appel part (boucle de 9 s). */
+@keyframes call-scroll { 0%, 6% { transform: translateY(0); } 34%, 88% { transform: translateY(-44%); } 96%, 100% { transform: translateY(0); } }
+@keyframes call-tap { 0%, 40% { opacity: 0; transform: scale(.3); } 43% { opacity: .9; transform: scale(1); } 50%, 100% { opacity: 0; transform: scale(1.9); } }
+@keyframes call-off { 0%, 44% { opacity: 1; } 47%, 84% { opacity: 0; } 87%, 100% { opacity: 1; } }
+@keyframes call-on { 0%, 44% { opacity: 0; } 47%, 84% { opacity: 1; } 87%, 100% { opacity: 0; } }
+
+/* Carte « Le bilan de fin de mois » : les lignes arrivent quand la carte apparaît (classes posées par BilanMock). */
+.bilan-wait .bilan-row { opacity: 0; }
+.bilan-play .bilan-row { animation: rise .7s cubic-bezier(.2,.8,.2,1) both; }
+
 details > summary { list-style: none; cursor: pointer; }
 details > summary::-webkit-details-marker { display: none; }
 details[open] .faq-icon { transform: rotate(45deg); }

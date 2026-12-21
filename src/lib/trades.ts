@@ -1,4 +1,4 @@
-/** Métiers de la galerie de démos. */
+/** Métiers d'exemple (aperçu Google, assistant IA et annonce). */
 export type Trade = {
   id: string;
   label: string;

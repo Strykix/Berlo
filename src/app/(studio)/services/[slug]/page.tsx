@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { services, site, pillars } from "@/lib/site";
 import Reveal from "@/components/Reveal";
 import JsonLd from "@/components/JsonLd";
+import AnimPause from "@/components/AnimPause";
 import { pageMetadata } from "@/lib/seo";
 
 // Seules les 5 pages de service existent : toute autre adresse donne une vraie 404.
@@ -74,6 +75,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   return (
     <>
       <JsonLd data={ld} />
+      <AnimPause />
       <section className="relative overflow-hidden pb-20 pt-36 sm:pt-44" data-orb="0.62,0.05,0.8,0.4,0.85,0.2">
         <div aria-hidden className="grid-bg mask-radial pointer-events-none absolute inset-0 opacity-60" />
         <div aria-hidden className={`${pillar.gradient} pointer-events-none absolute left-1/2 top-24 h-72 w-[680px] -translate-x-1/2 rounded-full opacity-25 blur-[110px]`} />

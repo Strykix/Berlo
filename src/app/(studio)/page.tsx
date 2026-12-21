@@ -8,6 +8,7 @@ import Reel from "@/components/Reel";
 import MotionPacks from "@/components/MotionPacks";
 import Experiences from "@/components/Experiences";
 import Contact from "@/components/Contact";
+import AnimPause from "@/components/AnimPause";
 import Reveal, { SectionHead } from "@/components/Reveal";
 import { faq, site } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
@@ -100,6 +101,7 @@ export default function Home() {
   return (
     <>
       <JsonLd data={faqLd} />
+      <AnimPause />
       <Hero />
 
       {/* Compétences */}

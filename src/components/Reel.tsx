@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /** Mini « Reel » vertical en motion design, entièrement en code. */
 const SCENES = [
@@ -12,14 +12,25 @@ const SCENES = [
 
 export default function Reel() {
   const [i, setI] = useState(0);
+  const rootRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = window.setInterval(() => setI((v) => (v + 1) % SCENES.length), 2400);
-    return () => window.clearInterval(id);
+    // Sur téléphone, les scènes ne défilent que lorsque le Reel est à l'écran.
+    const small = window.innerWidth < 768;
+    let inView = !small;
+    const io = small ? new IntersectionObserver(([e]) => (inView = e.isIntersecting)) : null;
+    if (io && rootRef.current) io.observe(rootRef.current);
+    const id = window.setInterval(() => {
+      if (inView) setI((v) => (v + 1) % SCENES.length);
+    }, 2400);
+    return () => {
+      io?.disconnect();
+      window.clearInterval(id);
+    };
   }, []);
   const s = SCENES[i];
   return (
-    <div className="relative mx-auto aspect-[9/16] w-full max-w-[300px] overflow-hidden rounded-[34px] border border-white/15 bg-black p-2 shadow-[0_40px_120px_-30px_rgba(121,40,202,.6)]">
+    <div ref={rootRef} className="relative mx-auto aspect-[9/16] w-full max-w-[300px] overflow-hidden rounded-[34px] border border-white/15 bg-black p-2 shadow-[0_40px_120px_-30px_rgba(121,40,202,.6)]">
       <div className="relative h-full w-full overflow-hidden rounded-[26px]">
         <div key={`bg${i}`} className="absolute inset-0 animate-[fadeIn_.6s_ease]" style={{ background: `radial-gradient(120% 80% at 30% 20%, ${s.a}, transparent 60%), radial-gradient(100% 70% at 80% 90%, ${s.b}, transparent 60%), #050505` }} />
         <div className="grid-bg absolute inset-0 opacity-30" />

@@ -124,6 +124,9 @@ body {
 .caret::after { content: ""; display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: -2px; background: currentColor; animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 
+/* Téléphone : animations en boucle mises en pause hors de l'écran (classe posée par AnimPause.tsx). */
+.anim-off, .anim-off *, .anim-off *::before, .anim-off *::after { animation-play-state: paused !important; }
+
 @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 @keyframes blob { 0%,100% { border-radius: 42% 58% 61% 39% / 45% 39% 61% 55%; transform: rotate(0deg) scale(1); } 50% { border-radius: 61% 39% 42% 58% / 55% 61% 39% 45%; transform: rotate(180deg) scale(1.08); } }
 @keyframes climb { 0%, 15% { transform: translateY(96px); } 45%, 100% { transform: translateY(0); } }

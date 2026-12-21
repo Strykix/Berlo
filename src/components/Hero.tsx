@@ -65,7 +65,25 @@ export default function Hero() {
       lastP = p;
       applyText(p);
     };
-    raf = requestAnimationFrame(frame);
+    // Sur téléphone, on ne recalcule qu'au défilement ou au redimensionnement, au lieu de 60 fois par seconde.
+    const small = window.innerWidth < 768;
+    const update = () => {
+      raf = 0;
+      const p = progress();
+      if (p === lastP) return;
+      lastP = p;
+      applyText(p);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    if (small) {
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll);
+      update();
+    } else {
+      raf = requestAnimationFrame(frame);
+    }
 
     // Clavier : un lien qui reçoit le focus dans une étape encore invisible amène le défilement
     // jusqu'à cette étape, pour que le focus soit toujours visible (aucun effet à la souris).
@@ -79,6 +97,8 @@ export default function Hero() {
     wrap.addEventListener("focusin", onFocus);
     return () => {
       cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
       wrap.removeEventListener("focusin", onFocus);
     };
   }, []);

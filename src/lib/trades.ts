@@ -1,4 +1,4 @@
-/** Métiers proposés dans l'aperçu en direct et la galerie de démos. */
+/** Métiers de la galerie de démos. */
 export type Trade = {
   id: string;
   label: string;

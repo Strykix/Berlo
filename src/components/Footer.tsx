@@ -29,7 +29,6 @@ export default function Footer() {
         <nav aria-label="Studio">
           <p className="eyebrow mb-4">Studio</p>
           <ul className="space-y-2.5 text-sm text-muted">
-            <li><Link href="/#direct" className="hover:text-white">Votre site en direct</Link></li>
             <li><Link href="/#methode" className="hover:text-white">Méthode</Link></li>
             <li><Link href="/#offres" className="hover:text-white">Offres</Link></li>
             <li><Link href="/#faq" className="hover:text-white">Questions fréquentes</Link></li>

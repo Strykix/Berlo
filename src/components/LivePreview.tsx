@@ -2,28 +2,23 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { trades, slugify, type Trade } from "@/lib/trades";
-import { PREFILL_EVENT, type PrefillDetail } from "@/lib/contact";
-import MiniSite, { BrowserFrame } from "./MiniSite";
 
 const TABS = [
-  { id: "site", label: "Votre site", tag: "Site 3D" },
   { id: "google", label: "Google", tag: "SEO" },
   { id: "ia", label: "Assistant IA", tag: "GEO" },
   { id: "ads", label: "Annonce", tag: "SEA" },
 ] as const;
 type Tab = (typeof TABS)[number]["id"];
 
+/** Une entreprise d'exemple sur Google, dans la réponse d'un assistant IA et dans une annonce. */
 export default function LivePreview() {
-  const [tradeId, setTradeId] = useState("restaurant");
-  const trade = trades.find((t) => t.id === tradeId)!;
-  const [name, setName] = useState("");
-  const [city, setCity] = useState("Lille");
-  const [tab, setTab] = useState<Tab>("site");
+  const trade = trades.find((t) => t.id === "restaurant")!;
+  const name = trade.sample;
+  const city = "Lille";
+  const domain = `${slugify(name)}.fr`;
+  const [tab, setTab] = useState<Tab>("google");
   const [auto, setAuto] = useState(true);
   const rootRef = useRef<HTMLDivElement>(null);
-  const shownName = name.trim() || trade.sample;
-  const shownCity = city.trim() || "votre ville";
-  const domain = `${slugify(shownName)}.fr`;
 
   // Rotation automatique des onglets tant que le visiteur n'a pas cliqué
   useEffect(() => {
@@ -46,106 +41,38 @@ export default function LivePreview() {
     setTab(t);
   };
 
-  const sendToContact = () => {
-    window.dispatchEvent(
-      new CustomEvent<PrefillDetail>(PREFILL_EVENT, { detail: { entreprise: shownName, metier: trade.label, ville: city.trim() } }),
-    );
-    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
-    <div ref={rootRef} className="grid gap-6 lg:grid-cols-[380px_1fr] lg:gap-10">
-      {/* Réglages */}
-      <div className="card p-5 sm:p-6">
-        <label className="block text-sm text-muted" htmlFor="lp-name">
-          Le nom de votre entreprise
-        </label>
-        <input
-          id="lp-name"
-          className="field mt-2"
-          value={name}
-          maxLength={40}
-          placeholder={trade.sample}
-          onChange={(e) => setName(e.target.value)}
-          autoComplete="organization"
-        />
-        <label className="mt-5 block text-sm text-muted" htmlFor="lp-city">
-          Votre ville
-        </label>
-        <input
-          id="lp-city"
-          className="field mt-2"
-          value={city}
-          maxLength={32}
-          placeholder="Lille"
-          onChange={(e) => setCity(e.target.value)}
-          autoComplete="address-level2"
-        />
-        <fieldset className="mt-5">
-          <legend className="text-sm text-muted">Votre métier</legend>
-          <div className="mt-2 flex flex-wrap gap-2">
-            {trades.map((t) => (
-              <button
-                key={t.id}
-                type="button"
-                onClick={() => setTradeId(t.id)}
-                aria-pressed={t.id === tradeId}
-                className={`rounded-full border px-3 py-1.5 text-[13px] transition-colors ${
-                  t.id === tradeId ? "border-white bg-white text-black" : "border-white/15 text-muted hover:border-white/40 hover:text-white"
-                }`}
-              >
-                {t.label}
-              </button>
-            ))}
-          </div>
-        </fieldset>
-        <button type="button" onClick={sendToContact} className="btn btn-primary mt-7 w-full">
-          Je veux ça pour {shownName.length > 18 ? "mon entreprise" : shownName}
-        </button>
-        <p className="mt-3 text-center text-xs text-dim">Aperçu calculé dans votre navigateur. Rien n&apos;est envoyé.</p>
+    <div ref={rootRef} className="mx-auto max-w-[860px]">
+      <div role="tablist" aria-label="Aperçus" className="no-scrollbar mb-4 flex gap-1 overflow-x-auto rounded-full border border-white/10 bg-black/50 p-1 backdrop-blur-xl">
+        {TABS.map((t) => (
+          <button
+            key={t.id}
+            role="tab"
+            type="button"
+            aria-selected={tab === t.id}
+            aria-controls={`panel-${t.id}`}
+            id={`tab-${t.id}`}
+            onClick={() => pick(t.id)}
+            className={`relative flex flex-1 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full px-3 py-2 text-[13px] transition-colors sm:px-4 ${
+              tab === t.id ? "bg-white text-black" : "text-muted hover:text-white"
+            }`}
+          >
+            {t.label}
+            <span className={`hidden font-mono text-[10px] sm:inline ${tab === t.id ? "text-black/50" : "text-dim"}`}>{t.tag}</span>
+          </button>
+        ))}
       </div>
 
-      {/* Aperçu */}
-      <div className="min-w-0">
-        <div role="tablist" aria-label="Aperçus" className="no-scrollbar mb-4 flex gap-1 overflow-x-auto rounded-full border border-white/10 bg-black/50 p-1 backdrop-blur-xl">
-          {TABS.map((t) => (
-            <button
-              key={t.id}
-              role="tab"
-              type="button"
-              aria-selected={tab === t.id}
-              aria-controls={`panel-${t.id}`}
-              id={`tab-${t.id}`}
-              onClick={() => pick(t.id)}
-              className={`relative flex flex-1 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full px-3 py-2 text-[13px] transition-colors sm:px-4 ${
-                tab === t.id ? "bg-white text-black" : "text-muted hover:text-white"
-              }`}
-            >
-              {t.label}
-              <span className={`hidden font-mono text-[10px] sm:inline ${tab === t.id ? "text-black/50" : "text-dim"}`}>{t.tag}</span>
-            </button>
-          ))}
-        </div>
-
-        <div id={`panel-${tab}`} role="tabpanel" aria-labelledby={`tab-${tab}`} key={tab} className="animate-[fadeIn_.5s_ease]">
-          {tab === "site" && (
-            <BrowserFrame url={`https://${domain}`}>
-              <div className="aspect-[16/10] w-full">
-                <MiniSite trade={trade} name={shownName} city={shownCity} />
-              </div>
-            </BrowserFrame>
-          )}
-          {tab === "google" && <GoogleView trade={trade} name={shownName} city={shownCity} domain={domain} />}
-          {tab === "ia" && <AiView trade={trade} name={shownName} city={shownCity} domain={domain} />}
-          {tab === "ads" && <AdsView trade={trade} name={shownName} city={shownCity} domain={domain} />}
-        </div>
-        <p className="mt-3 text-xs leading-relaxed text-dim">
-          {tab === "site" && "Votre site : votre nom, vos couleurs, vos services. Le site final sera dessiné sur mesure avec vous."}
-          {tab === "google" && "L'objectif du référencement : votre fiche et votre site en haut des recherches locales. Personne ne peut garantir une position, on la travaille chaque mois."}
-          {tab === "ia" && "Le GEO : que les assistants IA connaissent et citent votre entreprise. Illustration, les réponses des IA varient."}
-          {tab === "ads" && "Google Ads : votre annonce en tête dès le lancement de la campagne, sur votre zone uniquement."}
-        </p>
+      <div id={`panel-${tab}`} role="tabpanel" aria-labelledby={`tab-${tab}`} key={tab} className="animate-[fadeIn_.5s_ease]">
+        {tab === "google" && <GoogleView trade={trade} name={name} city={city} domain={domain} />}
+        {tab === "ia" && <AiView trade={trade} name={name} city={city} domain={domain} />}
+        {tab === "ads" && <AdsView trade={trade} name={name} city={city} domain={domain} />}
       </div>
+      <p className="mt-3 text-xs leading-relaxed text-dim">
+        {tab === "google" && "L'objectif du référencement : votre fiche et votre site en haut des recherches locales. Personne ne peut garantir une position, on la travaille chaque mois."}
+        {tab === "ia" && "Le GEO : que les assistants IA connaissent et citent votre entreprise. Illustration, les réponses des IA varient."}
+        {tab === "ads" && "Google Ads : votre annonce en tête dès le lancement de la campagne, sur votre zone uniquement."}
+      </p>
     </div>
   );
 }

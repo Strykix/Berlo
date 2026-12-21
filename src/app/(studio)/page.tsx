@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Hero from "@/components/Hero";
 import System from "@/components/System";
-import LivePreview from "@/components/LivePreview";
 import MiniSite, { BrowserFrame } from "@/components/MiniSite";
 import Reel from "@/components/Reel";
 import MotionPacks from "@/components/MotionPacks";
@@ -13,6 +12,8 @@ import Reveal, { SectionHead } from "@/components/Reveal";
 import { faq, site } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/seo";
+import LivePreview from "@/components/LivePreview";
+import LoopVideo from "@/components/LoopVideo";
 
 export const metadata: Metadata = pageMetadata({
   title: { absolute: `${site.name} · Création de sites 3D, SEO et GEO · ${site.founder}` },
@@ -131,20 +132,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 02 Votre site en direct */}
-      <section id="direct" className="relative overflow-hidden border-t border-white/10 py-24 sm:py-32" data-orb="0.7,-0.25,0.75,0.5,0.75,0.3">
+      {/* Google, assistant IA, annonce */}
+      <section id="direct" className="relative border-t border-white/10 py-24 sm:py-32" data-orb="0.7,-0.25,0.75,0.5,0.75,0.3">
         <div className="wrap relative">
-          <SectionHead
-            title={
-              <>
-                Tapez votre nom, regardez le résultat.
-              </>
-            }
-            text="En dix secondes, voyez votre futur site, votre place sur Google, votre nom dans la réponse d'un assistant IA et votre annonce. Les mêmes outils que ceux qui ont construit cette page."
-          />
-          <Reveal>
-            <LivePreview />
-          </Reveal>
+          <LivePreview />
         </div>
       </section>
 
@@ -207,6 +198,34 @@ export default function Home() {
                 </Reveal>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* Projet client : Brøder */}
+      <section id="broder" data-orb="-0.55,-0.62,0.42,0.35,0.45,0.5" className="border-t border-white/10 py-24 sm:py-32">
+        <div className="wrap grid gap-12 lg:grid-cols-[1fr_320px] lg:items-center lg:gap-16">
+          <div>
+            <SectionHead
+              title="Brøder, agence de DJs à Paris."
+              text="Je lui ai présenté une refonte 3D de son site : c'est elle que vous voyez dans la vidéo. Puis j'ai fait en sorte qu'on la trouve, quand un client cherche un DJ sur Google ou pose la question à une IA."
+            />
+            <ul className="-mt-4 space-y-4 text-[15.5px] text-muted">
+              {[
+                "Une page par besoin : mariage à Paris, soirée d'entreprise, Île-de-France.",
+                "Cinq articles qui répondent aux questions de ses clients.",
+                "Des données structurées, pour que Google sache qui elle est et où elle travaille.",
+                "Un fichier llms.txt : la carte d'identité de l'agence, écrite pour les IA.",
+              ].map((t) => (
+                <li key={t} className="flex gap-3">
+                  <Check className="mt-1 shrink-0 text-[#3ddc84]" />
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="relative mx-auto aspect-[9/16] w-full max-w-[300px] overflow-hidden rounded-[30px] border border-white/15 bg-black">
+            <LoopVideo src="/videos/broder.mp4" poster="/videos/broder-poster.jpg" label="Refonte 3D du site de Brøder, filmée sur un écran d'ordinateur" />
           </div>
         </div>
       </section>

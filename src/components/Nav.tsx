@@ -6,7 +6,6 @@ import { site } from "@/lib/site";
 
 const links = [
   { href: "/#systeme", label: "Le système" },
-  { href: "/#direct", label: "Votre site en direct" },
   { href: "/#experiences", label: "Expériences" },
   { href: "/#studio", label: "Vidéo 3D" },
   { href: "/#offres", label: "Offres" },

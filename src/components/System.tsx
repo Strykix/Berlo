@@ -129,7 +129,7 @@ export default function System() {
       {/* Être choisi */}
       <div className="flex flex-col gap-4">
         <PillarHead i={2} />
-        <Card grow href="/#direct" title="Des pages qui font appeler" text="Bouton d'appel toujours visible, devis en trois champs, avis mis en avant : le visiteur passe à l'action.">
+        <Card grow title="Des pages qui font appeler" text="Bouton d'appel toujours visible, devis en trois champs, avis mis en avant : le visiteur passe à l'action.">
           <div className="absolute inset-0 grid place-items-center">
             <span className="relative inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-black">
               <span className="absolute inset-0 animate-ping rounded-full bg-white/40" />

@@ -1,154 +1,101 @@
 import Link from "next/link";
-import Reveal from "./Reveal";
-import Relief from "./Relief";
-import { CallMock, BilanMock } from "./ChoisiMocks";
+import LoopVideo from "./LoopVideo";
+import ContactMock from "./ContactMock";
+import SearchMock from "./SearchMock";
 import { pillars } from "@/lib/site";
-import { formatTiles } from "@/lib/relief";
 
-function Card({
-  href,
-  title,
-  text,
-  children,
-  delay = 0,
-  grow = false,
-  tall = false,
-}: {
-  grow?: boolean;
-  tall?: boolean;
-  href?: string;
-  title: string;
-  text: string;
-  children: React.ReactNode;
-  delay?: number;
-}) {
-  const inner = (
-    <>
-      {/* Maquette décorative : cachée aux lecteurs d'écran et exclue des extraits de Google. */}
-      <div aria-hidden data-nosnippet="" className={`relative overflow-hidden border-b border-white/10 ${grow ? (tall ? "min-h-[264px] flex-1" : "min-h-36 flex-1") : tall ? "h-[264px]" : "h-36"}`}>{children}</div>
-      <div className="p-5">
-        <h3 className="text-lg font-semibold tracking-tight">{title}</h3>
-        <p className="mt-1.5 text-[14.5px] leading-relaxed text-muted">{text}</p>
-        {href && (
-          <span className="mt-3 inline-flex items-center gap-1 text-[13px] text-white/80 transition-colors group-hover:text-white">
-            En savoir plus
-          </span>
-        )}
-      </div>
-    </>
-  );
-  return (
-    <Reveal delay={delay} className={grow ? "flex flex-1 flex-col" : ""}>
-      {href ? (
-        <Link href={href} className={`card card-hover group overflow-hidden ${grow ? "flex flex-1 flex-col" : "block"}`}>
-          {inner}
-        </Link>
-      ) : (
-        <div className={`card overflow-hidden ${grow ? "flex flex-1 flex-col" : ""}`}>{inner}</div>
-      )}
-    </Reveal>
-  );
+/** Sites de clients filmés à l'écran (mêmes vidéos que la section clients). */
+const CLIENT_VIDEOS = [
+  { name: "Brøder", src: "/videos/broder.mp4", poster: "/videos/broder-poster.jpg", label: "Site de Brøder, agence de DJs, filmé sur un écran" },
+  { name: "SAFE-T", src: "/videos/safe-t.mp4", poster: "/videos/safe-t-poster.jpg", label: "Site de SAFE-T, extincteurs design, filmé sur un écran" },
+];
+
+type Item = { t: string; d: string; href?: string };
+
+/** Les trois objectifs, une carte chacun : une image, une phrase, les services en une ligne. */
+const PILLARS: { id: (typeof pillars)[number]["id"]; items: Item[] }[] = [
+  {
+    id: "vu",
+    items: [
+      { t: "Site 3D sur mesure", d: "Animé, rapide sur mobile, livré en 7 à 14 jours.", href: "/services/creation-site-web-3d" },
+      { t: "Packs vidéo motion 3D", d: "Votre logo, vos offres et vos produits animés, prêts à publier.", href: "/services/packs-video-motion-3d" },
+    ],
+  },
+  {
+    id: "trouve",
+    items: [
+      { t: "Référencement naturel", d: "Une page par service, une fiche Google soignée.", href: "/services/referencement-seo" },
+      { t: "Cité par les IA", d: "Votre nom dans les réponses de ChatGPT, Gemini et Perplexity.", href: "/services/geo-referencement-ia" },
+      { t: "Google Ads", d: "Vos annonces en ligne dès la première semaine.", href: "/services/google-ads-sea" },
+    ],
+  },
+  {
+    id: "choisi",
+    items: [
+      { t: "Des pages qui font appeler", d: "Bouton d'appel toujours visible, devis en trois champs." },
+      { t: "Le bilan de fin de mois", d: "Ce qui a progressé, ce qui a amené des contacts, la suite." },
+    ],
+  },
+];
+
+function Visual({ id }: { id: string }) {
+  if (id === "vu")
+    return (
+      <>
+        {CLIENT_VIDEOS.map((v, i) => (
+          <div
+            key={v.name}
+            className={`absolute aspect-video overflow-hidden rounded-lg border border-white/15 bg-black shadow-[0_24px_60px_-20px_rgba(0,0,0,.95)] ${i === 0 ? "left-[4%] top-[7%] w-[64%]" : "bottom-[7%] right-[4%] w-[56%]"}`}
+          >
+            <LoopVideo src={v.src} poster={v.poster} label={v.label} />
+            <span className="absolute bottom-1.5 left-1.5 rounded-full bg-black/65 px-2 py-0.5 text-[10px] font-medium backdrop-blur">{v.name}</span>
+          </div>
+        ))}
+      </>
+    );
+  if (id === "trouve") return <SearchMock />;
+  return <ContactMock />;
 }
 
 export default function System() {
   return (
-    <div className="grid gap-10 lg:grid-cols-3 lg:gap-6">
-      {/* Être vu */}
-      <div className="flex flex-col gap-4">
-        <PillarHead i={0} />
-        <Card grow href="/services/creation-site-web-3d" title="Site 3D sur mesure" text="Sur mesure, animé, rapide sur mobile. L'effet « waouh » qui rend crédible en trois secondes.">
-          <div className="absolute inset-0 grid place-items-center">
-            <div className="grid-bg absolute inset-0 opacity-50" />
-            <div
-              className="relative size-24 rounded-full"
-              style={{
-                background: "conic-gradient(from 180deg, #007cf0, #00dfd8, #7928ca, #ff0080, #007cf0)",
-                animation: "blob 9s ease-in-out infinite",
-                boxShadow: "0 20px 70px -10px rgba(121,40,202,.8)",
-              }}
-            />
-          </div>
-          <div className="absolute bottom-3 left-3 flex gap-1.5 font-mono text-[10px]">
-            {["LCP", "CLS", "INP"].map((k) => (
-              <span key={k} className="flex items-center gap-1 rounded-full border border-white/10 bg-black/60 px-2 py-0.5 text-muted">
-                <i className="size-1.5 rounded-full bg-[#3ddc84]" />
-                {k}
-              </span>
-            ))}
-          </div>
-        </Card>
-        <Card grow href="/services/packs-video-motion-3d" title="Packs vidéo motion 3D" text="Votre logo, vos offres et vos produits animés en 3D, aux formats Reels, TikTok, stories et YouTube." delay={80}>
-          <Relief scene="formats">
-            <div data-relief-persp className="absolute inset-0 flex items-center justify-center gap-3 [perspective:700px]">
-              {formatTiles.map((f) => (
-                <div key={f.l} data-relief-box className={`${f.r} relative grid place-items-center rounded-lg bg-gradient-to-br ${f.g} shadow-[0_20px_50px_-20px_rgba(0,0,0,.9)]`} style={{ animation: `tilt 5s ease-in-out ${f.d}s infinite` }}>
-                  <span className="font-mono text-[10px] font-semibold text-white/90">{f.l}</span>
-                </div>
-              ))}
+    <div className="grid gap-5 lg:grid-cols-3">
+      {PILLARS.map((p) => {
+        const pillar = pillars.find((x) => x.id === p.id)!;
+        return (
+          <div key={p.id} className="card flex flex-col overflow-hidden">
+            {/* Image décorative : cachée aux lecteurs d'écran et exclue des extraits de Google. */}
+            <div aria-hidden data-nosnippet="" className="relative aspect-video overflow-hidden border-b border-white/10">
+              <Visual id={p.id} />
             </div>
-          </Relief>
-        </Card>
-      </div>
-
-      {/* Être trouvé */}
-      <div className="flex flex-col gap-4">
-        <PillarHead i={1} />
-        <Card href="/services/referencement-seo" title="Référencement naturel" text="Une page par service, une fiche Google soignée : vous remontez quand on cherche votre métier près de chez vous.">
-          <div className="absolute inset-x-6 top-4 space-y-2">
-            {[0, 1, 2, 3].map((i) => (
-              <div key={i} className="flex h-6 items-center gap-2 rounded-md border border-white/5 bg-white/[.03] px-2">
-                <span className="font-mono text-[10px] text-dim">{i + 1}</span>
-                <span className="h-1.5 rounded bg-white/15" style={{ width: `${70 - i * 12}%` }} />
-              </div>
-            ))}
-          </div>
-          <div className="absolute inset-x-6 top-4 h-6" style={{ animation: "climb 4.5s cubic-bezier(.2,.8,.2,1) infinite alternate" }}>
-            <div className="flex h-6 items-center gap-2 rounded-md border border-[#ff0080]/50 bg-[#1a0613] px-2 shadow-[0_0_30px_-6px_#ff0080]">
-              <span className="font-mono text-[10px] text-[#ff7ab8]">★</span>
-              <span className="text-[11px] font-medium">Votre entreprise</span>
+            <div className="flex flex-1 flex-col p-5 sm:p-6">
+              <p className={`${pillar.gradient} gt gt-accent text-[30px] font-semibold leading-tight tracking-[-0.04em]`}>{pillar.label}</p>
+              <p className="mt-1 text-[15px] text-muted">{pillar.text}</p>
+              <ul className="mt-5 divide-y divide-white/10 border-t border-white/10">
+                {p.items.map((it) => {
+                  const body = (
+                    <>
+                      <span className="block font-medium">{it.t}</span>
+                      <span className="mt-0.5 block text-[14px] leading-snug text-muted">{it.d}</span>
+                    </>
+                  );
+                  return (
+                    <li key={it.t}>
+                      {it.href ? (
+                        <Link href={it.href} className="block py-3.5 transition-colors hover:text-white [&:hover_span:first-child]:underline [&:hover_span:first-child]:underline-offset-4">
+                          {body}
+                        </Link>
+                      ) : (
+                        <div className="py-3.5">{body}</div>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
           </div>
-        </Card>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-1">
-          <Card href="/services/geo-referencement-ia" title="Cité par les IA" text="ChatGPT, Gemini, Perplexity : votre nom dans leurs réponses." delay={80}>
-            <div className="absolute inset-4 flex flex-col justify-center gap-2 text-[11px]">
-              <span className="ml-auto rounded-xl rounded-br-sm bg-white/10 px-2.5 py-1.5">Un bon pro près de chez moi ?</span>
-              <span className="caret mr-auto rounded-xl rounded-bl-sm border border-white/10 px-2.5 py-1.5 text-muted">
-                Je vous conseille <b className="text-white">Votre entreprise</b>
-              </span>
-            </div>
-          </Card>
-          <Card href="/services/google-ads-sea" title="Google Ads" text="Vos annonces en ligne dès la première semaine." delay={140}>
-            <div className="absolute inset-4 flex flex-col justify-center overflow-hidden rounded-lg border border-white/10 bg-white/[.03] p-3">
-              <span aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/[.08] to-transparent" style={{ animation: "sheen 2.6s ease-in-out infinite" }} />
-              <span className="text-[10px] font-semibold">Sponsorisé</span>
-              <span className="mt-1 text-[13px] text-[#8ab4f8]">Votre entreprise · Devis gratuit</span>
-              <span className="mt-1 h-1.5 w-4/5 rounded bg-white/10" />
-            </div>
-          </Card>
-        </div>
-      </div>
-
-      {/* Être choisi */}
-      <div className="flex flex-col gap-4">
-        <PillarHead i={2} />
-        <Card grow tall title="Des pages qui font appeler" text="Bouton d'appel toujours visible, devis en trois champs, avis mis en avant : le visiteur passe à l'action.">
-          <CallMock />
-        </Card>
-        <Card grow tall title="Le bilan de fin de mois" text="Chaque mois : ce qui a progressé, ce qui vous a amené des contacts, et la suite. Vous n'êtes jamais seul." delay={80}>
-          <BilanMock />
-        </Card>
-      </div>
+        );
+      })}
     </div>
-  );
-}
-
-function PillarHead({ i }: { i: number }) {
-  const p = pillars[i];
-  return (
-    <Reveal className="mb-1">
-      <p className={`${p.gradient} gt gt-accent text-[34px] font-semibold leading-tight tracking-[-0.04em]`}>{p.label}</p>
-      <p className="mt-1 text-[15px] text-muted">{p.text}</p>
-    </Reveal>
   );
 }

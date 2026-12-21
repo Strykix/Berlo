@@ -3,12 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { site, legal } from "@/lib/site";
-import { CONTACT_LIMITS as L, EMAIL_RE, PHONE_RE, PREFILL_EVENT, type ContactError, type PrefillDetail } from "@/lib/contact";
+import { CONTACT_LIMITS as L, EMAIL_RE, PHONE_RE, type ContactError } from "@/lib/contact";
 
 type Status = "idle" | "sending" | "ok" | "error";
 
 export default function Contact() {
-  const [v, setV] = useState({ nom: "", entreprise: "", metier: "", ville: "", contact: "", site: "", message: "", website: "" });
+  /* Trois champs seulement : le reste se dit pendant l'appel. « metier » reçoit l'activité et la ville. */
+  const [v, setV] = useState({ nom: "", contact: "", metier: "", website: "" });
   const [status, setStatus] = useState<Status>("idle");
   const [err, setErr] = useState("");
   const shownAt = useRef(0);
@@ -17,17 +18,6 @@ export default function Contact() {
 
   useEffect(() => {
     shownAt.current = Date.now();
-    const on = (e: Event) => {
-      const d = (e as CustomEvent<PrefillDetail>).detail || {};
-      setV((s) => ({
-        ...s,
-        entreprise: d.entreprise ?? s.entreprise,
-        metier: d.metier ?? s.metier,
-        ville: d.ville ?? s.ville,
-      }));
-    };
-    window.addEventListener(PREFILL_EVENT, on);
-    return () => window.removeEventListener(PREFILL_EVENT, on);
   }, []);
 
   const set = (k: keyof typeof v) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setV((s) => ({ ...s, [k]: e.target.value }));
@@ -80,27 +70,15 @@ export default function Contact() {
   return (
     <form onSubmit={submit} className="card p-5 sm:p-7" noValidate>
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Prénom et nom" id="c-nom">
-          <input id="c-nom" className="field" maxLength={L.nom} value={v.nom} onChange={set("nom")} autoComplete="name" required aria-invalid={status === "error" && invalid.nom} aria-describedby="c-erreur" />
-        </Field>
-        <Field label="Entreprise" id="c-ent">
-          <input id="c-ent" className="field" maxLength={L.entreprise} value={v.entreprise} onChange={set("entreprise")} autoComplete="organization" />
-        </Field>
-        <Field label="Métier" id="c-met">
-          <input id="c-met" className="field" maxLength={L.metier} value={v.metier} onChange={set("metier")} placeholder="Restaurant, artisan, coach…" />
-        </Field>
-        <Field label="Ville" id="c-vil">
-          <input id="c-vil" className="field" maxLength={L.ville} value={v.ville} onChange={set("ville")} autoComplete="address-level2" />
+        <Field label="Votre prénom" id="c-nom">
+          <input id="c-nom" className="field" maxLength={L.nom} value={v.nom} onChange={set("nom")} autoComplete="given-name" required aria-invalid={status === "error" && invalid.nom} aria-describedby="c-erreur" />
         </Field>
         <Field label="Téléphone ou e-mail" id="c-con">
-          <input id="c-con" className="field" maxLength={L.contact} value={v.contact} onChange={set("contact")} autoComplete="email" required aria-invalid={status === "error" && invalid.contact} aria-describedby="c-erreur" />
-        </Field>
-        <Field label="Site actuel (si vous en avez un)" id="c-site">
-          <input id="c-site" className="field" maxLength={L.site} value={v.site} onChange={set("site")} inputMode="url" placeholder="www…" />
+          <input id="c-con" className="field" maxLength={L.contact} value={v.contact} onChange={set("contact")} autoComplete="tel" required aria-invalid={status === "error" && invalid.contact} aria-describedby="c-erreur" />
         </Field>
       </div>
-      <Field label="Votre besoin, en deux phrases" id="c-msg" className="mt-4">
-        <textarea id="c-msg" className="field min-h-[110px] resize-y" maxLength={L.message} value={v.message} onChange={set("message")} placeholder="Ex. : je veux plus d'appels sur ma ville, mon site actuel date de 2015…" />
+      <Field label="Votre activité et votre ville (facultatif)" id="c-act" className="mt-4">
+        <input id="c-act" className="field" maxLength={L.metier} value={v.metier} onChange={set("metier")} placeholder="Ex. : restaurant à Lille" />
       </Field>
       {/* Piège à robots */}
       <input tabIndex={-1} autoComplete="off" className="absolute -left-[9999px]" aria-hidden value={v.website} onChange={set("website")} />
@@ -129,7 +107,7 @@ export default function Contact() {
         )}
       </p>
       <p className="text-xs leading-relaxed text-dim">
-        Vos informations servent uniquement à {legal.person} ({site.name}, EI) pour répondre à votre demande et suivre nos échanges. Nom et moyen de contact
+        Vos informations servent uniquement à {legal.person} ({site.name}, EI) pour répondre à votre demande et suivre nos échanges. Prénom et moyen de contact
         obligatoires. Conservation : au plus {legal.retention}. Ni revente, ni prospection. Accès, rectification, suppression :{" "}
         <a className="underline" href={`mailto:${site.contact.email}`}>
           {site.contact.email}
@@ -146,7 +124,7 @@ export default function Contact() {
 
 const ERRORS: Record<ContactError, string> = {
   not_configured: "Le formulaire n'est pas encore relié à une boîte mail.",
-  invalid: "Vérifiez votre nom et votre téléphone ou e-mail.",
+  invalid: "Vérifiez votre prénom et votre téléphone ou e-mail.",
   rate_limited: "Plusieurs envois d'affilée : réessayez dans quelques minutes.",
   send_failed: "L'envoi a échoué, réessayez dans un instant.",
 };

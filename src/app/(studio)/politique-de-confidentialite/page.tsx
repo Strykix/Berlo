@@ -27,7 +27,7 @@ export default function PolitiqueConfidentialite() {
       <LegalSection title="Quelles données, et d'où elles viennent">
         <ul className="list-disc space-y-1.5 pl-5">
           <li>
-            Le formulaire de contact : votre nom et un moyen de vous recontacter (téléphone ou e-mail), obligatoires ; votre entreprise, votre métier, votre ville, l&apos;adresse de votre site actuel et votre message, facultatifs. Sans nom ni moyen de contact, il est impossible de vous répondre.
+            Le formulaire de contact : votre prénom et un moyen de vous recontacter (téléphone ou e-mail), obligatoires ; votre activité et votre ville, facultatives. Sans prénom ni moyen de contact, il est impossible de vous répondre.
           </li>
           <li>Les échanges qui suivent votre demande, par e-mail, téléphone ou visio.</li>
           <li>

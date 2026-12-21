@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     dated(site.url, "/"),
     ...services.map((s) => dated(`${site.url}/services/${s.slug}`, "/services")),
+    dated(`${site.url}/loic-berger`, "/loic-berger"),
     dated(`${site.url}/mentions-legales`, "/mentions-legales"),
     dated(`${site.url}/politique-de-confidentialite`, "/politique-de-confidentialite"),
     dated(`${site.url}/politique-cookies`, "/politique-cookies"),

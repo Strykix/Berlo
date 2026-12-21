@@ -118,20 +118,24 @@ export async function POST(req: Request) {
       return reply({ error: "not_configured" }, 503);
     }
 
+    // Le formulaire envoie prénom, contact et activité ; les autres champs restent acceptés mais ne sont écrits que s'ils sont remplis.
     const lines: [string, string][] = [
-      ["Nom", data.nom],
-      ["Entreprise", data.entreprise],
-      ["Métier", data.metier],
-      ["Ville", data.ville],
+      ["Prénom", data.nom],
       ["Contact", data.contact],
+      ["Activité et ville", data.metier],
+      ["Entreprise", data.entreprise],
+      ["Ville", data.ville],
       ["Site actuel", data.site],
       ["Besoin", data.message],
     ];
-    const text = lines.map(([k, v]) => `${k} : ${v || "—"}`).join("\n");
+    const text = lines
+      .filter(([k, v]) => v || k === "Activité et ville")
+      .map(([k, v]) => `${k} : ${v || "—"}`)
+      .join("\n");
     // VERCEL_ENV absent (machine locale, autre hébergeur) : traité comme la production.
     const env = process.env.VERCEL_ENV;
     const prefix = env && env !== "production" ? "[aperçu] " : "";
-    const subject = `${prefix}Nouvelle demande : ${data.nom}${data.entreprise ? ` (${data.entreprise})` : ""}`;
+    const subject = `${prefix}Nouvelle demande : ${data.nom}${data.metier ? ` (${data.metier})` : ""}`;
 
     const send = (withReplyTo: boolean) =>
       fetch("https://api.resend.com/emails", {

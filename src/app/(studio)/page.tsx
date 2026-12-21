@@ -2,17 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Hero from "@/components/Hero";
 import System from "@/components/System";
-import Reel from "@/components/Reel";
-import MotionPacks from "@/components/MotionPacks";
-import Experiences from "@/components/Experiences";
 import Contact from "@/components/Contact";
 import AnimPause from "@/components/AnimPause";
 import Reveal, { SectionHead } from "@/components/Reveal";
-import { faq, site } from "@/lib/site";
+import { faq, site, pillars } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/seo";
 import LivePreview from "@/components/LivePreview";
 import LoopVideo from "@/components/LoopVideo";
+import Journey from "@/components/Journey";
 
 export const metadata: Metadata = pageMetadata({
   title: { absolute: `${site.name} · Création de sites 3D, SEO et GEO · ${site.founder}` },
@@ -38,14 +36,12 @@ const skills = [
   "Copywriting",
 ];
 
-const compare = [
-  ["Première impression", "Un modèle déjà vu cent fois", "Design sur mesure, 3D et animations"],
-  ["Sur mobile", "Lent, boutons minuscules", "Rapide, bouton d'appel toujours visible"],
-  ["Sur Google", "Une page fourre-tout", "Une page par service, fiche Google soignée"],
-  ["Dans les IA", "Invisible", "Informations structurées et citables"],
-  ["Publicité", "Des clics qui finissent sur l'accueil", "Annonces reliées à des pages qui convertissent"],
-  ["Réseaux sociaux", "Des photos postées quand on y pense", "Des vidéos motion 3D prêtes à publier"],
-  ["Après la mise en ligne", "Plus de nouvelles", "Un bilan à chaque fin de mois"],
+/** Ce qui donne envie de parcourir et de cliquer (faits du site, sans superlatif). */
+const nextGen = [
+  { t: "La 3D qui réagit", d: "Votre lieu ou votre produit en relief, qui bouge quand on fait défiler la page." },
+  { t: "Un récit à chaque défilement", d: "Les textes, les images et les étapes arrivent au bon moment, comme dans une appli." },
+  { t: "Des boutons qu'on a envie de toucher", d: "Chaque bouton répond au survol et au doigt, et l'appel reste toujours à portée de main." },
+  { t: "Rapide, même en 3D", d: "Le texte s'affiche d'abord, la 3D ensuite, allégée sur téléphone." },
 ];
 
 const steps = [
@@ -56,24 +52,12 @@ const steps = [
   { t: "Croissance", d: "Chaque mois, un bilan clair : ce qui marche, ce qu'on fait ensuite.", m: "Chaque mois" },
 ];
 
-const offers = [
-  {
-    name: "Lancement",
-    for: "Pour exister en ligne, proprement.",
-    items: ["Site vitrine 3D sur mesure", "Textes rédigés avec vous", "Mobile, rapide, sécurisé (HTTPS)", "Formulaire et bouton d'appel", "Search Console et fiche Google", "Mentions légales et cookies"],
-  },
-  {
-    name: "Croissance",
-    for: "Pour remonter sur Google et dans les IA.",
-    featured: true,
-    items: ["Tout le pack Lancement", "Une page par service et par ville", "GEO : être cité par les assistants IA", "Avis Google mis en avant", "Mises à jour du site", "Bilan de fin de mois"],
-  },
-  {
-    name: "Accélération",
-    for: "Pour une campagne en ligne en une semaine.",
-    items: ["Tout le pack Croissance", "Campagnes Google Ads gérées", "Pages d'atterrissage dédiées", "Suivi des appels et des devis", "Pack vidéo motion 3D pour vos réseaux", "Textes de publication prêts à poster"],
-  },
-];
+/** L'offre unique, rangée par objectif (mêmes contenus que les trois anciennes formules). */
+const offer = [
+  { id: "vu", items: ["Site vitrine 3D sur mesure", "Textes rédigés avec vous", "Mobile, rapide, sécurisé (HTTPS)", "Pack vidéo motion 3D pour vos réseaux", "Textes de publication prêts à poster", "Mentions légales et cookies"] },
+  { id: "trouve", items: ["Search Console et fiche Google", "Une page par service et par ville", "GEO : être cité par les assistants IA", "Campagnes Google Ads gérées", "Pages d'atterrissage dédiées"] },
+  { id: "choisi", items: ["Formulaire et bouton d'appel", "Avis Google mis en avant", "Suivi des appels et des devis", "Mises à jour du site", "Bilan de fin de mois"] },
+] as const;
 
 /** Vidéos de sites clients (ajouter une ligne par client, avec son accord). */
 const clients = [
@@ -91,13 +75,6 @@ const clients = [
     poster: "/videos/safe-t-poster.jpg",
     label: "Site de SAFE-T, extincteurs design, filmé sur un écran d'ordinateur",
   },
-];
-
-/** Ce qui a été fait pour Brøder (faits donnés par le propriétaire). */
-const broderWork = [
-  { k: "SEO", t: "Être trouvée sur Google", v: "Une page par besoin : mariage à Paris, soirée d'entreprise, Île-de-France. Cinq articles qui répondent aux questions de ses clients." },
-  { k: "GEO", t: "Être citée par les IA", v: "Des données structurées pour que Google et les IA sachent qui elle est et où elle travaille, et un fichier llms.txt : la carte d'identité de l'agence, écrite pour les IA." },
-  { k: "SEA", t: "Passer devant les concurrents", v: "Des annonces Google Ads, pour apparaître en tête quand on cherche un DJ." },
 ];
 
 const faqLd = {
@@ -133,6 +110,14 @@ export default function Home() {
         </div>
       </div>
 
+      {/* 06 Méthode */}
+      <section id="methode" data-orb="0.82,0.62,0.34,0.5,0.25,1.05" className="border-t border-white/10 py-24 sm:py-32">
+        <div className="wrap">
+          <SectionHead title="De l'appel à vos premiers clients, en cinq étapes." />
+          <Journey steps={steps} />
+        </div>
+      </section>
+
       {/* 01 Le système */}
       <section id="systeme" className="relative py-24 sm:py-32" data-orb="0.62,0.35,0.55,0.35,0.8,0.15">
         <div className="wrap">
@@ -155,34 +140,21 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 03 Avant / après */}
-      <section id="comparatif" data-orb="0.68,0.3,0.5,0.2,0.7,0.45" className="border-t border-white/10 py-24 sm:py-32">
-        <div className="wrap">
-          <SectionHead title="Un site classique, ou un site qui travaille." />
-          <Reveal className="card overflow-hidden">
-            <div className="grid grid-cols-[1fr_1fr] border-b border-white/10 text-sm sm:grid-cols-[200px_1fr_1fr]">
-              <span className="hidden p-4 sm:block" />
-              <span className="p-4 text-muted">Un site classique</span>
-              <span className="flex items-center gap-2 p-4 font-medium">
-                <span className="size-2 rounded-full g-2" /> Avec le studio
-              </span>
-            </div>
-            {compare.map(([k, a, b]) => (
-              <div key={k} className="grid grid-cols-[1fr_1fr] border-b border-white/5 text-[14.5px] last:border-0 sm:grid-cols-[200px_1fr_1fr]">
-                <span className="col-span-2 px-4 pt-4 font-mono text-[11px] uppercase tracking-wider text-dim sm:col-span-1 sm:py-4 sm:text-xs">{k}</span>
-                <span className="flex items-start gap-2 p-4 text-dim">
-                  <span aria-hidden className="mt-0.5">✕</span>
-                  <span className="sr-only">{k}, site classique : </span>
-                  {a}
-                </span>
-                <span className="flex items-start gap-2 p-4">
-                  <Check className="mt-0.5 shrink-0 text-[#3ddc84]" />
-                  <span className="sr-only">{k}, avec le studio : </span>
-                  {b}
-                </span>
-              </div>
+      {/* Un site qui donne envie d'être parcouru */}
+      <section id="nouvelle-generation" data-orb="-0.7,0.3,0.45,0.3,0.45,0.45" className="border-t border-white/10 py-24 sm:py-32">
+        <div className="wrap grid lg:grid-cols-2 lg:gap-16">
+          <SectionHead
+            title="Un site qui donne envie d'être parcouru."
+            text="Vos clients naviguent toute la journée sur des applis qui bougent, réagissent au doigt et racontent quelque chose à chaque geste. Votre site leur parle la même langue : on le parcourt par plaisir, et on clique."
+          />
+          <ul className="self-start divide-y divide-white/10 border-y border-white/10">
+            {nextGen.map((n) => (
+              <li key={n.t} className="py-4">
+                <p className="font-medium">{n.t}</p>
+                <p className="mt-1 text-[15px] leading-relaxed text-muted">{n.d}</p>
+              </li>
             ))}
-          </Reveal>
+          </ul>
         </div>
       </section>
 
@@ -210,141 +182,40 @@ export default function Home() {
           </Link>
         </div>
 
-        <div className="wrap mt-20">
-          <h3 className="text-[clamp(24px,3.4vw,36px)] font-semibold leading-tight tracking-[-0.03em]">Ce que j&apos;ai fait pour Brøder</h3>
-          <p className="mt-4 max-w-[680px] text-[17px] leading-relaxed text-muted">
-            Brøder est une agence de DJs à Paris. Je lui ai présenté une refonte 3D de son site, celle de la vidéo, puis j&apos;ai travaillé sa visibilité face à ses concurrents : sur Google, dans les réponses des IA et dans les annonces.
-          </p>
-          <dl className="mt-10 divide-y divide-white/10 border-y border-white/10">
-            {broderWork.map((w) => (
-              <div key={w.k} className="grid gap-2 py-6 sm:grid-cols-[90px_240px_1fr] sm:gap-6">
-                <dt className="font-mono text-sm text-dim">{w.k}</dt>
-                <dd className="font-medium">{w.t}</dd>
-                <dd className="text-[15.5px] leading-relaxed text-muted">{w.v}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      {/* 05 Expériences */}
-      <section id="experiences" data-orb="0.66,0.36,0.5,0.5,0.6,0.7" className="border-t border-white/10 py-24 sm:py-32">
-        <div className="wrap">
-          <SectionHead
-            title={
-              <>
-                Des sites qu&apos;on visite, pas qu&apos;on lit.
-              </>
-            }
-            text="Séquences cinématiques au scroll, scènes 3D, mini-jeux qui offrent une réduction : des expériences à l'image de votre marque, légères et utiles. Deux concepts imaginés pour vous, à ouvrir en plein écran."
-          />
-          <Experiences />
-        </div>
-      </section>
-
-      {/* 06 Studio */}
-      <section id="studio" className="relative overflow-hidden border-t border-white/10 py-24 sm:py-32" data-orb="0.72,0.32,0.55,0.4,0.8,0.75">
-        <div className="wrap relative">
-          <SectionHead
-            title={
-              <>
-                Des vidéos 3D qui arrêtent le scroll.
-              </>
-            }
-            text="Des packs de vidéos en motion design 3D pour votre entreprise : votre logo, vos offres et vos produits animés à vos couleurs, prêts à publier sur Instagram, TikTok, Facebook, LinkedIn et YouTube. Sans tournage, sans passer devant la caméra."
-          />
-          <div className="grid items-center gap-10 lg:grid-cols-[340px_1fr] lg:gap-14">
-            <Reveal>
-              <Reel />
-              <p className="mt-4 text-center text-xs text-dim">Format vertical pour Reels, TikTok et stories. Pour vous : votre logo, votre offre, vos couleurs.</p>
-            </Reveal>
-            <Reveal delay={100}>
-              <MotionPacks />
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* Qui est derrière */}
-      <section id="loic" data-orb="0.55,0,0.8,0.3,0.75,0.9" className="border-t border-white/10 py-24 sm:py-32">
-        <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-center">
-          <Reveal>
-            <h2 className="text-[clamp(30px,4.4vw,50px)] font-semibold leading-[1.04] tracking-[-0.04em]">
-              Loïc Berger, ingénieur avant d&apos;être créateur de sites.
-            </h2>
-            <p className="mt-6 max-w-[520px] text-[17px] leading-relaxed text-muted">
-              J&apos;ai passé des années à concevoir des systèmes pour de très grandes entreprises. Aujourd&apos;hui, je mets ces outils au service des PME et des indépendants : un site qui impressionne, qui est trouvé, et qui fait appeler. Avec une seule personne au bout du fil.
-            </p>
-            <Link href="#contact" className="btn btn-primary mt-8">
-              Parlons de votre projet
-            </Link>
-          </Reveal>
-          <Reveal delay={100} className="grid gap-3 sm:grid-cols-2">
-            {[
-              { k: "Cloud & IA", v: "6 ans d'avant-vente et d'architecture chez Accenture Industry X, pour Airbus, Renault, Schneider Electric et GRDF." },
-              { k: "IA de pointe", v: "J'évalue les réponses de modèles d'IA de pointe avec des grilles d'experts." },
-              { k: "Produits", v: "Je conçois et je code mes propres SaaS, de l'idée à la mise en production." },
-              { k: "Motion 3D", v: "Je crée moi-même les animations et les vidéos 3D, du site jusqu'à vos réseaux." },
-            ].map((f) => (
-              <div key={f.k} className="card cross p-5">
-                <p className="eyebrow !text-[11px]">{f.k}</p>
-                <p className="mt-2 text-[15px] leading-relaxed">{f.v}</p>
-              </div>
-            ))}
-          </Reveal>
-        </div>
-      </section>
-
-      {/* 06 Méthode */}
-      <section id="methode" data-orb="0.7,0.38,0.5,0.55,0.8,1.05" className="border-t border-white/10 py-24 sm:py-32">
-        <div className="wrap">
-          <SectionHead title="De l'appel à vos premiers clients, en cinq étapes." />
-          <ol className="relative grid gap-4 md:grid-cols-5">
-            <span aria-hidden className="absolute left-0 right-0 top-[22px] hidden h-px bg-gradient-to-r from-[#007cf0] via-[#ff0080] to-[#f9cb28] opacity-50 md:block" />
-            {steps.map((s, i) => (
-              <Reveal as="li" key={s.t} delay={i * 80} className="relative">
-                <span className="relative z-10 grid size-11 place-items-center rounded-full border border-white/15 bg-black font-mono text-sm">{String(i + 1).padStart(2, "0")}</span>
-                <p className="mt-5 font-mono text-[11px] uppercase tracking-wider text-dim">{s.m}</p>
-                <h3 className="mt-1.5 text-lg font-semibold tracking-tight">{s.t}</h3>
-                <p className="mt-1.5 text-[14.5px] leading-relaxed text-muted">{s.d}</p>
-              </Reveal>
-            ))}
-          </ol>
-        </div>
       </section>
 
       {/* 07 Offres */}
       <section id="offres" data-orb="0,-0.28,1.05,0.7,0.75,1.2" className="border-t border-white/10 py-24 sm:py-32">
         <div className="wrap">
           <SectionHead
-            title={
-              <>
-                Choisissez votre point de départ, on grandit ensuite.
-              </>
-            }
-            text="Site à partir de 2 997 €, gestion du référencement à partir de 300 € par mois. Le tarif exact dépend de votre projet : il est annoncé après l'appel de 20 minutes, par écrit, sans surprise. Le nom de domaine est toujours à votre nom."
+            title="Une seule offre, pour être vu, trouvé et choisi."
+            text="Le tarif dépend de votre projet : il est annoncé après l'appel de 20 minutes, par écrit, sans surprise. Le nom de domaine est toujours à votre nom."
           />
-          <div className="grid gap-5 lg:grid-cols-3">
-            {offers.map((o, i) => (
-              <Reveal key={o.name} delay={i * 80} className={`card flex flex-col rounded-2xl p-6 sm:p-7 ${o.featured ? "glow-border lg:-translate-y-3" : ""}`}>
-                <div className="flex items-center justify-between">
-                  <h3 className="text-xl font-semibold tracking-tight">{o.name}</h3>
-                  {o.featured && <span className="rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-black">Recommandé</span>}
-                </div>
-                <p className="mt-2 text-muted">{o.for}</p>
-                <ul className="mt-6 space-y-3 text-[14.5px]">
-                  {o.items.map((it) => (
-                    <li key={it} className="flex gap-2.5">
-                      <Check className={`mt-0.5 shrink-0 ${o.featured ? "text-[#ff4fa3]" : "text-white/60"}`} />
-                      {it}
-                    </li>
-                  ))}
-                </ul>
-                <Link href="#contact" className={`btn mt-8 ${o.featured ? "btn-primary" : "btn-ghost"}`}>
-                  Demander un devis
-                </Link>
-              </Reveal>
-            ))}
+          <div className="card glow-border rounded-2xl p-6 sm:p-9">
+            <div className="grid gap-10 lg:grid-cols-3 lg:gap-8">
+              {offer.map((g) => {
+                const p = pillars.find((x) => x.id === g.id)!;
+                return (
+                  <div key={g.id}>
+                    <p className={`${p.gradient} gt gt-accent text-[28px] font-semibold leading-tight tracking-[-0.04em]`}>{p.label}</p>
+                    <ul className="mt-5 space-y-3 text-[15px]">
+                      {g.items.map((it) => (
+                        <li key={it} className="flex gap-2.5">
+                          <Check className="mt-0.5 shrink-0 text-white/60" />
+                          {it}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
+            </div>
+            <div className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-muted">Un premier appel de 20 minutes, sans engagement.</p>
+              <Link href="#contact" className="btn btn-primary">
+                Demander un devis
+              </Link>
+            </div>
           </div>
         </div>
       </section>

@@ -6,9 +6,8 @@ import { site } from "@/lib/site";
 
 const links = [
   { href: "/#systeme", label: "Le système" },
-  { href: "/#experiences", label: "Expériences" },
-  { href: "/#studio", label: "Vidéo 3D" },
-  { href: "/#offres", label: "Offres" },
+  { href: "/#offres", label: "Offre" },
+  { href: "/loic-berger", label: "À propos" },
 ];
 
 export default function Nav() {

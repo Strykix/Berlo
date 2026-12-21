@@ -27,6 +27,3 @@ export const CONTACT_MIN_DELAY_MS = 3000;
 export type ContactError = "invalid" | "not_configured" | "send_failed" | "rate_limited";
 export type ContactResponse = { ok: true } | { error: ContactError };
 
-/** Événement envoyé par l'aperçu en direct pour préremplir le formulaire. */
-export const PREFILL_EVENT = "berlo:prefill";
-export type PrefillDetail = { entreprise?: string; metier?: string; ville?: string };

@@ -134,15 +134,23 @@ body {
 @keyframes bar { 0% { transform: scaleY(.2); } 100% { transform: scaleY(1); } }
 @keyframes sheen { from { transform: translateX(-120%); } to { transform: translateX(220%); } }
 
-/* Carte « Des pages qui font appeler » : la page défile, un doigt appuie, l'appel part (boucle de 9 s). */
-@keyframes call-scroll { 0%, 6% { transform: translateY(0); } 34%, 88% { transform: translateY(-44%); } 96%, 100% { transform: translateY(0); } }
-@keyframes call-tap { 0%, 40% { opacity: 0; transform: scale(.3); } 43% { opacity: .9; transform: scale(1); } 50%, 100% { opacity: 0; transform: scale(1.9); } }
-@keyframes call-off { 0%, 44% { opacity: 1; } 47%, 84% { opacity: 0; } 87%, 100% { opacity: 1; } }
-@keyframes call-on { 0%, 44% { opacity: 0; } 47%, 84% { opacity: 1; } 87%, 100% { opacity: 0; } }
 
-/* Carte « Le bilan de fin de mois » : les lignes arrivent quand la carte apparaît (classes posées par BilanMock). */
-.bilan-wait .bilan-row { opacity: 0; }
-.bilan-play .bilan-row { animation: rise .7s cubic-bezier(.2,.8,.2,1) both; }
+/* Parcours client (Journey.tsx) : chaque scène s'anime quand la comète l'atteint (data-on="1"). */
+@keyframes journey-eq { 0%, 100% { transform: scaleY(.35); } 50% { transform: scaleY(1); } }
+@keyframes journey-ring { 0%, 100% { box-shadow: 0 0 0 0 rgba(61,220,132,.5); } 70% { box-shadow: 0 0 0 12px rgba(61,220,132,0); } }
+.journey-eq { transform: scaleY(.35); }
+.journey-scene[data-on="1"] .journey-eq { animation: journey-eq .9s ease-in-out infinite; }
+.journey-tick { color: transparent; transition: background-color .3s, color .3s, border-color .3s; }
+.journey-scene[data-on="1"] .journey-tick { background: #ffd27a; border-color: #ffd27a; color: #000; }
+.journey-fill { transform: scaleX(0); transition: transform 1.6s cubic-bezier(.2,.8,.2,1) .2s; }
+.journey-scene[data-on="1"] .journey-fill { transform: scaleX(1); }
+.journey-rise { opacity: 0; transform: translateY(8px); transition: opacity .6s, transform .6s; }
+.journey-scene[data-on="1"] .journey-rise { opacity: 1; transform: none; }
+.journey-draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1) .2s; }
+.journey-scene[data-on="1"] .journey-draw { stroke-dashoffset: 0; }
+.journey-area { opacity: 0; transition: opacity 1s .9s; }
+.journey-scene[data-on="1"] .journey-area { opacity: 1; }
+.journey-scene[data-on="1"] .journey-ring { animation: journey-ring 1.4s ease-out infinite; }
 
 details > summary { list-style: none; cursor: pointer; }
 details > summary::-webkit-details-marker { display: none; }
@@ -161,3 +169,8 @@ input, textarea, select { font: inherit; }
 
 /* Grain argentique (démos) */
 .film-grain::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 40; opacity: .07; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* Carte « Être trouvé » : onde du clic sur l'annonce (SearchMock). */
+@keyframes search-ripple { from { opacity: .9; transform: translate(-50%, -50%) scale(.3); } to { opacity: 0; transform: translate(-50%, -50%) scale(1.7); } }
+/* Carte « Être choisi » : le bouton « décrocher » de l'appel entrant pulse (ContactMock). Nom distinct du « ping » de Tailwind. */
+@keyframes answer-ring { 0% { box-shadow: 0 0 0 0 rgba(61,220,132,.6); } 70%, 100% { box-shadow: 0 0 0 1.6cqw rgba(61,220,132,0); } }

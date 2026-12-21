@@ -288,11 +288,22 @@ export default function Orb() {
       let vel = 0;
       let spin = 0;
       const cur: State = { ...target() };
+
+      // Sur téléphone, les programmes graphiques sont préparés en arrière-plan avant la première image,
+      // pour ne pas bloquer la page pendant leur compilation.
+      let ready = !small;
+      if (small) {
+        renderer.compileAsync(scene, camera).then(
+          () => (ready = true),
+          () => (ready = true),
+        );
+      }
       const t0 = performance.now();
 
       const frame = (now: number) => {
         raf = requestAnimationFrame(frame);
         if (document.hidden) return;
+        if (!ready) return;
         if (small && now - last < 30) return; // 30 images/s sur téléphone
         const dt = Math.min(0.05, (now - last) / 1000);
         last = now;

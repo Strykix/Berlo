@@ -8,7 +8,6 @@ import Reveal, { SectionHead } from "@/components/Reveal";
 import { faq, site, pillars } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/seo";
-import LivePreview from "@/components/LivePreview";
 import LoopVideo from "@/components/LoopVideo";
 import Journey from "@/components/Journey";
 
@@ -130,13 +129,6 @@ export default function Home() {
             text="Un site seul ne suffit pas, une pub seule non plus. Je construis les trois briques qui font venir des clients, et je les fais travailler ensemble."
           />
           <System />
-        </div>
-      </section>
-
-      {/* Google, assistant IA, annonce */}
-      <section id="direct" className="relative border-t border-white/10 py-24 sm:py-32" data-orb="0.7,-0.25,0.75,0.5,0.75,0.3">
-        <div className="wrap relative">
-          <LivePreview />
         </div>
       </section>
 

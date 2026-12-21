@@ -1,7 +1,7 @@
 import Link from "next/link";
 import LoopVideo from "./LoopVideo";
 import ContactMock from "./ContactMock";
-import SearchMock from "./SearchMock";
+import LivePreview from "./LivePreview";
 import { pillars } from "@/lib/site";
 
 /** Sites de clients filmés à l'écran (mêmes vidéos que la section clients). */
@@ -53,7 +53,7 @@ function Visual({ id }: { id: string }) {
         ))}
       </>
     );
-  if (id === "trouve") return <SearchMock />;
+  if (id === "trouve") return <LivePreview />;
   return <ContactMock />;
 }
 

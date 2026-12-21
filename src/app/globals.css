@@ -170,7 +170,7 @@ input, textarea, select { font: inherit; }
 /* Grain argentique (démos) */
 .film-grain::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 40; opacity: .07; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 
-/* Carte « Être trouvé » : onde du clic sur l'annonce (SearchMock). */
+/* Onde du clic dans l'animation de la carte « Être choisi » (ContactMock). */
 @keyframes search-ripple { from { opacity: .9; transform: translate(-50%, -50%) scale(.3); } to { opacity: 0; transform: translate(-50%, -50%) scale(1.7); } }
 /* Carte « Être choisi » : le bouton « décrocher » de l'appel entrant pulse (ContactMock). Nom distinct du « ping » de Tailwind. */
 @keyframes answer-ring { 0% { box-shadow: 0 0 0 0 rgba(61,220,132,.6); } 70%, 100% { box-shadow: 0 0 0 1.6cqw rgba(61,220,132,0); } }

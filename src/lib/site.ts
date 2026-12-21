@@ -87,9 +87,9 @@ export const services: Service[] = [
     pillar: "vu",
     short: "Site 3D",
     title: "Création de site web 3D",
-    metaTitle: "Création de site web 3D sur mesure pour PME",
+    metaTitle: "Création de site vitrine 3D sur mesure pour PME",
     metaDescription:
-      "Un site vitrine 3D sur mesure, rapide sur mobile, pensé pour obtenir des appels et des devis. Livré en 7 à 14 jours, référencement de base compris.",
+      `Site vitrine 3D sur mesure, livré en 7 à 14 jours, pensé pour obtenir des appels et des devis. Prix affiché dès ${String(prices.site).replace(/\B(?=(\d{3})+$)/g, " ")} €. Référencement de base compris.`,
     h1: "Un site 3D qui donne envie de vous appeler.",
     lead:
       "Votre site est souvent le premier contact avec un client. En trois secondes, il décide si vous êtes sérieux. Je construis des sites vitrines sur mesure, animés et en 3D, qui font cette impression-là, et qui restent rapides et clairs sur un téléphone.",
@@ -151,7 +151,7 @@ export const services: Service[] = [
     pillar: "trouve",
     short: "GEO",
     title: "GEO : être cité par ChatGPT et les IA",
-    metaTitle: "GEO : être cité par ChatGPT, Gemini et Perplexity",
+    metaTitle: "Référencement IA (GEO) : être cité par ChatGPT",
     metaDescription:
       "De plus en plus de clients demandent conseil à ChatGPT, Gemini ou Perplexity. Le GEO rend votre entreprise claire et citable par ces IA.",
     h1: "Quand on demande à une IA, c'est votre nom qui sort.",
@@ -181,7 +181,7 @@ export const services: Service[] = [
     pillar: "trouve",
     short: "SEA",
     title: "Publicité Google Ads (SEA)",
-    metaTitle: "Google Ads (SEA) pour PME : campagne en une semaine",
+    metaTitle: "Agence Google Ads pour PME : campagne en une semaine",
     metaDescription:
       "Des campagnes Google Ads ciblées sur votre métier et votre zone, reliées à des pages qui convertissent, avec un budget que vous maîtrisez.",
     h1: "Campagne en ligne en une semaine.",

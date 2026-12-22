@@ -8,7 +8,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 const OUT = "src/lib/lastmod.json";
 // Pour chaque adresse : les fichiers qui déterminent son contenu.
 const sources = {
-  "/": ["src/app/(studio)/page.tsx", "src/components", "src/lib/site.ts", "src/lib/trades.ts"],
+  "/": ["src/app/(accueil)/page.tsx", "src/components", "src/lib/site.ts", "src/lib/trades.ts"],
   "/services": ["src/app/(studio)/services/[slug]/page.tsx", "src/lib/site.ts"],
   "/loic-berger": ["src/app/(studio)/loic-berger/page.tsx", "src/lib/site.ts"],
   "/mentions-legales": ["src/app/(studio)/mentions-legales/page.tsx", "src/lib/site.ts"],

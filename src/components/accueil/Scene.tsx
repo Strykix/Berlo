@@ -101,9 +101,12 @@ export default function Scene() {
       const ht = vh * (portrait ? 0.46 : 0.68), lt = ht * 0.75, c = places.tel[0];
       iphone.style.width = lt + "px"; iphone.style.height = ht + "px";
       pose(ecranT, homographie(402, 874, [0, 1, 2, 3].map((i) => [c[i * 2] * lt, c[i * 2 + 1] * ht]) as Quad));
-      // le grand mot est posé sur le haut de l'ordinateur de la scène rouge, à toutes les tailles d'écran
+      // le grand mot flotte juste au-dessus de l'ordinateur de la scène rouge, entier, sans toucher la barre du haut
       const haut = vh * (0.5 + (portrait ? ROUGE.yP : ROUGE.y)) + (portrait ? ROUGE.eP : ROUGE.e) * (places.jour[0][1] - 0.515) * H;
-      mot.style.top = Math.max(44, haut - parseFloat(getComputedStyle(mot).fontSize) * 0.86).toFixed(1) + "px";
+      mot.style.fontSize = "";
+      const corps = Math.min(parseFloat(getComputedStyle(mot).fontSize), (haut - 64) / 0.855);
+      mot.style.fontSize = corps.toFixed(1) + "px";
+      mot.style.top = (haut - corps).toFixed(1) + "px";
       // plein écran : le film qui a la forme de la fenêtre, en haute définition
       const f = FORMATS.find(([min]) => vw / vh >= min)![1];
       if (f !== format) {

@@ -52,6 +52,11 @@ export default function Contact() {
     }
   };
 
+  /* Si l'envoi échoue, la demande part quand même : le lien ouvre un e-mail déjà rédigé avec ce que la personne a tapé. */
+  const secours = `mailto:${site.contact.email}?subject=${encodeURIComponent("Demande d'appel découverte")}&body=${encodeURIComponent(
+    `Bonjour Loïc,\n\nJe souhaite réserver un appel découverte.\n\nPrénom : ${v.nom.trim()}\nTéléphone ou e-mail : ${v.contact.trim()}\nActivité et ville : ${v.metier.trim()}\n`,
+  )}`;
+
   if (status === "ok")
     return (
       <div className="card grid min-h-[420px] place-items-center p-8 text-center">
@@ -95,11 +100,11 @@ export default function Contact() {
       </div>
       <p id="c-erreur" aria-live="polite" className="mt-3 min-h-5 text-sm text-[#ff7a7a]">
         {err}
-        {status === "error" && site.contact.email && (
+        {status === "error" && !invalid.nom && !invalid.contact && site.contact.email && (
           <>
             {" "}
-            Écrivez directement à{" "}
-            <a className="underline" href={`mailto:${site.contact.email}`}>
+            Votre message est déjà rédigé, envoyez-le à{" "}
+            <a className="underline" href={secours}>
               {site.contact.email}
             </a>
             .
@@ -123,10 +128,10 @@ export default function Contact() {
 }
 
 const ERRORS: Record<ContactError, string> = {
-  not_configured: "Le formulaire n'est pas encore relié à une boîte mail.",
+  not_configured: "L'envoi n'a pas abouti.",
   invalid: "Vérifiez votre prénom et votre téléphone ou e-mail.",
   rate_limited: "Plusieurs envois d'affilée : réessayez dans quelques minutes.",
-  send_failed: "L'envoi a échoué, réessayez dans un instant.",
+  send_failed: "L'envoi n'a pas abouti.",
 };
 
 function Field({ label, id, children, className = "" }: { label: string; id: string; children: React.ReactNode; className?: string }) {

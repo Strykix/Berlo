@@ -191,8 +191,8 @@ export default function Scene() {
       if (requete.textContent!.length !== n) requete.textContent = ligne.slice(0, n);
       const res = lin(6.4, 6.6), monte = seg(6.6, 7.05), chat = seg(7.2, 7.45);
       rangs.forEach((r, i) => {
-        const pos = i === 3 ? 3 - 3 * monte : i + monte;
-        pose(r, `translateY(${(pos * 118).toFixed(2)}px)` + (i === 3 ? ` scale(${(1 + 0.03 * Math.sin(Math.PI * monte)).toFixed(4)})` : ""));
+        const y = i === 3 ? 354 * (1 - monte) : i * 118 + monte * 148;
+        pose(r, `translateY(${y.toFixed(2)}px)` + (i === 3 ? ` scale(${(1 + 0.03 * Math.sin(Math.PI * monte)).toFixed(4)})` : ""));
         r.style.opacity = String(borne(res * 4 - i * 0.6));
       });
       pose(ia, `translateY(${((1 - chat) * 100).toFixed(3)}%)`);
@@ -293,12 +293,18 @@ export default function Scene() {
               <Film nom="dj" titre="Site d’une agence de DJs, créé par Berlo" />
               <Film nom="feu" titre="Boutique en ligne d’extincteurs design, créée par Berlo" />
               <div className="sc-recherche" aria-hidden>
-                <div className="rq-champ"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" strokeWidth="2.2"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg><span className="rq-texte" data-texte="restaurant à Lille" /><i /><em>Exemple</em></div>
+                <div className="rq-champ"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" strokeWidth="2.2"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg><span className="rq-texte" data-texte="café torréfacteur Lille" /><i /><em>Exemple</em></div>
                 <div className="rq-liste">
                   {[62, 74, 55].map((l) => <div key={l} className="rq-rang"><b style={{ width: `${l - 22}%` }} /><s style={{ width: `${l + 14}%` }} /><s style={{ width: `${l}%` }} /></div>)}
-                  <div className="rq-rang rq-vous"><small>votre-entreprise.fr</small><strong>Votre entreprise, restaurant à Lille</strong><span>Réservez votre table. Ouvert ce soir.</span></div>
+                  <div className="rq-rang rq-vous"><small>Maison Ondine</small><strong>Café et torréfacteur à Lille</strong><span>Ouvert tous les jours dès 8&nbsp;h. Pâtisseries maison.</span></div>
                 </div>
-                <div className="rq-ia"><p>Tu me conseilles un restaurant à Lille ?</p><div><strong>Votre entreprise</strong> correspond bien : cuisine maison, ouvert ce soir, réservation en ligne.<small>votre-entreprise.fr</small></div><em>Réponse d’une IA, exemple</em></div>
+                {/* Maison Ondine : le café fictif de /demos/cafe, avec ses horaires et ses produits */}
+                <div className="rq-ia">
+                  <p>Où boire un bon café à Lille samedi matin ?</p>
+                  <div>Allez chez <strong>Maison Ondine</strong>, en centre-ville. Ils&nbsp;torréfient leur café eux-mêmes, font leurs pâtisseries et ouvrent dès 8&nbsp;h le samedi.</div>
+                  <div className="rq-fiche"><i /><span><b>Maison Ondine</b>Infos trouvées sur son site</span><u>Voir le site</u></div>
+                  <em>Exemple de réponse d’une IA</em>
+                </div>
               </div>
             </div>
             <div className="sc-barre"><i /></div>

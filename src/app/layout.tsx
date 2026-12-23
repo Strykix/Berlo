@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { site, services, legal, prices } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
+import Effets from "@/components/verre/Effets";
 
 // Aperçus Vercel (VERCEL_ENV = preview) : jamais indexés. Absente (local, autre hébergeur) : production.
 const isPreview = !!process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production";
@@ -124,12 +125,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <JsonLd data={jsonLd} />
         {/* Sans JavaScript, les blocs à apparition progressive restent visibles et la barre du haut garde un fond sombre. */}
         <noscript>
-          <style>{".reveal{opacity:1;transform:none;filter:none}.nb .nb-fond{background:#17171a}[data-ton] > .nb{--nb-encre:#fff!important;--nb-plein:#fff!important;--nb-sur:#000!important}"}</style>
+          <style>{".reveal{opacity:1;transform:none;filter:none}.nb .nb-fond{background:#17171a}[data-ton] > .nb{--nb-encre:#fff!important}"}</style>
         </noscript>
         <a href="#contenu" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] btn btn-primary">
           Aller au contenu
         </a>
         {children}
+        <Effets />
       </body>
     </html>
   );

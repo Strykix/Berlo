@@ -100,7 +100,7 @@ export default async function PageArticle({ params }: Props) {
       <section className="cl-appel" data-ton="nuit">
         <h2>Et pour votre entreprise ?</h2>
         <p>Vingt minutes au téléphone ou en visio suffisent pour savoir ce qui vous serait utile, et ce qui peut attendre.</p>
-        <Link href="/#contact" className="btn">Réserver un appel</Link>
+        <Link href="/#contact" className="btn verre">Réserver un appel</Link>
       </section>
     </Cadre>
   );

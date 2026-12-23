@@ -58,7 +58,7 @@ export default function LoicBergerPage() {
               <a href={site.profiles.founderLinkedin} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
                 Mon profil LinkedIn
               </a>
-              <Link href="/#contact" className="btn btn-ghost">
+              <Link href="/#contact" className="btn verre">
                 Réserver un appel
               </Link>
             </div>
@@ -79,7 +79,7 @@ export default function LoicBergerPage() {
           </div>
           <div className="mt-16 flex flex-col gap-4 border-t border-white/10 pt-10 sm:flex-row sm:items-center sm:justify-between">
             <p className="max-w-[560px] text-lg">Un seul interlocuteur, du premier appel au bilan de chaque mois.</p>
-            <Link href="/#contact" className="btn btn-primary">
+            <Link href="/#contact" className="btn verre">
               Parlons de votre projet
             </Link>
           </div>

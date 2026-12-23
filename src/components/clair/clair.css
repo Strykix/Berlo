@@ -3,9 +3,10 @@
 .cl :is(h1, h2, h3) { margin: 0; font-weight: 600; letter-spacing: -.055em; line-height: .96; text-wrap: balance; }
 .cl .wrap { width: auto; max-width: none; margin-inline: 0; padding-inline: var(--marge); }
 .cl > footer { position: relative; background: #000; color: var(--ink); }
-.cl .btn { height: auto; min-height: 50px; max-width: 100%; padding: 8px 24px; white-space: normal; font-size: 17px; background: var(--encre); color: #fff; }
-.cl [data-ton="nuit"] .btn { background: #fff; color: #000; }
-.cl .btn:hover { opacity: .86; }
+.cl .btn { height: auto; min-height: 50px; max-width: 100%; padding: 8px 24px; white-space: normal; font-size: 17px; }
+.cl .btn:not(.verre) { background: var(--encre); color: #fff; }
+.cl [data-ton="nuit"] .btn:not(.verre) { background: #fff; color: #000; }
+.cl .btn:not(.verre):hover { opacity: .86; }
 
 /* ---------- ouverture ---------- */
 .cl-tete { position: relative; display: grid; align-items: center; min-height: min(100svh, 900px); padding: 116px var(--marge) 56px; overflow: hidden; }

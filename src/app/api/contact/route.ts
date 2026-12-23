@@ -113,6 +113,8 @@ export async function POST(req: Request) {
     const to = process.env.CONTACT_TO;
     const from = process.env.CONTACT_FROM;
     if (!key || !to || !from) {
+      // Essai sur une machine locale : le formulaire répond « envoyé » sans rien envoyer. Sans effet sur Vercel, même si la variable y était mise.
+      if (process.env.CONTACT_ESSAI === "1" && !process.env.VERCEL) return reply({ ok: true });
       const missing = [!key && "RESEND_API_KEY", !to && "CONTACT_TO", !from && "CONTACT_FROM"].filter(Boolean).join(", ");
       console.error(`[contact] configuration incomplète, variable(s) manquante(s) : ${missing}`);
       return reply({ error: "not_configured" }, 503);

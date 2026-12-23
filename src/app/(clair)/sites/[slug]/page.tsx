@@ -63,7 +63,7 @@ export default async function PageMetier({ params }: Props) {
           </nav>
           <h1>{m.h1}</h1>
           <p className="lead">{m.lead}</p>
-          <Link href="/#contact" className="btn">Réserver un appel</Link>
+          <Link href="/#contact" className="btn verre">Réserver un appel</Link>
         </div>
         <Objet nom={m.objet} alt={m.alt} sizes="(max-width: 760px) 100vw, 56vw" tout_de_suite />
       </section>
@@ -106,7 +106,7 @@ export default async function PageMetier({ params }: Props) {
       <section className="cl-appel" data-ton="nuit">
         <h2>On en parle vingt minutes ?</h2>
         <p>Vous me racontez votre métier, je vous montre une démo, et vous recevez un prix écrit avant de commencer.</p>
-        <Link href="/#contact" className="btn">Réserver un appel</Link>
+        <Link href="/#contact" className="btn verre">Réserver un appel</Link>
       </section>
     </Cadre>
   );

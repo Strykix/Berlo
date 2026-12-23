@@ -42,7 +42,7 @@ export default function Douai() {
         <div className="wrap">
           <h1 className="max-w-[900px] text-[clamp(40px,7vw,80px)] font-semibold leading-[0.98] tracking-[-0.045em]">Création de site internet à Douai et dans le Douaisis.</h1>
           <p className="mt-7 max-w-[680px] text-lg leading-relaxed text-muted">Des sites sur mesure pour les artisans, les commerces et les PME du coin, conçus à Somain par {site.founder}.</p>
-          <Link href="/#contact" className="btn btn-primary mt-9">Réserver un appel</Link>
+          <Link href="/#contact" className="btn verre mt-9">Réserver un appel</Link>
         </div>
       </section>
       <section className="border-t border-white/10 py-20 sm:py-28" data-orb="-0.62,0.2,0.6,0.3,0.7,0.5">

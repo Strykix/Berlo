@@ -9,15 +9,14 @@ export default function AppleIcon() {
     (
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="180" height="180">
         <defs>
-          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#00dfd8" />
-            <stop offset=".5" stopColor="#7928ca" />
-            <stop offset="1" stopColor="#ff0080" />
+          <linearGradient id="v" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#46464f" />
+            <stop offset=".55" stopColor="#131317" />
+            <stop offset="1" stopColor="#3c3c45" />
           </linearGradient>
         </defs>
-        <rect width="32" height="32" fill="#000" />
-        <path d="M16 6 27 25H5L16 6Z" fill="url(#g)" />
-        <path d="M16 13.5 21.2 22.5H10.8L16 13.5Z" fill="#000" />
+        <rect width="32" height="32" fill="url(#v)" />
+        <path fillRule="evenodd" d="M16 6 27 25H5L16 6ZM16 13.5 10.8 22.5H21.2L16 13.5Z" fill="#fff" />
       </svg>
     ),
     size,

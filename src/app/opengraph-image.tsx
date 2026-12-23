@@ -26,15 +26,29 @@ export default function OG() {
           {/* Logo du site (même dessin que src/app/icon.svg) */}
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="44" height="44">
             <defs>
-              <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <linearGradient id="v" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor="#46464f" />
+                <stop offset=".55" stopColor="#131317" />
+                <stop offset="1" stopColor="#3c3c45" />
+              </linearGradient>
+              <linearGradient id="s" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0" stopColor="#00dfd8" />
-                <stop offset=".5" stopColor="#7928ca" />
+                <stop offset=".34" stopColor="#00dfd8" stopOpacity="0" />
+                <stop offset=".6" stopColor="#9650ff" stopOpacity="0" />
+                <stop offset=".8" stopColor="#9650ff" />
                 <stop offset="1" stopColor="#ff0080" />
               </linearGradient>
+              <linearGradient id="b" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#fff" />
+                <stop offset=".35" stopColor="#fff" stopOpacity=".28" />
+                <stop offset=".65" stopColor="#fff" stopOpacity=".28" />
+                <stop offset="1" stopColor="#fff" />
+              </linearGradient>
             </defs>
-            <rect width="32" height="32" rx="8" fill="#000" />
-            <path d="M16 6 27 25H5L16 6Z" fill="url(#g)" />
-            <path d="M16 13.5 21.2 22.5H10.8L16 13.5Z" fill="#000" />
+            <rect width="32" height="32" rx="9" fill="url(#v)" />
+            <rect x="2" y="2" width="28" height="28" rx="7.4" fill="none" stroke="url(#s)" strokeWidth="1.6" strokeOpacity=".8" />
+            <rect x=".65" y=".65" width="30.7" height="30.7" rx="8.4" fill="none" stroke="url(#b)" strokeWidth="1.3" />
+            <path fillRule="evenodd" d="M16 6 27 25H5L16 6ZM16 13.5 10.8 22.5H21.2L16 13.5Z" fill="#fff" />
           </svg>
           {site.name}
         </div>

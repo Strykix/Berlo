@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { site, legal } from "@/lib/site";
+import { Logo } from "./Nav";
 import { CONTACT_LIMITS as L, EMAIL_RE, PHONE_RE, type ContactError } from "@/lib/contact";
 
 type Status = "idle" | "sending" | "ok" | "error";
@@ -13,7 +14,9 @@ export default function Contact() {
   const [status, setStatus] = useState<Status>("idle");
   const [err, setErr] = useState("");
   const shownAt = useRef(0);
-  const done = useRef<HTMLParagraphElement>(null);
+  const done = useRef<HTMLParagraphElement>(null), bouton = useRef<HTMLButtonElement>(null), depart = useRef<DOMRect | null>(null), place = useRef<HTMLDivElement>(null);
+  /* Ce que montre le message : rien tant que l'animation joue, puis sa dernière image ; le logo si elle n'a pas pu jouer. */
+  const [objet, setObjet] = useState<string | null>(null);
   const [invalid, setInvalid] = useState({ nom: false, contact: false });
 
   useEffect(() => {
@@ -22,9 +25,22 @@ export default function Contact() {
 
   const set = (k: keyof typeof v) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setV((s) => ({ ...s, [k]: e.target.value }));
 
-  // Après l'envoi, le focus va sur le message de confirmation : il est lu par les lecteurs d'écran.
+  // Après l'envoi, le focus va sur le message de confirmation : il est lu par les lecteurs d'écran, animation ou non.
   useEffect(() => {
-    if (status === "ok") done.current?.focus();
+    if (status !== "ok") return;
+    done.current?.focus({ preventScroll: true });
+    const centrer = () => place.current?.parentElement?.scrollIntoView({ block: "center", behavior: "instant" });
+    let actif = true, attente = 0;
+    const sans = () => { if (actif) { setObjet("logo"); centrer(); } };
+    if (!depart.current || matchMedia("(prefers-reduced-motion: reduce)").matches) sans();
+    else
+      import("./verre/merci").then((m) => {
+        if (!actif) return;
+        if (!m.remercier(depart.current!, v.nom, () => place.current, setObjet)) sans();
+        else attente = window.setTimeout(centrer, 480); // la page se recale pendant qu'elle est cachée
+      }, sans);
+    return () => { actif = false; clearTimeout(attente); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- une seule fois, au moment où l'envoi réussit
   }, [status]);
 
   const submit = async (e: React.FormEvent) => {
@@ -33,6 +49,7 @@ export default function Contact() {
     const c = v.contact.trim();
     setInvalid({ nom: !v.nom.trim(), contact: !(EMAIL_RE.test(c) || PHONE_RE.test(c)) });
     setStatus("sending");
+    import("./verre/merci").then((m) => { if (!matchMedia("(prefers-reduced-motion: reduce)").matches) m.preparer(); }, () => {});
     setErr("");
     try {
       const r = await fetch("/api/contact", {
@@ -41,7 +58,7 @@ export default function Contact() {
         body: JSON.stringify({ ...v, t: Date.now() - shownAt.current }),
       });
       const j: { error?: ContactError } = await r.json().catch(() => ({}));
-      if (r.ok) setStatus("ok");
+      if (r.ok) { depart.current = bouton.current?.getBoundingClientRect() ?? null; setStatus("ok"); }
       else {
         setStatus("error");
         setErr(ERRORS[j.error ?? "send_failed"] ?? ERRORS.send_failed);
@@ -57,20 +74,17 @@ export default function Contact() {
     `Bonjour Loïc,\n\nJe souhaite réserver un appel découverte.\n\nPrénom : ${v.nom.trim()}\nTéléphone ou e-mail : ${v.contact.trim()}\nActivité et ville : ${v.metier.trim()}\n`,
   )}`;
 
-  if (status === "ok")
+  if (status === "ok") {
+    const prenom = v.nom.trim().split(/\s+/)[0];
     return (
-      <div className="card grid min-h-[420px] place-items-center p-8 text-center">
-        <div>
-          <div className="mx-auto mb-5 grid size-14 place-items-center rounded-full g-1 text-black">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" aria-hidden>
-              <path d="m5 12 5 5 9-10" />
-            </svg>
-          </div>
-          <p ref={done} tabIndex={-1} className="text-2xl font-semibold tracking-tight">Demande bien reçue.</p>
-          <p className="mt-2 text-muted">Je reviens vers vous très vite pour caler l&apos;appel.</p>
-        </div>
+      <div className="card merci" data-attente={objet ? undefined : ""}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- image produite dans la page, pas un fichier */}
+        <div ref={place} aria-hidden>{objet === "logo" ? <Logo size={96} /> : objet && <img src={objet} alt="" width={132} height={132} />}</div>
+        <p ref={done} tabIndex={-1}>{prenom.length <= 24 ? `Merci ${prenom}, c'est envoyé.` : "Merci, c'est envoyé."}</p>
+        <p>Je reviens vers vous très vite pour caler l&apos;appel.</p>
       </div>
     );
+  }
 
   return (
     <form onSubmit={submit} className="card p-5 sm:p-7" noValidate>
@@ -89,7 +103,7 @@ export default function Contact() {
       <input tabIndex={-1} autoComplete="off" className="absolute -left-[9999px]" aria-hidden value={v.website} onChange={set("website")} />
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
         {/* aria-disabled plutôt que disabled : le bouton garde le focus clavier pendant l'envoi. */}
-        <button type="submit" className="btn btn-primary" aria-disabled={status === "sending"}>
+        <button ref={bouton} type="submit" className="btn verre" aria-disabled={status === "sending"}>
           {status === "sending" ? "Envoi…" : "Réserver mon appel découverte"}
         </button>
         {site.contact.booking && (

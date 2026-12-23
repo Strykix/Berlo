@@ -401,7 +401,7 @@ export default function Scene() {
         <div className="sc-titre">
           <h1>Un site 3D qui devient votre meilleur commercial.</h1>
           <p>Sites en 3D, référencement sur Google et dans les IA, publicité et vidéos pour vos réseaux.</p>
-          <Link href="/#contact" className="btn btn-primary">Réserver un appel</Link>
+          <Link href="/#contact" className="btn verre">Réserver un appel</Link>
         </div>
 
         <div className="sc-texte sc-haut" data-de="1.2" data-a="2.2">

@@ -94,7 +94,7 @@ export default function Nav() {
             ))}
             <li className="nb-goutte" aria-hidden role="presentation"><span ref={lentille} /></li>
           </ul>
-          <Link href="/#contact" className="nb-appel" onClick={() => setOpen(false)}>
+          <Link href="/#contact" className="nb-appel verre" onClick={() => setOpen(false)}>
             Réserver un appel
           </Link>
           <button
@@ -118,7 +118,7 @@ export default function Nav() {
                 </li>
               ))}
             </ul>
-            <Link href="/#contact" onClick={() => setOpen(false)} className="nb-appel">
+            <Link href="/#contact" onClick={() => setOpen(false)} className="nb-appel verre">
               Réserver un appel
             </Link>
           </div>
@@ -173,21 +173,36 @@ function Refraction({ cible }: { cible: React.RefObject<HTMLElement | null> }) {
   );
 }
 
+/** Le logo : un triangle blanc dans une tuile du même verre que « Réserver un appel » (globals.css, --l-haut et --l-bas) : teinté blanc sur fond sombre, noir sur fond clair. */
 export function Logo({ size = 26 }: { size?: number }) {
-  // Identifiant unique par logo : le logo apparaît deux fois par page (menu et pied de page).
-  const gradient = `lg${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  // Identifiants uniques par logo : il apparaît plusieurs fois par page (menu, pied de page, message d'envoi).
+  const id = `lg${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
       <defs>
-        <linearGradient id={gradient} x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id={`${id}v`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" style={{ stopColor: "var(--l-haut)" }} />
+          <stop offset=".55" style={{ stopColor: "var(--l-bas)" }} />
+          <stop offset="1" style={{ stopColor: "var(--l-haut)" }} />
+        </linearGradient>
+        <linearGradient id={`${id}s`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#00dfd8" />
-          <stop offset=".5" stopColor="#7928ca" />
+          <stop offset=".34" stopColor="#00dfd8" stopOpacity="0" />
+          <stop offset=".6" stopColor="#9650ff" stopOpacity="0" />
+          <stop offset=".8" stopColor="#9650ff" />
           <stop offset="1" stopColor="#ff0080" />
         </linearGradient>
+        <linearGradient id={`${id}b`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#fff" />
+          <stop offset=".35" stopColor="#fff" stopOpacity=".28" />
+          <stop offset=".65" stopColor="#fff" stopOpacity=".28" />
+          <stop offset="1" stopColor="#fff" />
+        </linearGradient>
       </defs>
-      <rect width="32" height="32" rx="8" fill="#fff" />
-      <path d="M16 6 27 25H5L16 6Z" fill={`url(#${gradient})`} />
-      <path d="M16 13.5 21.2 22.5H10.8L16 13.5Z" fill="#fff" />
+      <rect width="32" height="32" rx="9" fill={`url(#${id}v)`} />
+      <rect x="2" y="2" width="28" height="28" rx="7.4" fill="none" stroke={`url(#${id}s)`} strokeWidth="1.6" opacity=".8" />
+      <rect x=".65" y=".65" width="30.7" height="30.7" rx="8.4" fill="none" stroke={`url(#${id}b)`} strokeWidth="1.3" />
+      <path fillRule="evenodd" d="M16 6 27 25H5L16 6ZM16 13.5 10.8 22.5H21.2L16 13.5Z" fill="#fff" />
     </svg>
   );
 }

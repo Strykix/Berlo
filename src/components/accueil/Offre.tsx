@@ -81,7 +81,7 @@ export default function Offre() {
             </div>
           ))}
         </div>
-        <p className="of-prix">Une seule offre. Le prix est annoncé par écrit après l’appel, et le nom de domaine est à votre nom.</p>
+        <p className="of-prix">Une offre qui répond à votre besoin, définie avec vous dès le premier appel.</p>
       </div>
     </section>
   );

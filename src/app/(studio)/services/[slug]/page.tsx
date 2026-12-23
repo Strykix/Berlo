@@ -91,7 +91,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <h1 className="max-w-[900px] text-[clamp(40px,7vw,80px)] font-semibold leading-[0.98] tracking-[-0.045em]">{s.h1}</h1>
           <p className="mt-7 max-w-[680px] text-lg leading-relaxed text-muted">{s.lead}</p>
           <div className="mt-9 flex flex-wrap gap-3">
-            <Link href="/#contact" className="btn btn-primary">
+            <Link href="/#contact" className="btn verre">
               Réserver un appel
             </Link>
           </div>
@@ -197,7 +197,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               <p className="text-2xl font-semibold tracking-tight sm:text-3xl">On en parle 20 minutes ?</p>
               <p className="mt-2 text-muted">Une démo dans votre métier, un prix clair, sans engagement.</p>
             </div>
-            <Link href="/#contact" className="btn btn-primary">
+            <Link href="/#contact" className="btn verre">
               Réserver un appel
             </Link>
           </div>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { site, services } from "@/lib/site";
+import { legal, site, services } from "@/lib/site";
 import { articles } from "@/lib/blog";
 import { metiers } from "@/lib/metiers";
 import { Logo } from "./Nav";
@@ -13,7 +13,16 @@ export default function Footer() {
             <Logo />
             {site.name}
           </Link>
-          <p className="mt-4 max-w-[340px] text-sm leading-relaxed text-muted">{site.tagline}. Basé dans les {site.region}, à distance en France et aux États-Unis.</p>
+          <p className="mt-4 max-w-[340px] text-sm leading-relaxed text-muted">{site.tagline}. Basé à {legal.postal.locality}, près de Douai, à distance en France et aux États-Unis.</p>
+          <address className="mt-4 text-sm not-italic leading-relaxed text-muted">
+            {legal.person} EI
+            <br />
+            {legal.postal.street}, {legal.postal.postalCode} {legal.postal.locality}
+            <br />
+            <a href={`tel:${site.contact.phone.replace(/\s/g, "")}`} className="hover:text-white">{site.contact.phoneDisplay}</a>
+            <br />
+            <a href={`mailto:${site.contact.email}`} className="hover:text-white">{site.contact.email}</a>
+          </address>
           <p className="mt-4 text-sm text-muted">Premier appel de 20 minutes, sans engagement.</p>
         </div>
         <nav aria-label="Services">

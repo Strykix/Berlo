@@ -30,6 +30,7 @@ export default function Douai() {
     "@context": "https://schema.org",
     "@graph": [
       { "@type": "Service", name: "Création de site internet à Douai", serviceType: "Création de site internet", url: site.url + chemin, provider: { "@id": `${site.url}/#studio` }, areaServed: ["Douai", "Somain", "Sin-le-Noble", "Aniche", "Dechy"].map((name) => ({ "@type": "City", name })) },
+      { "@type": "FAQPage", mainEntity: questions.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
       { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Accueil", item: site.url }, { "@type": "ListItem", position: 2, name: "Site internet à Douai", item: site.url + chemin }] },
     ],
   };

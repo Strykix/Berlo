@@ -49,8 +49,8 @@ export const site = {
 
 /**
  * Identité légale de l'éditeur, utilisée par les mentions légales, la politique de confidentialité
- * et la mention sous le formulaire. Les marqueurs « À COMPLÉTER » sont à remplacer par le propriétaire
- * (liste : `npm run verifier-marqueurs`).
+ * et la mention sous le formulaire. SIREN, SIRET, adresse et RNE vérifiés au registre public le 23/12/2026.
+ * Changer d'outil (boîte e-mail, fichier clients) oblige à corriger `mailbox` et `crm`.
  */
 export const legal = {
   person: "Loïc Berger",
@@ -59,7 +59,7 @@ export const legal = {
   postal: { street: "243 rue Wilson", postalCode: "59490", locality: "Somain", country: "FR" },
   siren: "840\u00a0074\u00a0686",
   siret: "840\u00a0074\u00a0686\u00a000030",
-  registration: "[À COMPLÉTER : immatriculation, RCS de <ville> ou RNE]",
+  registration: "Registre national des entreprises (RNE), n°\u00a0840\u00a0074\u00a0686",
   vatNumber: "FR43840074686",
   vatNote: "TVA non applicable, art.\u00a0293\u00a0B du CGI",
   activity:
@@ -72,10 +72,10 @@ export const legal = {
     url: "https://vercel.com",
   },
   mailer: { name: "Resend (Plus Five Five, Inc.)", country: "États-Unis", url: "https://resend.com" },
-  mailbox: "[À COMPLÉTER : fournisseur de la boîte loic@berlo.fr]",
-  crm: "[À COMPLÉTER : outil du fichier clients, et son éditeur s'il est en ligne]",
+  mailbox: "redirection par ImprovMX Incorporated (États-Unis), puis boîte Gmail de Google Ireland Limited (Irlande)",
+  crm: "tenu par Loïc Berger, seul à y avoir accès",
   retention: "3 ans après notre dernier échange",
-  updated: "11 décembre 2026",
+  updated: "23 décembre 2026",
 } as const;
 
 export type Service = {
@@ -270,7 +270,7 @@ export const pillars = [
 
 export const faq = [
   { q: "Combien de temps pour avoir mon site ?", a: "7 à 14 jours après l'appel de lancement, selon le nombre de pages et la rapidité de vos retours." },
-  { q: "C'est quoi le GEO ?", a: "Le Generative Engine Optimization : faire en sorte que ChatGPT, Gemini, Perplexity ou les réponses IA de Google citent votre entreprise quand on leur demande un professionnel de votre métier près de chez vous." },
+  { q: "C'est quoi le GEO ?", a: "Le Generative Engine Optimization : rendre votre entreprise facile à trouver, à comprendre et à citer pour ChatGPT, Gemini, Perplexity et les réponses IA de Google. Personne ne contrôle leurs réponses, mais des informations claires et identiques partout réduisent les erreurs." },
   { q: "SEO, SEA, GEO : je dois tout prendre ?", a: "Non. On part de votre situation : certains ont surtout besoin d'un site qui inspire confiance, d'autres d'appels rapides avec Google Ads. On commence par ce qui rapporte le plus vite." },
   { q: "Combien ça coûte ?", a: "Un site vitrine démarre à 2 997 €, et la gestion du référencement à 300 € par mois. Le prix exact dépend du nombre de pages et des services choisis : il est annoncé par écrit après un appel de 20 minutes, sans surprise." },
   { q: "Vous faites aussi des boutiques en ligne ?", a: "Oui. Je crée des sites e-commerce, et des sites pour les artisans, les spas, les centres de beauté et les prestataires de services. Chaque métier a sa page, avec ce que le site permet à vos clients." },

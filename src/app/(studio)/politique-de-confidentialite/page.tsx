@@ -70,7 +70,7 @@ export default function PolitiqueConfidentialite() {
 
       <LegalSection title="Transferts hors de l'Union européenne">
         <p>
-          Vercel et Resend sont des sociétés américaines : vos données peuvent être transférées aux États-Unis. Ces transferts sont encadrés par les clauses contractuelles types de la Commission européenne et, lorsque le prestataire y est inscrit, par le cadre de protection des données UE–États-Unis (Data Privacy Framework).
+          Vercel, Resend et ImprovMX sont des sociétés américaines, et Gmail appartient au groupe Google : vos données peuvent être transférées aux États-Unis. Ces transferts sont encadrés par les clauses contractuelles types de la Commission européenne et, lorsque le prestataire y est inscrit, par le cadre de protection des données UE–États-Unis (Data Privacy Framework).
         </p>
       </LegalSection>
 

@@ -409,11 +409,11 @@ export default function Scene() {
           <p><span>Un site qu’on a envie de faire défiler. En voici deux, signés Berlo.</span></p>
         </div>
         <div className="sc-texte sc-gauche" data-de="5.8" data-a="7.8">
-          <h2><span>Être</span><span>trouvé.</span></h2>
+          <h2><span>Être</span>{" "}<span>trouvé.</span></h2>
           <p><span>Sur Google, dans les annonces et dans les réponses des IA.</span></p>
         </div>
         <div className="sc-texte sc-gauche" data-de="8.02" data-a="99">
-          <h2><span>Être</span><span>choisi.</span></h2>
+          <h2><span>Être</span>{" "}<span>choisi.</span></h2>
           <p><span>Un bouton d’appel toujours sous le pouce, et le téléphone sonne.</span></p>
         </div>
       </div>

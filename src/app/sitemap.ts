@@ -17,7 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...metiers.map((m) => dated(`${site.url}/sites/${m.slug}`, "/sites")),
     { url: `${site.url}/blog`, lastModified: new Date(articles.map((a) => a.modifie).sort().at(-1)!) },
     ...articles.map((a) => ({ url: `${site.url}/blog/${a.slug}`, lastModified: new Date(a.modifie) })),
-    { url: `${site.url}/creation-site-internet-douai` },
+    dated(`${site.url}/creation-site-internet-douai`, "/creation-site-internet-douai"),
     dated(`${site.url}/loic-berger`, "/loic-berger"),
     dated(`${site.url}/mentions-legales`, "/mentions-legales"),
     dated(`${site.url}/politique-de-confidentialite`, "/politique-de-confidentialite"),

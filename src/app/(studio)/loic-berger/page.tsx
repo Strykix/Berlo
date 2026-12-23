@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: { absolute: `${site.founder}, fondateur de ${site.name} : sites 3D, SEO et GEO` },
-  description: `${site.founder}, ingénieur et fondateur de ${site.name}. Six ans chez Accenture, une méthode venue du produit : partir du parcours de vos clients pour construire un site qui les fait appeler.`,
+  description: `${site.founder}, ingénieur et fondateur de ${site.name}. Six ans chez Accenture, puis des sites 3D construits autour du parcours de vos clients.`,
   path: "/loic-berger",
 });
 

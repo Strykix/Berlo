@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { articles } from "@/lib/blog";
+import { metiers } from "@/lib/metiers";
 import { services, site } from "@/lib/site";
 import Reveal from "@/components/Reveal";
 import JsonLd from "@/components/JsonLd";
@@ -25,6 +27,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const s = services.find((x) => x.slug === slug);
   if (!s) notFound();
+  const lectures = articles.filter((a) => a.service.slug === s.slug);
   const others = services.filter((x) => x.slug !== s.slug);
 
   const ld = {
@@ -96,7 +99,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
       <section className="border-t border-white/10 py-20 sm:py-28" data-orb="-0.62,0.2,0.6,0.3,0.7,0.5">
         <div className="wrap">
-          <h2 className="mb-10 text-2xl font-semibold tracking-tight sm:text-3xl">Ce que vous obtenez</h2>
+          <h2 className="mb-10 text-2xl font-semibold tracking-tight sm:text-3xl">{s.titres.contenu}</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             {s.deliverables.map((d, i) => (
               <Reveal key={d.title} delay={i * 60} className="card cross p-6 sm:p-7">
@@ -111,7 +114,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <section className="border-t border-white/10 py-20 sm:py-28" data-orb="0.65,-0.2,0.6,0.5,0.7,0.8">
         <div className="wrap grid gap-12 lg:grid-cols-2">
           <div>
-            <h2 className="text-[clamp(28px,4vw,44px)] font-semibold leading-tight tracking-[-0.04em]">Comment ça se passe</h2>
+            <h2 className="text-[clamp(28px,4vw,44px)] font-semibold leading-tight tracking-[-0.04em]">{s.titres.etapes}</h2>
             <ol className="mt-8 space-y-5">
               {s.steps.map((st, i) => (
                 <Reveal as="li" key={st} delay={i * 60} className="flex gap-4">
@@ -122,7 +125,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             </ol>
           </div>
           <div>
-            <h2 className="text-[clamp(28px,4vw,44px)] font-semibold leading-tight tracking-[-0.04em]">Questions fréquentes</h2>
+            <h2 className="text-[clamp(28px,4vw,44px)] font-semibold leading-tight tracking-[-0.04em]">{s.titres.questions}</h2>
             <div className="mt-8 divide-y divide-white/10 border-y border-white/10">
               {s.faq.map((f) => (
                 <details key={f.q} className="py-1">
@@ -149,6 +152,22 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               </Link>
             ))}
           </div>
+          <h2 className="mb-6 mt-16 text-2xl font-semibold tracking-tight sm:text-3xl">Pour votre métier</h2>
+          <ul className="flex flex-wrap gap-x-7 gap-y-3 text-lg text-muted">
+            {metiers.map((m) => (
+              <li key={m.slug}><Link href={`/sites/${m.slug}`} className="underline decoration-white/30 underline-offset-4 hover:text-white">{m.lien}</Link></li>
+            ))}
+          </ul>
+          {lectures.length > 0 && (
+            <>
+              <h2 className="mb-6 mt-14 text-2xl font-semibold tracking-tight sm:text-3xl">À lire sur le blog</h2>
+              <ul className="space-y-3 text-lg text-muted">
+                {lectures.map((a) => (
+                  <li key={a.slug}><Link href={`/blog/${a.slug}`} className="underline decoration-white/30 underline-offset-4 hover:text-white">{a.titre}</Link></li>
+                ))}
+              </ul>
+            </>
+          )}
           <div className="card glow-border mt-14 flex flex-col items-start justify-between gap-6 rounded-2xl p-7 sm:flex-row sm:items-center sm:p-10">
             <div>
               <p className="text-2xl font-semibold tracking-tight sm:text-3xl">On en parle 20 minutes ?</p>

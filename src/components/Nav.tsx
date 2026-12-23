@@ -1,25 +1,53 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { site } from "@/lib/site";
 
 const links = [
   { href: "/#systeme", label: "Le système" },
   { href: "/#offres", label: "Offre" },
+  { href: "/#metiers", label: "Métiers" },
+  { href: "/blog", label: "Blog" },
   { href: "/loic-berger", label: "À propos" },
 ];
 
+/**
+ * La barre du haut, en verre liquide : une pilule flottante, et une goutte de verre qui glisse sous le lien survolé.
+ * Adaptée de « Liquid Glass Navbar » de @deliverwebsite (21st.dev/@deliverwebsite/components/liquid-glass-navbar), sans sa
+ * bibliothèque d'animation. Styles : « barre du haut » dans globals.css. Le ton (clair ou nuit) vient de data-ton sur le parent.
+ */
 export default function Nav() {
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const toggle = useRef<HTMLButtonElement>(null);
+  const chemin = usePathname();
+  const ici = links.findIndex((l) => !l.href.includes("#") && (chemin === l.href || chemin.startsWith(l.href + "/")));
+  const toggle = useRef<HTMLButtonElement>(null), barre = useRef<HTMLElement>(null), lentille = useRef<HTMLSpanElement>(null), liste = useRef<HTMLUListElement>(null);
 
+  /** Pose la goutte sous un lien ; sans lien, elle revient sous la page en cours, ou s'efface. */
+  const viser = useCallback((i: number) => {
+    const g = lentille.current, a = liste.current?.querySelectorAll("a")[i];
+    if (!g) return;
+    if (!a) { g.dataset.vue = "0"; return; }
+    const neuve = g.dataset.vue !== "1";
+    if (neuve) g.style.transition = "opacity .2s";
+    g.style.width = a.offsetWidth + "px";
+    g.style.transform = `translateX(${a.offsetLeft}px)`;
+    if (neuve) { void g.offsetWidth; g.style.transition = ""; }
+    g.dataset.vue = "1";
+  }, []);
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 12);
-    on();
-    window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
+    const poser = () => viser(ici);
+    poser();
+    document.fonts?.ready.then(poser);
+    addEventListener("resize", poser);
+    return () => removeEventListener("resize", poser);
+  }, [ici, viser]);
+
+  // Au premier affichage, tout est posé à sa place : les transitions ne s'allument qu'ensuite (sinon Safari les joue pendant le chargement).
+  useEffect(() => {
+    const n = requestAnimationFrame(() => requestAnimationFrame(() => { document.documentElement.dataset.pret = "1"; }));
+    return () => cancelAnimationFrame(n);
   }, []);
 
   // Menu mobile ouvert : page bloquée derrière, contenu derrière rendu inerte (clavier et lecteurs d'écran),
@@ -35,71 +63,113 @@ export default function Nav() {
       setOpen(false);
       toggle.current?.focus();
     };
+    const large = matchMedia("(min-width: 800px)"), onLarge = () => large.matches && setOpen(false);
     window.addEventListener("keydown", onKey);
+    large.addEventListener("change", onLarge);
     return () => {
       root.style.overflow = "";
       behind.forEach((el) => el.removeAttribute("inert"));
       window.removeEventListener("keydown", onKey);
+      large.removeEventListener("change", onLarge);
     };
   }, [open]);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        scrolled || open ? "border-b border-white/10 bg-black/70 backdrop-blur-xl backdrop-saturate-150" : "border-b border-transparent"
-      }`}
-    >
-      <nav className="wrap flex h-16 items-center justify-between gap-6" aria-label="Navigation principale">
-        <Link href="/" className="flex items-center gap-2.5 font-medium tracking-tight" onClick={() => setOpen(false)}>
-          <Logo />
-          <span className="whitespace-nowrap">{site.name}</span>
-        </Link>
-        <ul className="hidden items-center gap-7 text-sm text-muted lg:flex">
-          {links.map((l) => (
-            <li key={l.href}>
-              <Link href={l.href} className="transition-colors hover:text-white">
-                {l.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <div className="flex items-center gap-3">
-          <Link href="/#contact" className="btn btn-primary hidden !h-9 !px-4 text-sm sm:inline-flex">
+    <header className="nb" data-ouvert={open ? "1" : "0"}>
+      {open && <div className="nb-voile" onClick={() => setOpen(false)} aria-hidden />}
+      <nav ref={barre} className="nb-verre" aria-label="Navigation principale">
+        <Refraction cible={barre} />
+        <div className="nb-ligne">
+          <Link href="/" className="nb-logo" onClick={() => setOpen(false)}>
+            <Logo size={28} />
+            {site.name}
+          </Link>
+          <ul ref={liste} className="nb-liens" onPointerLeave={() => viser(ici)} onBlur={() => viser(ici)}>
+            {links.map((l, i) => (
+              <li key={l.href}>
+                <Link href={l.href} aria-current={i === ici ? "page" : undefined} onPointerEnter={() => viser(i)} onFocus={() => viser(i)}>
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+            <li className="nb-goutte" aria-hidden role="presentation"><span ref={lentille} /></li>
+          </ul>
+          <Link href="/#contact" className="nb-appel" onClick={() => setOpen(false)}>
             Réserver un appel
           </Link>
           <button
             ref={toggle}
             type="button"
-            className="grid size-10 place-items-center rounded-full border border-white/15 lg:hidden"
+            className="nb-bouton"
             aria-controls="menu-mobile"
             aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
           >
-            <span className="relative block h-3 w-4">
-              <span className={`absolute left-0 h-px w-4 bg-white transition-transform ${open ? "top-1.5 rotate-45" : "top-0"}`} />
-              <span className={`absolute left-0 h-px w-4 bg-white transition-transform ${open ? "top-1.5 -rotate-45" : "top-3"}`} />
-            </span>
+            <span /><span />
           </button>
         </div>
-      </nav>
-      {open && (
-        <div id="menu-mobile" className="wrap h-[calc(100svh-64px)] pb-10 pt-4 lg:hidden">
-          <ul className="flex flex-col divide-y divide-white/10 border-y border-white/10">
-            {links.map((l) => (
-              <li key={l.href}>
-                <Link href={l.href} onClick={() => setOpen(false)} className="flex items-center justify-between py-4 text-lg">
-                  {l.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <Link href="/#contact" onClick={() => setOpen(false)} className="btn btn-primary mt-6 w-full">
-            Réserver un appel
-          </Link>
+        <div id="menu-mobile" className="nb-menu" inert={!open}>
+          <div>
+            <ul>
+              {links.map((l, i) => (
+                <li key={l.href}>
+                  <Link href={l.href} aria-current={i === ici ? "page" : undefined} onClick={() => setOpen(false)}>{l.label}</Link>
+                </li>
+              ))}
+            </ul>
+            <Link href="/#contact" onClick={() => setOpen(false)} className="nb-appel">
+              Réserver un appel
+            </Link>
+          </div>
         </div>
-      )}
+      </nav>
     </header>
+  );
+}
+
+/**
+ * Le bord du verre dévie ce qui passe dessous, comme une lentille : une carte de déviation, calculée à la taille de la barre,
+ * lue par un filtre SVG. Seuls Chrome et Edge savent l'appliquer à ce qui est derrière un élément ; ailleurs, et sur les
+ * téléphones, le verre reste flouté et teinté. Idée de « Liquid Glass Navbar » de Nimbus UI (21st.dev/@gughigug).
+ */
+function Refraction({ cible }: { cible: React.RefObject<HTMLElement | null> }) {
+  const [carte, setCarte] = useState<{ image: string; l: number; h: number } | null>(null);
+  useEffect(() => {
+    const el = cible.current!;
+    if (!("chrome" in window) || !CSS.supports("backdrop-filter", "url(#a)") || !matchMedia("(pointer: fine) and (prefers-reduced-transparency: no-preference)").matches) return;
+    let attente = 0;
+    const dessiner = () => {
+      if (el.parentElement?.dataset.ouvert === "1") return;
+      const l = el.offsetWidth, h = el.offsetHeight, c = Object.assign(document.createElement("canvas"), { width: l, height: h }), x = c.getContext("2d");
+      if (!x || !l) return;
+      const im = x.createImageData(l, h), r = h / 2, biseau = 17;
+      for (let j = 0, k = 0; j < h; j++) for (let i = 0; i < l; i++, k += 4) {
+        // distance au bord de la pilule, et direction de ce bord
+        const px = i + 0.5 - l / 2, py = j + 0.5 - h / 2, dx = Math.sign(px) * Math.max(Math.abs(px) - (l / 2 - r), 0), d = Math.hypot(dx, py), t = Math.max(0, 1 - (r - d) / biseau), force = t > 1 ? 0 : 1 - Math.sqrt(1 - t * t);
+        im.data[k] = 128 - (d ? dx / d : 0) * force * 127; im.data[k + 1] = 128 - (d ? py / d : 0) * force * 127; im.data[k + 2] = 128; im.data[k + 3] = 255;
+      }
+      x.putImageData(im, 0, 0);
+      setCarte({ image: c.toDataURL(), l, h });
+      el.dataset.lentille = "1";
+    };
+    const surTaille = () => { clearTimeout(attente); attente = window.setTimeout(dessiner, 160); };
+    dessiner();
+    addEventListener("resize", surTaille);
+    return () => { clearTimeout(attente); removeEventListener("resize", surTaille); };
+  }, [cible]);
+  return (
+    <>
+      {carte && (
+        <svg width="0" height="0" className="absolute" aria-hidden>
+          <filter id="verre-liquide" x="0" y="0" width={carte.l} height={carte.h} filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
+            <feImage href={carte.image} x="0" y="0" width={carte.l} height={carte.h} preserveAspectRatio="none" result="carte" />
+            <feDisplacementMap in="SourceGraphic" in2="carte" scale="52" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+        </svg>
+      )}
+      <span className="nb-fond" aria-hidden />
+    </>
   );
 }
 

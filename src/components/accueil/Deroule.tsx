@@ -13,11 +13,11 @@ const etapes = [
 /** Cinq étapes, une à la fois, pendant qu'un site se construit dans une fenêtre. */
 export default function Deroule() {
   const ref = useDefile<HTMLElement>((el, p) => {
-    el.dataset.etape = String(Math.min(4, Math.floor(p * 5)));
-    el.style.setProperty("--p", p.toFixed(4));
+    const etape = String(Math.min(4, Math.floor(p * 5)));
+    if (el.dataset.etape !== etape) el.dataset.etape = etape;
   });
   return (
-    <section id="methode" ref={ref} className="de" data-ton="clair" data-etape="0">
+    <section id="methode" ref={ref} className="de" data-ton="clair" data-teinte="#fff" data-etape="0">
       <div className="de-cadre">
         <h2>De l’appel à vos premiers clients</h2>
         <ol>

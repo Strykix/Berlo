@@ -3,42 +3,29 @@ import Contact from "@/components/Contact";
 import JsonLd from "@/components/JsonLd";
 import Scene from "@/components/accueil/Scene";
 import Offre from "@/components/accueil/Offre";
+import Metiers from "@/components/accueil/Metiers";
 import Deroule from "@/components/accueil/Deroule";
+import Faq, { faqLd } from "@/components/Faq";
 import { faq, site } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: { absolute: `${site.name} · Création de sites 3D, SEO et GEO · ${site.founder}` },
   description:
-    "Sites vitrines 3D sur mesure, référencement Google et IA, Google Ads et vidéos motion 3D pour PME et indépendants. Site livré en 7 à 14 jours.",
+    "Sites vitrines et e-commerce en 3D, référencement Google et IA, Google Ads et vidéos motion 3D pour PME et indépendants. Site livré en 7 à 14 jours.",
   path: "/",
 });
-
-const faqLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-};
 
 export default function Home() {
   return (
     <>
-      <JsonLd data={faqLd} />
+      <JsonLd data={{ "@context": "https://schema.org", ...faqLd(faq) }} />
       <Scene />
       <Offre />
+      <Metiers />
       <Deroule />
 
-      <section id="faq" className="ac-faq" data-ton="clair">
-        <h2>On me demande souvent</h2>
-        <div>
-          {faq.map((f) => (
-            <details key={f.q} name="questions">
-              <summary>{f.q}</summary>
-              <p>{f.a}</p>
-            </details>
-          ))}
-        </div>
-      </section>
+      <Faq titre="On me demande souvent" questions={faq} />
 
       <section id="contact" className="ac-contact" data-ton="nuit">
         <div>

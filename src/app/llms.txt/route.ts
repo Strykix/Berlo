@@ -1,3 +1,5 @@
+import { articles } from "@/lib/blog";
+import { metiers } from "@/lib/metiers";
 import { services, site, faq, legal, prices } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -11,7 +13,7 @@ export function GET() {
   const body = [
     `# ${site.name}`,
     "",
-    `> Studio web de ${site.founder} : sites vitrines 3D sur mesure, référencement Google (SEO), visibilité dans les assistants IA (GEO), campagnes Google Ads (SEA) et packs vidéo motion 3D pour les réseaux sociaux. Pour les PME et les indépendants, uniquement des professionnels.`,
+    `> Studio web de ${site.founder} : sites vitrines et boutiques en ligne 3D sur mesure, référencement Google (SEO), visibilité dans les assistants IA (GEO), campagnes Google Ads (SEA) et packs vidéo motion 3D pour les réseaux sociaux. Pour les PME et les indépendants, uniquement des professionnels.`,
     "",
     "## Fondateur",
     `${site.founder}, ingénieur, fondateur de ${site.name}. Six ans d'avant-vente et d'architecture chez Accenture, cabinet de conseil mondial, avec une méthode venue du produit : partir du parcours des utilisateurs. Conçoit et code ses propres SaaS, et crée lui-même les animations et vidéos 3D.`,
@@ -21,6 +23,12 @@ export function GET() {
     "",
     "## Services",
     ...services.map((s) => `- [${s.title}](${site.url}/services/${s.slug}) : ${s.metaDescription}`),
+    "",
+    "## Types de sites",
+    ...metiers.map((m) => `- [${m.lien}](${site.url}/sites/${m.slug}) : ${m.metaDescription}`),
+    "",
+    "## Articles",
+    ...articles.map((a) => `- [${a.titre}](${site.url}/blog/${a.slug}) : ${a.resume}`),
     "",
     "## Où",
     `Basé dans les ${site.region} (${legal.postal.locality}). Travaille à distance, en France et aux États-Unis, en visio, par téléphone et par message. Langues : français et anglais.`,

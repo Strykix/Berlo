@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { site, services, legal } from "@/lib/site";
+import { site, services, legal, prices } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
 
 // Aperçus Vercel (VERCEL_ENV = preview) : jamais indexés. Absente (local, autre hébergeur) : production.
@@ -38,8 +38,8 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      // Organisation (et non entreprise locale) : studio à distance, clients en France et aux États-Unis.
-      "@type": "Organization",
+      // Entreprise de services, basée à Somain, qui travaille aussi à distance en France et aux États-Unis.
+      "@type": ["Organization", "ProfessionalService"],
       "@id": `${site.url}/#studio`,
       name: site.name,
       url: site.url,
@@ -54,6 +54,8 @@ const jsonLd = {
         addressCountry: legal.postal.country,
       },
       logo: `${site.url}/apple-icon`,
+      image: `${site.url}/opengraph-image`,
+      priceRange: `À partir de ${prices.site} €`,
       description: site.description,
       slogan: "Votre site devient votre meilleur commercial.",
       areaServed: [
@@ -120,9 +122,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="fr">
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
         <JsonLd data={jsonLd} />
-        {/* Sans JavaScript, les blocs à apparition progressive restent visibles. */}
+        {/* Sans JavaScript, les blocs à apparition progressive restent visibles et la barre du haut garde un fond sombre. */}
         <noscript>
-          <style>{".reveal{opacity:1;transform:none;filter:none}"}</style>
+          <style>{".reveal{opacity:1;transform:none;filter:none}.nb .nb-fond{background:#17171a}[data-ton] > .nb{--nb-encre:#fff!important;--nb-plein:#fff!important;--nb-sur:#000!important}"}</style>
         </noscript>
         <a href="#contenu" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] btn btn-primary">
           Aller au contenu

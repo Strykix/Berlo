@@ -13,25 +13,32 @@ export function pageMetadata({
   title,
   description,
   path,
+  image,
+  article,
 }: {
   title: string | { absolute: string };
   description: string;
   path: string;
+  /** Image de partage propre à la page (1200 × 630), sinon l'image commune. */
+  image?: { url: string; alt: string };
+  /** Pour un article : dates ISO, reprises par les aperçus de partage. */
+  article?: { publie: string; modifie: string };
 }): Metadata {
+  const partage = image ? { ...image, width: 1200, height: 630 } : shareImage;
   const shareTitle = typeof title === "string" ? `${title} · ${site.name}` : title.absolute;
   return {
     title,
     description,
     alternates: { canonical: path },
     openGraph: {
-      type: "website",
+      ...(article ? { type: "article" as const, publishedTime: article.publie, modifiedTime: article.modifie, authors: [`${site.url}/loic-berger`] } : { type: "website" as const }),
       locale: site.locale,
       siteName: site.name,
       url: path,
       title: shareTitle,
       description,
-      images: [shareImage],
+      images: [partage],
     },
-    twitter: { card: "summary_large_image", title: shareTitle, description, images: [shareImage.url] },
+    twitter: { card: "summary_large_image", title: shareTitle, description, images: [partage.url] },
   };
 }

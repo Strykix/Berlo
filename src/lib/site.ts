@@ -9,7 +9,7 @@ export const site = {
   founder: "Loïc Berger",
   tagline: "Sites 3D, référencement SEO, SEA et GEO, et vidéos motion 3D pour PME et indépendants",
   description:
-    "Studio web nouvelle génération : sites vitrines 3D sur mesure, référencement SEO, publicité Google Ads (SEA), visibilité dans ChatGPT et les assistants IA (GEO) et packs vidéo motion 3D pour les réseaux sociaux. Pour les PME et indépendants qui veulent de nouveaux clients.",
+    "Studio web nouvelle génération : sites vitrines et boutiques en ligne 3D sur mesure, référencement SEO, publicité Google Ads (SEA), visibilité dans ChatGPT et les assistants IA (GEO) et packs vidéo motion 3D pour les réseaux sociaux. Pour les PME et indépendants qui veulent de nouveaux clients.",
   // Sans barre finale ; à laisser vide sur Vercel ou à régler exactement sur https://berlo.fr.
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://berlo.fr").replace(/\/+$/, ""),
   locale: "fr_FR",
@@ -86,6 +86,8 @@ export type Service = {
   metaTitle: string;
   metaDescription: string;
   h1: string;
+  /** Sous-titres propres au service. */
+  titres: { contenu: string; etapes: string; questions: string };
   lead: string;
   promise: string;
   deliverables: { title: string; text: string }[];
@@ -108,6 +110,7 @@ export const services: Service[] = [
     metaDescription:
       `Site vitrine 3D sur mesure, livré en 7 à 14 jours, pensé pour obtenir des appels et des devis. Prix affiché dès ${String(prices.site).replace(/\B(?=(\d{3})+$)/g, " ")} €. Référencement de base compris.`,
     h1: "Un site 3D qui donne envie de vous appeler.",
+    titres: { contenu: "Ce que comprend votre site 3D", etapes: "Les étapes de création de votre site", questions: "Prix, vitesse, textes : vos questions sur le site 3D" },
     lead:
       "Votre site est souvent le premier contact avec un client. En trois secondes, il décide si vous êtes sérieux. Je construis des sites vitrines sur mesure, animés et en 3D, qui font cette impression-là, et qui restent rapides et clairs sur un téléphone.",
     promise: "Livré en 7 à 14 jours, prêt à être trouvé sur Google.",
@@ -139,7 +142,8 @@ export const services: Service[] = [
     metaTitle: "Référencement SEO local pour PME et indépendants",
     metaDescription:
       "Apparaître sur Google quand on cherche votre métier dans votre ville : une page par service, fiche Google, Search Console, avis et suivi mensuel.",
-    h1: "Être trouvé sur Google, sans payer chaque clic.",
+    h1: "Référencement local : être trouvé sur Google sans payer chaque clic.",
+    titres: { contenu: "Ce que comprend le référencement local", etapes: "Du premier audit au suivi mensuel", questions: "Vos questions sur le référencement Google" },
     lead:
       "Un beau site que personne ne trouve, c'est une plaquette dans un tiroir. Le référencement naturel fait remonter votre site quand un client tape votre métier et votre ville. Ça prend du temps, mais une fois en place, les visites ne coûtent plus rien.",
     promise: "Une page par service, une fiche Google soignée, un bilan chaque mois.",
@@ -171,7 +175,8 @@ export const services: Service[] = [
     metaTitle: "Référencement IA (GEO) : être cité par ChatGPT",
     metaDescription:
       "De plus en plus de clients demandent conseil à ChatGPT, Gemini ou Perplexity. Le GEO rend votre entreprise claire et citable par ces IA.",
-    h1: "Quand on demande à une IA, c'est votre nom qui sort.",
+    h1: "Référencement IA : une entreprise que ChatGPT peut comprendre et citer.",
+    titres: { contenu: "Ce que je mets en place pour les IA", etapes: "Comment je travaille votre visibilité dans ChatGPT", questions: "Vos questions sur le référencement IA" },
     lead:
       "« Tu me conseilles un garage à Lyon ? » Vos clients posent désormais la question à ChatGPT, Gemini, Perplexity ou aux réponses IA de Google. Le GEO (Generative Engine Optimization) rend votre entreprise compréhensible et citable par ces assistants.",
     promise: "Des informations claires, vérifiables et reprises partout.",
@@ -201,7 +206,8 @@ export const services: Service[] = [
     metaTitle: "Agence Google Ads pour PME : campagne en une semaine",
     metaDescription:
       "Des campagnes Google Ads ciblées sur votre métier et votre zone, reliées à des pages qui convertissent, avec un budget que vous maîtrisez.",
-    h1: "Campagne en ligne en une semaine.",
+    h1: "Vos campagnes Google Ads en ligne en une semaine.",
+    titres: { contenu: "Ce que comprend la gestion Google Ads", etapes: "Du budget au bilan de votre campagne", questions: "Vos questions sur Google Ads" },
     lead:
       "Le référencement naturel prend du temps. Google Ads vous place en haut des résultats dès que la campagne démarre, uniquement sur les recherches qui vous intéressent et dans votre zone. Vous fixez le budget, je m'occupe du reste.",
     promise: "Budget maîtrisé, ciblage local, pages qui convertissent.",
@@ -232,6 +238,7 @@ export const services: Service[] = [
     metaDescription:
       "Vidéos en motion design 3D pour votre entreprise : logo animé, offres mises en scène, formats Reels, TikTok, LinkedIn et YouTube. Sans tournage.",
     h1: "Des vidéos 3D qui arrêtent le scroll.",
+    titres: { contenu: "Ce que contient un pack vidéo", etapes: "Du brief à la publication de vos vidéos", questions: "Vos questions sur les vidéos motion 3D" },
     lead:
       "Sur les réseaux, vous avez une seconde pour accrocher. Je crée des packs de vidéos en motion design 3D pour votre entreprise : votre logo, vos offres et vos produits animés, à vos couleurs, prêts à publier. Pas besoin de tourner, ni de passer devant la caméra.",
     promise: "Tous les formats des réseaux, prêts à publier.",
@@ -266,6 +273,7 @@ export const faq = [
   { q: "C'est quoi le GEO ?", a: "Le Generative Engine Optimization : faire en sorte que ChatGPT, Gemini, Perplexity ou les réponses IA de Google citent votre entreprise quand on leur demande un professionnel de votre métier près de chez vous." },
   { q: "SEO, SEA, GEO : je dois tout prendre ?", a: "Non. On part de votre situation : certains ont surtout besoin d'un site qui inspire confiance, d'autres d'appels rapides avec Google Ads. On commence par ce qui rapporte le plus vite." },
   { q: "Combien ça coûte ?", a: "Un site vitrine démarre à 2 997 €, et la gestion du référencement à 300 € par mois. Le prix exact dépend du nombre de pages et des services choisis : il est annoncé par écrit après un appel de 20 minutes, sans surprise." },
+  { q: "Vous faites aussi des boutiques en ligne ?", a: "Oui. Je crée des sites e-commerce, et des sites pour les artisans, les spas, les centres de beauté et les prestataires de services. Chaque métier a sa page, avec ce que le site permet à vos clients." },
   { q: "Le site m'appartient-il ?", a: "Oui. Le nom de domaine est à votre nom, vos textes et vos photos restent les vôtres." },
   { q: "Et après la mise en ligne ?", a: "Vous n'êtes pas seul : mises à jour, nouvelles pages, fiche Google, avis, et un bilan à chaque fin de mois pour voir ce qui marche." },
   { q: "On peut travailler à distance ?", a: "Oui, en France et aux États-Unis, en français ou en anglais : tout se fait en visio, par téléphone et par message." },

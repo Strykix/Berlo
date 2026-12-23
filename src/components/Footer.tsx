@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { site, services } from "@/lib/site";
+import { articles } from "@/lib/blog";
+import { metiers } from "@/lib/metiers";
 import { Logo } from "./Nav";
 
 export default function Footer() {
   return (
     <footer className="relative border-t border-white/10" data-orb="0.6,-0.6,0.45,0.2,0.35,1.6">
-      <div className="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
+      <div className="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.1fr_.8fr]">
         <div>
           <Link href="/" className="flex items-center gap-2.5 font-medium">
             <Logo />
@@ -24,6 +26,23 @@ export default function Footer() {
                 </Link>
               </li>
             ))}
+          </ul>
+        </nav>
+        <nav aria-label="Sites par métier">
+          <p className="eyebrow mb-4">Métiers</p>
+          <ul className="space-y-2.5 text-sm text-muted">
+            {metiers.map((m) => (
+              <li key={m.slug}><Link href={`/sites/${m.slug}`} className="hover:text-white">{m.lien}</Link></li>
+            ))}
+          </ul>
+        </nav>
+        <nav aria-label="Blog">
+          <p className="eyebrow mb-4">Blog</p>
+          <ul className="space-y-2.5 text-sm text-muted">
+            {articles.map((a) => (
+              <li key={a.slug}><Link href={`/blog/${a.slug}`} className="hover:text-white">{a.titre}</Link></li>
+            ))}
+            <li><Link href="/blog" className="hover:text-white">Tous les articles</Link></li>
           </ul>
         </nav>
         <nav aria-label="Studio">

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { approfondir } from "@/lib/approfondir";
 import { articles } from "@/lib/blog";
 import { metiers } from "@/lib/metiers";
 import { services, site } from "@/lib/site";
@@ -27,6 +28,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const s = services.find((x) => x.slug === slug);
   if (!s) notFound();
+  const plus = approfondir[s.slug];
   const lectures = articles.filter((a) => a.service.slug === s.slug);
   const others = services.filter((x) => x.slug !== s.slug);
 
@@ -106,6 +108,28 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 <h3 className="text-xl font-semibold tracking-tight">{d.title}</h3>
                 <p className="mt-2 leading-relaxed text-muted">{d.text}</p>
               </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-white/10 py-20 sm:py-28">
+        <div className="wrap">
+          <h2 className="max-w-[820px] text-[clamp(28px,4vw,44px)] font-semibold leading-tight tracking-[-0.04em]">{plus.titre}</h2>
+          {plus.images && (
+            <div className={`mt-10 grid gap-4 ${plus.images.length > 1 ? "sm:grid-cols-2" : "max-w-[560px]"}`}>
+              {plus.images.map((i) => (
+                // eslint-disable-next-line @next/next/no-img-element -- images déjà compressées dans public/
+                <img key={i.src} src={i.src} alt={i.alt} width={i.l} height={i.h} loading="lazy" decoding="async" className="h-auto w-full rounded-2xl" />
+              ))}
+            </div>
+          )}
+          <div className="mt-12 grid gap-x-16 gap-y-12 md:grid-cols-2">
+            {plus.points.map((p) => (
+              <div key={p.t}>
+                <h3 className="text-xl font-semibold tracking-tight sm:text-2xl">{p.t}</h3>
+                <p className="mt-3 max-w-[540px] text-[17px] leading-relaxed text-muted">{p.d}</p>
+              </div>
             ))}
           </div>
         </div>

@@ -49,6 +49,7 @@ export default function Footer() {
           <p className="eyebrow mb-4">Studio</p>
           <ul className="space-y-2.5 text-sm text-muted">
             <li><Link href="/loic-berger" className="hover:text-white">À propos</Link></li>
+            <li><Link href="/creation-site-internet-douai" className="hover:text-white">Site internet à Douai</Link></li>
             <li><Link href="/#methode" className="hover:text-white">Méthode</Link></li>
             <li><Link href="/#offres" className="hover:text-white">Offre</Link></li>
             <li><Link href="/#faq" className="hover:text-white">Questions fréquentes</Link></li>

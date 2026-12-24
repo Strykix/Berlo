@@ -13,6 +13,7 @@ export const CONTACT_LIMITS = {
   site: 200,
   message: 2000,
   website: 200, // champ piège à robots, invisible
+  campagne: 40, // nom de la campagne publicitaire, voir provenance.ts
 } as const;
 
 export type ContactField = keyof typeof CONTACT_LIMITS;
@@ -20,6 +21,9 @@ export type ContactField = keyof typeof CONTACT_LIMITS;
 /** Formats acceptés pour le champ « Téléphone ou e-mail » (mêmes règles côté navigateur et serveur). */
 export const EMAIL_RE = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[^\s@<>()",;:]{2,}$/;
 export const PHONE_RE = /^[+()0-9 .\-]{8,30}$/;
+
+/** Nom de campagne accepté : 40 caractères au plus, minuscules, chiffres et tirets, comme « sites-internet ». Tout autre texte est ignoré. */
+export const CAMPAGNE_RE = /^(?=.{1,40}$)[a-z0-9]+(-[a-z0-9]+)*$/;
 
 /** Délai minimal (ms) entre l'affichage du formulaire et l'envoi, en dessous : robot probable. */
 export const CONTACT_MIN_DELAY_MS = 3000;

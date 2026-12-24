@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { portrait } from "./gl";
+import "@/lib/provenance"; // lit la campagne dans l'adresse d'arrivée, avant tout changement de page
 
 /** Chaque image, jusqu'à ce que `lire` rende quelque chose ou que le temps soit écoulé. */
 const attendre = <T,>(lire: () => T | null | undefined, ms: number) =>

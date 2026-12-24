@@ -5,6 +5,7 @@ import Link from "next/link";
 import { site, legal } from "@/lib/site";
 import { Logo } from "./Nav";
 import { CONTACT_LIMITS as L, EMAIL_RE, PHONE_RE, type ContactError } from "@/lib/contact";
+import { campagne } from "@/lib/provenance";
 
 type Status = "idle" | "sending" | "ok" | "error";
 
@@ -55,7 +56,7 @@ export default function Contact() {
       const r = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...v, t: Date.now() - shownAt.current }),
+        body: JSON.stringify({ ...v, campagne, t: Date.now() - shownAt.current }),
       });
       const j: { error?: ContactError } = await r.json().catch(() => ({}));
       if (r.ok) { depart.current = bouton.current?.getBoundingClientRect() ?? null; setStatus("ok"); }

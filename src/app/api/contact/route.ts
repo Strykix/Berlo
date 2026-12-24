@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { CONTACT_LIMITS, CONTACT_MIN_DELAY_MS, EMAIL_RE, PHONE_RE, type ContactField, type ContactResponse } from "@/lib/contact";
+import { CAMPAGNE_RE, CONTACT_LIMITS, CONTACT_MIN_DELAY_MS, EMAIL_RE, PHONE_RE, type ContactField, type ContactResponse } from "@/lib/contact";
 
 /**
  * Reçoit le formulaire de contact et l'envoie par e-mail avec Resend.
@@ -11,7 +11,7 @@ import { CONTACT_LIMITS, CONTACT_MIN_DELAY_MS, EMAIL_RE, PHONE_RE, type ContactF
 
 const MAX_BODY_BYTES = 10_000;
 /** Champs qui ne doivent contenir aucun retour à la ligne (objet du mail, en-têtes). */
-const SINGLE_LINE: ContactField[] = ["nom", "entreprise", "metier", "ville", "contact", "site"];
+const SINGLE_LINE: ContactField[] = ["nom", "entreprise", "metier", "ville", "contact", "site", "campagne"];
 /** Caractères interdits dans ces champs : retours à la ligne, caractères de contrôle, séparateurs Unicode, contrôles bidirectionnels. */
 const FORBIDDEN_SINGLE_LINE = /[\u0000-\u001f\u007f-\u009f\u2028\u2029\u200e\u200f\u202a-\u202e\u2066-\u2069]/;
 
@@ -129,6 +129,8 @@ export async function POST(req: Request) {
       ["Ville", data.ville],
       ["Site actuel", data.site],
       ["Besoin", data.message],
+      // Le nom vient de l'adresse de la page : hors du format prévu, il est ignoré et la demande part quand même.
+      ["Origine", CAMPAGNE_RE.test(data.campagne) ? `publicité, campagne « ${data.campagne} »` : "aucune publicité repérée"],
     ];
     const text = lines
       .filter(([k, v]) => v || k === "Activité et ville")

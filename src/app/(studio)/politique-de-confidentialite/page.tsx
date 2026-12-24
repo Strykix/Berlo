@@ -29,6 +29,9 @@ export default function PolitiqueConfidentialite() {
           <li>
             Le formulaire de contact : votre prénom et un moyen de vous recontacter (téléphone ou e-mail), obligatoires ; votre activité et votre ville, facultatives. Sans prénom ni moyen de contact, il est impossible de vous répondre.
           </li>
+          <li>
+            Si vous arrivez par une de nos publicités : le nom de la campagne, par exemple « sites-internet », lu dans l&apos;adresse de la page et joint à votre demande. Il est le même pour toutes les personnes qui voient cette publicité, ne vous identifie pas et n&apos;est pas enregistré dans votre navigateur.
+          </li>
           <li>Les échanges qui suivent votre demande, par e-mail, téléphone ou visio.</li>
           <li>
             Des données techniques de connexion (adresse IP, navigateur, page demandée), traitées par l&apos;hébergeur pour faire fonctionner et protéger le site.
@@ -45,6 +48,7 @@ export default function PolitiqueConfidentialite() {
             Suivre nos échanges dans un fichier clients et prospects : intérêt légitime à gérer la relation commerciale (article 6.1.f du RGPD).
           </li>
           <li>Réaliser une prestation et la facturer, si nous travaillons ensemble : contrat et obligations légales comptables.</li>
+          <li>Savoir quelles publicités amènent des demandes : intérêt légitime à mesurer l&apos;utilité de nos dépenses.</li>
           <li>Sécurité et bon fonctionnement du site : intérêt légitime.</li>
         </ul>
         <p className="mt-3">

@@ -75,7 +75,7 @@ export const legal = {
   mailbox: "redirection par ImprovMX Incorporated (États-Unis), puis boîte Gmail de Google Ireland Limited (Irlande)",
   crm: "tenu par Loïc Berger, seul à y avoir accès",
   retention: "3 ans après notre dernier échange",
-  updated: "23 décembre 2026",
+  updated: "24 décembre 2026",
 } as const;
 
 export type Service = {

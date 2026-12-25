@@ -108,7 +108,7 @@ export const services: Service[] = [
     title: "Création de site web 3D",
     metaTitle: "Création de site vitrine 3D sur mesure pour PME",
     metaDescription:
-      `Site vitrine 3D sur mesure, livré en 7 à 14 jours, pensé pour obtenir des appels et des devis. Prix affiché dès ${String(prices.site).replace(/\B(?=(\d{3})+$)/g, " ")} €. Référencement de base compris.`,
+      "Site vitrine 3D sur mesure, livré en 7 à 14 jours, pensé pour obtenir des appels et des devis. Référencement de base compris.",
     h1: "Un site 3D qui donne envie de vous appeler.",
     titres: { contenu: "Ce que comprend votre site 3D", etapes: "Les étapes de création de votre site", questions: "Prix, vitesse, textes : vos questions sur le site 3D" },
     lead:

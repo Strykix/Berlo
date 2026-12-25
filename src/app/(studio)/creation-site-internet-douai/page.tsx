@@ -9,7 +9,7 @@ const euros = (n: number) => String(n).replace(/\B(?=(\d{3})+$)/g, "\u00a0") + "
 
 export const metadata: Metadata = pageMetadata({
   title: "Création de site internet à Douai et dans le Douaisis",
-  description: `Création de site internet pour les artisans, commerces et PME de Douai, Somain et du Douaisis. Site sur mesure dès ${euros(prices.site)}, livré en 7 à 14 jours.`,
+  description: "Création de site internet pour les artisans, commerces et PME de Douai, Somain et du Douaisis. Site 3D sur mesure, conçu à Somain et livré en 7 à 14 jours.",
   path: chemin,
 });
 

@@ -81,7 +81,7 @@ export const metiers: Metier[] = [
     phrase: "Vos chantiers en grand, et un devis demandé depuis le canapé.",
     bouton: "Mon site d'artisan",
     metaTitle: "Création de site internet pour artisan",
-    metaDescription: `Site sur mesure pour artisan : chantiers en photos, zone d'intervention, assurances affichées, devis et appel en un geste. À partir de ${euros(prices.site)}.`,
+    metaDescription: "Site sur mesure pour artisan : chantiers en photos, zone d'intervention, assurances affichées, devis et appel en un geste.",
     h1: "Un site qui montre votre travail avant votre devis.",
     lead: "Plombier, électricien, menuisier, peintre, couvreur : avant de vous appeler, un client veut voir ce que vous savez faire et s'assurer que vous venez chez lui. Votre site répond à ces deux questions en quelques secondes.",
     gestes: [
@@ -160,7 +160,7 @@ export const metiers: Metier[] = [
     phrase: "Ce que vous faites, pour qui, et comment commencer avec vous.",
     bouton: "Mon site de services",
     metaTitle: "Création de site pour prestataire de services",
-    metaDescription: `Site sur mesure pour prestataire de services : une page par prestation, des preuves, une demande de devis précise et la prise de rendez-vous. Dès ${euros(prices.site)}.`,
+    metaDescription: "Site sur mesure pour prestataire de services : une page par prestation, des preuves, une demande de devis précise et la prise de rendez-vous.",
     h1: "Un service ne se voit pas. Votre site le montre.",
     lead: "Conseil, nettoyage, événementiel, formation, aide à domicile : votre client achète quelque chose qu'il ne peut ni toucher ni essayer. Votre site lui montre comment vous travaillez, et par où commencer.",
     gestes: [

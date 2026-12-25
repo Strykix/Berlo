@@ -10,7 +10,7 @@ import JsonLd from "@/components/JsonLd";
 import AnimPause from "@/components/AnimPause";
 import { pageMetadata } from "@/lib/seo";
 
-// Seules les 5 pages de service existent : toute autre adresse donne une vraie 404.
+// Seules les pages de service de site.ts existent : toute autre adresse donne une vraie 404.
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -30,6 +30,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   if (!s) notFound();
   const plus = approfondir[s.slug];
   const lectures = articles.filter((a) => a.service.slug === s.slug);
+  const lien = "underline decoration-white/30 underline-offset-4 hover:text-white";
   const others = services.filter((x) => x.slug !== s.slug);
 
   const ld = {
@@ -129,9 +130,42 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               <div key={p.t}>
                 <h3 className="text-xl font-semibold tracking-tight sm:text-2xl">{p.t}</h3>
                 <p className="mt-3 max-w-[540px] text-[17px] leading-relaxed text-muted">{p.d}</p>
+                {p.lien && (
+                  <p className="mt-3 text-[17px] text-muted">
+                    {p.lien.href.startsWith("/") ? (
+                      <Link href={p.lien.href} className={lien}>{p.lien.texte}</Link>
+                    ) : (
+                      <a href={p.lien.href} className={lien} target="_blank" rel="noopener">{p.lien.texte}</a>
+                    )}
+                  </p>
+                )}
               </div>
             ))}
           </div>
+          {plus.tableau && (
+            <div className="mt-20">
+              <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">{plus.tableau.titre}</h3>
+              <p className="mt-3 max-w-[680px] text-[17px] leading-relaxed text-muted">{plus.tableau.intro}</p>
+              <table className="mt-8 w-full border-collapse text-left text-[15px] sm:text-[17px]">
+                <thead className="max-sm:sr-only">
+                  <tr className="border-b border-white/25">
+                    {plus.tableau.colonnes.map((c) => (
+                      <th key={c} scope="col" className="py-3 pr-6 font-semibold">{c}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {plus.tableau.lignes.map(([avant, apres, raison]) => (
+                    <tr key={avant} className="border-b border-white/10 align-top max-sm:block max-sm:py-4">
+                      <td className="py-4 pr-6 text-muted max-sm:block max-sm:py-0"><span className="sm:hidden">Avant&nbsp;: </span>{avant}</td>
+                      <td className="py-4 pr-6 font-medium max-sm:block max-sm:py-1"><span className="sm:hidden">Après&nbsp;: </span>{apres}</td>
+                      <td className="py-4 text-muted max-sm:block max-sm:py-0">{raison}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
         </div>
       </section>
 
@@ -168,9 +202,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <section className="border-t border-white/10 py-20 sm:py-28" data-orb="0,-0.3,0.9,0.7,0.75,1.1">
         <div className="wrap">
           <h2 className="mb-8 text-2xl font-semibold tracking-tight sm:text-3xl">Ça marche encore mieux avec</h2>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             {others.map((o) => (
-              <Link key={o.slug} href={`/services/${o.slug}`} className="card card-hover group p-5">
+              <Link key={o.slug} href={`/services/${o.slug}`} className="card card-hover group p-5 sm:max-lg:last:odd:col-span-2">
                 <p className="font-mono text-xs text-dim">{o.short}</p>
                 <p className="mt-2 font-medium">{o.title}</p>
               </Link>

@@ -135,6 +135,41 @@ export const services: Service[] = [
     ],
   },
   {
+    slug: "refonte-site-internet",
+    pillar: "vu",
+    short: "Refonte",
+    title: "Refonte de site internet",
+    metaTitle: "Refonte de site internet pour PME et indépendants",
+    metaDescription:
+      "Votre site a vieilli ? Je le refais sur mesure en reprenant ce qui marche : pages connues de Google, textes utiles, nom de domaine et adresses e-mail.",
+    h1: "Refonte de site internet : tout refaire, sans repartir de zéro.",
+    titres: { contenu: "Ce que je reprends de votre site actuel", etapes: "Les étapes de votre refonte", questions: "Google, prix, délai : vos questions sur la refonte" },
+    lead:
+      "Votre site s'affiche mal sur un téléphone, il montre un travail que vous ne faites plus, ou vous n'osez plus en donner l'adresse. Je le refais sur mesure et je garde ce qui vous amène déjà des clients : les pages que Google connaît, vos textes utiles et votre nom de domaine.",
+    promise: "Votre site actuel reste en ligne jusqu'à ce que le nouveau soit prêt.",
+    deliverables: [
+      { title: "Les pages que Google connaît", text: "Je relève la liste dans la Search Console, l'outil gratuit de Google, avec les recherches qui vous amènent des visites. Ces pages passent en premier." },
+      { title: "Vos anciennes adresses", text: "Quand une page change d'adresse, l'ancienne renvoie vers la nouvelle. Un client qui clique sur un vieux lien arrive au bon endroit." },
+      { title: "Vos textes et vos photos", text: "Ce qui est juste et utile reste. Ce qui est faux, daté ou écrit deux fois est repris avec vous, à partir d'un échange au téléphone." },
+      { title: "Votre nom de domaine et votre messagerie", text: "Votre adresse web ne change pas. Avant la bascule, je note les réglages de votre messagerie, pour que vos e-mails continuent d'arriver." },
+    ],
+    steps: [
+      "Appel de 20 minutes : ce que votre site ne fait plus bien, et ce que vous voulez garder.",
+      "Inventaire : les pages, leurs adresses, les recherches qui amènent des visites, l'accès au nom de domaine.",
+      "Construction du nouveau site, vous validez chaque étape.",
+      "Bascule : les anciennes adresses renvoient vers les nouvelles, le formulaire et les e-mails sont testés.",
+      "Contrôle dans la Search Console les semaines suivantes, et correction des pages introuvables.",
+    ],
+    faq: [
+      { q: "Vais-je perdre ma place sur Google ?", a: "Personne ne peut garantir une position, avant comme après une refonte. Le classement peut bouger le temps que Google relise le site. Garder les pages utiles et renvoyer chaque ancienne adresse vers la bonne page réduit ce risque." },
+      { q: "Combien coûte une refonte de site internet ?", a: "Un site vitrine démarre à 2 997 €. Pour une refonte, le montant dépend surtout du nombre de pages à reprendre et des textes à réécrire : il est annoncé par écrit après l'appel de 20 minutes." },
+      { q: "Combien de temps dure une refonte ?", a: "Pour un site vitrine, 7 à 14 jours après l'appel de lancement, selon le nombre de pages et la rapidité de vos retours." },
+      { q: "Quand puis-je résilier mon ancien hébergement ?", a: "Après la bascule, et une fois que vous avez vérifié qu'il ne contient pas vos boîtes e-mail. Beaucoup d'offres réunissent le site et la messagerie : couper l'une peut couper l'autre." },
+      { q: "Puis-je changer de nom de domaine en même temps ?", a: "Oui, mais c'est un changement de plus pour Google et pour vos clients. Si votre nom actuel vous convient, gardez-le. Sinon, conservez aussi l'ancien, pour qu'il renvoie vers le nouveau page par page." },
+      { q: "Et si je n'ai plus aucun accès à mon ancien site ?", a: "Vos textes et vos photos peuvent être repris depuis les pages en ligne. Le point important est le nom de domaine : une recherche publique indique l'entreprise où il a été enregistré, et c'est elle qu'il faut contacter." },
+    ],
+  },
+  {
     slug: "referencement-seo",
     pillar: "trouve",
     short: "SEO",

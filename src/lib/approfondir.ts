@@ -1,13 +1,15 @@
 /** Ce que chaque page de service explique en plus : des réponses courtes, sans chiffre inventé. */
 export type Approfondir = {
   titre: string;
-  points: { t: string; d: string }[];
+  points: { t: string; d: string; lien?: { href: string; texte: string } }[];
   images?: { src: string; alt: string; l: number; h: number }[];
+  /** Tableau d'exemple, toujours annoncé comme tel dans `intro`. */
+  tableau?: { titre: string; intro: string; colonnes: [string, string, string]; lignes: [string, string, string][] };
 };
 
 export const approfondir: Record<string, Approfondir> = {
   "creation-site-web-3d": {
-    titre: "Prix, délais et refonte : ce qu'il faut savoir avant un site 3D",
+    titre: "Prix, délais, téléphone : ce qu'il faut savoir avant un site 3D",
     images: [
       { src: "/accueil/dj.webp", alt: "Page d'accueil du site d'une agence de DJs, créé par Berlo", l: 1280, h: 800 },
       { src: "/accueil/feu.webp", alt: "Page d'accueil d'une boutique en ligne d'extincteurs design, créée par Berlo", l: 1280, h: 800 },
@@ -16,10 +18,32 @@ export const approfondir: Record<string, Approfondir> = {
       { t: "Ce qui fait varier le prix d'un site 3D", d: "Le départ est à 2 997 €. Le montant monte avec le nombre de pages, les textes à écrire, les objets à créer en 3D et les fonctions comme le paiement ou la prise de rendez-vous. Une scène qui suit le défilement demande plus de réglages qu'un objet fixe, car elle doit tomber juste sur chaque taille d'écran." },
       { t: "Quand la 3D sert votre activité", d: "Elle est utile quand un produit se comprend en tournant autour, quand un savoir-faire se montre mieux qu'il ne s'explique, ou quand vos concurrents ont tous le même site. Si vos clients cherchent seulement un numéro et des horaires, je mets la 3D dans l'en-tête et je garde le reste très direct." },
       { t: "Sur un téléphone", d: "Le texte et le bouton d'appel arrivent en premier. Les scènes sont dessinées en WebGL, la technique des jeux dans le navigateur, avec des images plus légères sur mobile. Si un visiteur a demandé moins d'animations dans ses réglages, il voit la même page sans mouvement." },
-      { t: "Refaire un site qui existe déjà", d: "Pour une refonte, je relève d'abord les pages que Google connaît et celles qui vous amènent des visites. Les textes utiles sont repris, et chaque ancienne adresse renvoie vers la nouvelle page, pour ne pas perdre ce que votre site a gagné avec le temps." },
+      { t: "Refaire un site qui existe déjà", d: "Vos textes utiles sont repris, et chaque ancienne adresse renvoie vers la nouvelle page, pour ne pas perdre ce que votre site a gagné avec le temps.", lien: { href: "/services/refonte-site-internet", texte: "Comment se passe une refonte" } },
       { t: "Ce que Google lit dans un site 3D", d: "Google ne regarde pas l'animation, il lit la page. Les titres, les textes et les liens sont donc écrits dans le code dès le chargement, avec un titre et une description propres à chaque page. L'image en mouvement vient par-dessus." },
       { t: "Ce que je vous demande", d: "Un appel de 20 minutes, votre logo si vous en avez un, vos photos, et une réponse à chaque étape. Le délai de 7 à 14 jours dépend du nombre de pages et de la vitesse de vos retours." },
     ],
+  },
+  "refonte-site-internet": {
+    titre: "Refaire un site sans perdre ses visites",
+    points: [
+      { t: "Quand il vaut mieux ne pas tout refaire", d: "Ouvrez votre site sur votre téléphone et cherchez votre numéro, vos horaires et vos prestations. Si vous les trouvez en quelques secondes et que tout est exact, une correction suffit peut-être : un texte, une photo, un formulaire. Je vous le dis pendant l'appel." },
+      { t: "Ce qui fait perdre des visites", d: "Trois erreurs à éviter : supprimer des pages qui recevaient des visites, changer les adresses sans renvoi, et envoyer toutes les anciennes pages vers l'accueil. Google déconseille ce dernier raccourci : il déroute les visiteurs, et la page peut être traitée comme introuvable." },
+      { t: "Ce qui se passe sur Google après la bascule", d: "Google prévient que le classement peut varier pendant qu'il relit le site. Pour un site petit ou moyen, il parle de quelques semaines pour traiter la majorité des pages. Il conseille de garder les renvois au moins un an ; le mieux est de ne jamais les retirer.", lien: { href: "https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes?hl=fr", texte: "Les conseils de Google pour migrer un site" } },
+      { t: "Ce qui fait varier le prix d'une refonte", d: "Le nombre de pages à reprendre, les textes à réécrire, et les fonctions à reconstruire comme la prise de rendez-vous ou le paiement. Des textes à jour et des photos récentes allègent le travail.", lien: { href: "/blog/prix-site-vitrine", texte: "Combien coûte un site vitrine" } },
+      { t: "WordPress, Wix ou un ancien prestataire", d: "Je n'ai pas besoin de reprendre l'ancien outil. Il me faut surtout l'accès à votre nom de domaine, car c'est lui qui décide où mène votre adresse. S'il est enregistré au nom de quelqu'un d'autre, on règle ce point avant de commencer." },
+      { t: "Choisir le bon moment", d: "Comme les résultats peuvent bouger pendant quelques semaines, faites la bascule dans une période calme : l'hiver pour un paysagiste, et surtout pas novembre ou décembre pour une boutique de cadeaux." },
+    ],
+    tableau: {
+      titre: "Le tableau des adresses, préparé avant la bascule",
+      intro: "Chaque ancienne page a une décision écrite. Exemple avec un chauffagiste fictif.",
+      colonnes: ["Ancienne page", "Nouvelle page", "Pourquoi"],
+      lignes: [
+        ["/chaudiere.php", "/entretien-chaudiere", "Même sujet, texte remis à jour"],
+        ["/devis.html", "/contact", "Le formulaire de devis est dans la page contact"],
+        ["/douai.html et /lens.html", "/zone-intervention", "Deux pages presque identiques, réunies en une"],
+        ["/promo-2019.html", "Aucune", "Offre terminée, rien ne la remplace"],
+      ],
+    },
   },
   "referencement-seo": {
     titre: "Ce qui aide une entreprise locale à remonter sur Google",

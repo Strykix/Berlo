@@ -34,7 +34,7 @@ export default function Texte() {
         <li>Validez la fiche. C&apos;est Google qui choisit la méthode&nbsp;: une vidéo, un appel, un SMS, un e-mail ou un courrier. L&apos;examen prend jusqu&apos;à cinq jours ouvrés, parfois plus.</li>
         <li>Remplissez tout&nbsp;: catégorie, horaires, services, photos de votre travail. Google écrit que les fiches complètes et exactes ont plus de chances d&apos;apparaître.</li>
       </ol>
-      <p>Un piège fréquent quand on démarre&nbsp;: l&apos;adresse d&apos;un bureau virtuel, loué à une société de domiciliation, ne donne pas droit à une fiche.</p>
+      <p>Un piège fréquent quand on démarre&nbsp;: l&apos;adresse d&apos;un bureau virtuel, loué à une société de domiciliation, ne donne pas droit à une fiche. J&apos;ai détaillé ce cas, le travail à domicile et la vidéo de validation dans <Link href="/blog/creer-fiche-google">Créer une fiche Google</Link>.</p>
 
       <h2>Les avis, demandés au bon moment</h2>
       <p>Pour classer les fiches, Google cite trois critères&nbsp;: la pertinence, la distance et la notoriété. Vous ne déplacerez pas votre atelier, mais vous pouvez agir sur les avis. Google le dit clairement&nbsp;: plus vous en recevez, et plus ils sont bons, plus votre fiche monte.</p>

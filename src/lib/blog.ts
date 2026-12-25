@@ -21,6 +21,37 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    slug: "creer-fiche-google",
+    titre: "Créer une fiche Google : chez soi, en déplacement ou après un refus",
+    metaTitle: "Créer une fiche Google, avec ou sans local",
+    resume: "Qui y a droit, quelle adresse donner quand on travaille chez soi, comment filmer la vidéo de validation et que faire si la fiche est suspendue.",
+    objet: "tampon",
+    alt: "Tampon en bois posé sur la fiche d'un couvreur fictif, marquée « Validée » à l'encre rouge",
+    publie: "2026-12-25",
+    modifie: "2026-12-25",
+    minutes: 6,
+    service: { slug: "referencement-seo", texte: "Voir mon service de référencement" },
+    faq: [
+      { q: "Créer une fiche Google, est-ce payant ?", a: "Non, Google ne fait rien payer pour créer, valider ou garder une fiche. Un prestataire peut facturer son travail, à condition de vous dire par écrit que la fiche elle-même est gratuite." },
+      { q: "Peut-on avoir une fiche Google sans montrer son adresse ?", a: "Oui, si vous vous déplacez chez vos clients. Vous donnez votre adresse à Google, vous la masquez sur la fiche et vous indiquez jusqu'à 20 communes ou codes postaux." },
+      { q: "Combien de temps faut-il pour valider une fiche ?", a: "L'examen prend jusqu'à cinq jours ouvrés, parfois plus. Si Google vous envoie un code par courrier, il arrive en général sous 14 jours. Ne changez ni le nom, ni l'adresse, ni la catégorie en l'attendant, sinon le code ne marchera plus." },
+      { q: "Où trouver ma fiche une fois qu'elle existe ?", a: "Connectez-vous au compte Google qui l'a créée, puis cherchez « mon entreprise » sur Google, ou le nom de votre entreprise avec sa commune." },
+      { q: "Google My Business et la fiche Google, est-ce la même chose ?", a: "Oui. Google My Business est l'ancien nom. Google parle maintenant de fiche d'établissement, ou de Google Business Profile en anglais." },
+    ],
+    sources: [
+      { nom: "Google, qui a droit à une fiche d'établissement", url: "https://support.google.com/business/answer/13763036?hl=fr" },
+      { nom: "Google, les règles des fiches d'établissement", url: "https://support.google.com/business/answer/3038177?hl=fr" },
+      { nom: "Google, ajouter ou revendiquer une fiche", url: "https://support.google.com/business/answer/2911778?hl=fr" },
+      { nom: "Google, demander la propriété d'une fiche", url: "https://support.google.com/business/answer/4566671?hl=fr" },
+      { nom: "Google, les zones desservies", url: "https://support.google.com/business/answer/9157481?hl=fr" },
+      { nom: "Google, remplir et modifier une fiche", url: "https://support.google.com/business/answer/6331288?hl=fr" },
+      { nom: "Google, valider une fiche", url: "https://support.google.com/business/answer/7107242?hl=fr" },
+      { nom: "Google, la validation par vidéo", url: "https://support.google.com/business/answer/14271705?hl=fr" },
+      { nom: "Google, les fiches suspendues", url: "https://support.google.com/business/answer/4569145?hl=fr" },
+      { nom: "Google, les règles pour les prestataires", url: "https://support.google.com/business/answer/7353941?hl=fr" },
+    ],
+  },
+  {
     slug: "etre-visible-sur-google",
     titre: "Comment être visible sur Google quand on a une petite entreprise",
     metaTitle: "Comment être visible sur Google, étape par étape",

@@ -4,7 +4,7 @@ const euros = (n: number) => String(n).replace(/\B(?=(\d{3})+$)/g, "\u00a0") + "
 const PRIX_VITRINE = `À partir de ${euros(prices.site)} pour un site vitrine.`;
 
 /** Les objets photographiés par tools/objet/metiers.py, et la couleur sur laquelle chacun est posé. */
-export type Objet = "colis" | "niveau" | "pierres" | "creme" | "sonnette" | "etiquette" | "loupe" | "chrono" | "epingle" | "tampon";
+export type Objet = "colis" | "niveau" | "pierres" | "creme" | "sonnette" | "etiquette" | "loupe" | "chrono" | "epingle" | "tampon" | "badge" | "croquis" | "telephone" | "touches";
 export const fonds: Record<Objet, { couleur: string; ton: "clair" | "nuit" }> = {
   colis: { couleur: "#2459e6", ton: "nuit" },
   niveau: { couleur: "#ffd02e", ton: "clair" },
@@ -16,6 +16,10 @@ export const fonds: Record<Objet, { couleur: string; ton: "clair" | "nuit" }> = 
   chrono: { couleur: "#d9dce1", ton: "clair" },
   epingle: { couleur: "#9fd8d0", ton: "clair" },
   tampon: { couleur: "#c7dd6b", ton: "clair" },
+  badge: { couleur: "#ffd02e", ton: "clair" },
+  croquis: { couleur: "#f3b0c0", ton: "clair" },
+  telephone: { couleur: "#9fd8d0", ton: "clair" },
+  touches: { couleur: "#ff7a45", ton: "clair" },
 };
 
 /** Un type de site, avec sa page /sites/<slug> et sa place sur l'accueil. */

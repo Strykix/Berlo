@@ -12,7 +12,7 @@ const sources = {
   "/services": ["src/app/(studio)/services/[slug]/page.tsx", "src/lib/site.ts", "src/lib/approfondir.ts"],
   "/sites": ["src/app/(clair)/sites/[slug]/page.tsx", "src/lib/metiers.ts"],
   "/creation-site-internet-douai": ["src/app/(studio)/creation-site-internet-douai/page.tsx"],
-  "/loic-berger": ["src/app/(studio)/loic-berger/page.tsx", "src/lib/site.ts"],
+  "/loic-berger": ["src/app/(clair)/loic-berger/page.tsx", "src/lib/site.ts"],
   "/mentions-legales": ["src/app/(studio)/mentions-legales/page.tsx", "src/lib/site.ts"],
   "/politique-de-confidentialite": ["src/app/(studio)/politique-de-confidentialite/page.tsx", "src/lib/site.ts"],
   "/politique-cookies": ["src/app/(studio)/politique-cookies/page.tsx"],

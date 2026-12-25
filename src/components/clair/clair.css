@@ -65,12 +65,17 @@
 .bl-une h2 { font-size: clamp(38px, 5vw, 84px); }
 .bl-une p { margin: 20px 0 0; max-width: 28em; font-size: clamp(17px, 1.35vw, 21px); line-height: 1.45; }
 .bl-deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.bl-deux > a { position: relative; min-height: min(92svh, 780px); padding: 36px var(--marge); overflow: hidden; }
+.bl-deux > * { position: relative; min-height: min(92svh, 780px); padding: 36px var(--marge); overflow: hidden; }
 .bl-deux h2 { font-size: clamp(32px, 3.4vw, 58px); max-width: 11em; }
 .bl-deux p { margin: 16px 0 0; max-width: 26em; font-size: clamp(17px, 1.25vw, 20px); line-height: 1.45; }
 .bl-deux img { position: absolute; left: 50%; bottom: -3%; width: min(96%, 58svh); height: auto; translate: -50% 0; }
 /* un nombre impair d'articles : le dernier prend toute la largeur au lieu de laisser un trou */
 .bl-deux > a:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+/* ---------- à propos ---------- */
+.ap-tete h1 { font-size: clamp(56px, 9vw, 150px); }
+.ap-tete > img { right: 0; top: auto; bottom: 0; width: auto; max-width: 48vw; height: calc(100% - 104px); object-fit: contain; object-position: right bottom; translate: none; }
+.ap-liens { display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* ---------- un article ---------- */
 .cl-signature { display: flex; align-items: center; gap: 14px; margin: 0; font-size: 17px; line-height: 1.35; }
@@ -103,6 +108,8 @@
   .cl-tete .lead { max-width: 32em; }
   .cl-tete h1 { font-size: clamp(40px, 12vw, 84px); }
   .cl-tete > img { position: static; justify-self: center; width: min(100%, 560px); translate: none; margin-top: -10px; }
+  .ap-tete h1 { font-size: clamp(56px, 17.5vw, 128px); }
+  .ap-tete > img { justify-self: end; width: min(94%, 520px); max-width: none; height: auto; margin: 30px -16px 0 0; }
   .cl-gestes, .cl-exemple { grid-template-columns: minmax(0, 1fr); }
   .cl-gestes > h2 { position: static; }
   .cl-bandes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -114,7 +121,7 @@
   .bl-une > div { width: auto; }
   .bl-une img { position: static; justify-self: center; width: min(100%, 520px); translate: none; }
   .bl-deux { grid-template-columns: minmax(0, 1fr); }
-  .bl-deux > a { min-height: 0; padding: 30px 16px 0; }
+  .bl-deux > * { min-height: 0; padding: 30px 16px 0; }
   .bl-deux img { position: static; display: block; width: min(100%, 460px); margin: 0 auto; translate: none; }
   .cl-article { padding-top: 60px; font-size: 19px; }
 }

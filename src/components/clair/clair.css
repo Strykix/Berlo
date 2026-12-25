@@ -47,8 +47,7 @@
 .cl-bandes > a { position: relative; display: block; min-height: 400px; padding: 28px 24px; overflow: hidden; color: var(--encre); }
 .cl-bandes > a[data-ton="nuit"] { color: #fff; }
 .cl-bandes strong { position: relative; z-index: 1; display: block; font-size: clamp(26px, 2.2vw, 36px); font-weight: 600; letter-spacing: -.05em; line-height: 1.04; text-wrap: balance; }
-.cl-bandes img { position: absolute; left: 50%; bottom: -8px; width: min(118%, 420px); max-width: none; height: auto; translate: -50% 0; transition: translate .5s cubic-bezier(.2, .9, .2, 1); }
-.cl-bandes > a:hover img { translate: -50% -14px; }
+.cl-bandes img { position: absolute; left: 50%; bottom: -8px; width: min(118%, 420px); max-width: none; height: auto; translate: -50% 0; }
 
 /* ---------- l'appel ---------- */
 .cl-appel { display: grid; justify-items: start; gap: 26px; padding: 16svh var(--marge); background: #000; color: #fff; }
@@ -61,8 +60,7 @@
 .bl-titre p { margin: 24px 0 0; max-width: 30em; font-size: clamp(18px, 1.6vw, 24px); line-height: 1.4; color: var(--gris); }
 .bl-une { position: relative; display: grid; align-items: end; min-height: min(76svh, 720px); padding: 40px var(--marge); overflow: hidden; }
 .bl-une[data-ton="nuit"] { color: #fff; }
-.bl-une img { position: absolute; right: 0; top: 50%; width: min(56vw, 800px); height: auto; translate: 0 -50%; transition: translate .5s cubic-bezier(.2, .9, .2, 1); }
-.bl-une:hover img { translate: 0 calc(-50% - 14px); }
+.bl-une img { position: absolute; right: 0; top: 50%; width: min(56vw, 800px); height: auto; translate: 0 -50%; }
 .bl-une > div { position: relative; z-index: 1; width: min(52vw, 760px); }
 .bl-une h2 { font-size: clamp(38px, 5vw, 84px); }
 .bl-une p { margin: 20px 0 0; max-width: 28em; font-size: clamp(17px, 1.35vw, 21px); line-height: 1.45; }
@@ -70,8 +68,7 @@
 .bl-deux > a { position: relative; min-height: min(92svh, 780px); padding: 36px var(--marge); overflow: hidden; }
 .bl-deux h2 { font-size: clamp(32px, 3.4vw, 58px); max-width: 11em; }
 .bl-deux p { margin: 16px 0 0; max-width: 26em; font-size: clamp(17px, 1.25vw, 20px); line-height: 1.45; }
-.bl-deux img { position: absolute; left: 50%; bottom: -3%; width: min(96%, 58svh); height: auto; translate: -50% 0; transition: translate .5s cubic-bezier(.2, .9, .2, 1); }
-.bl-deux > a:hover img { translate: -50% -14px; }
+.bl-deux img { position: absolute; left: 50%; bottom: -3%; width: min(96%, 58svh); height: auto; translate: -50% 0; }
 /* un nombre impair d'articles : le dernier prend toute la largeur au lieu de laisser un trou */
 .bl-deux > a:last-child:nth-child(odd) { grid-column: 1 / -1; }
 

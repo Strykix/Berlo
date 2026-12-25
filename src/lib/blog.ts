@@ -21,6 +21,35 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    slug: "etre-visible-sur-google",
+    titre: "Comment être visible sur Google quand on a une petite entreprise",
+    metaTitle: "Comment être visible sur Google, étape par étape",
+    resume: "La fiche Google, les avis, puis une page par service : dans quel ordre s'y prendre, ce qui est gratuit et ce que personne ne peut vous vendre.",
+    objet: "epingle",
+    alt: "Épingle rouge plantée au croisement de deux rues, sur un plan de ville déplié",
+    publie: "2026-12-25",
+    modifie: "2026-12-25",
+    minutes: 6,
+    service: { slug: "referencement-seo", texte: "Voir mon service de référencement" },
+    faq: [
+      { q: "Peut-on être visible sur Google sans site internet ?", a: "Oui, avec une fiche Google validée. Elle peut sortir sur votre nom et sur votre métier, près de chez vous. Un site devient utile quand vous voulez répondre à plusieurs recherches, montrer votre travail ou toucher des clients plus éloignés." },
+      { q: "Comment être visible sur Google gratuitement ?", a: "La fiche Google, les avis et la Search Console ne coûtent rien. Ils demandent du temps, surtout au début, puis un peu d'attention chaque semaine pour les avis, les photos et les horaires." },
+      { q: "Comment être premier sur Google ?", a: "Personne ne peut le garantir, Google le dit lui-même. Vous pouvez mettre toutes les chances de votre côté : une fiche complète, des avis récents, et une page précise pour chaque service que vos clients recherchent." },
+      { q: "Pourquoi mon site n'apparaît-il pas sur Google ?", a: "Soit Google ne connaît pas encore vos pages, soit il les a écartées, soit d'autres répondent mieux à la recherche. Tapez site: suivi de votre adresse pour le savoir, puis regardez le rapport des pages dans la Search Console." },
+    ],
+    sources: [
+      { nom: "Google, ce qui détermine le classement local", url: "https://support.google.com/business/answer/7091?hl=fr" },
+      { nom: "Google, ajouter ou revendiquer une fiche d'établissement", url: "https://support.google.com/business/answer/2911778?hl=fr" },
+      { nom: "Google, valider une fiche d'établissement", url: "https://support.google.com/business/answer/7107242?hl=fr" },
+      { nom: "Google, les règles des fiches d'établissement", url: "https://support.google.com/business/answer/3038177?hl=fr" },
+      { nom: "Google, obtenir des avis", url: "https://support.google.com/business/answer/3474122?hl=fr" },
+      { nom: "Google Search Central, bien débuter en référencement", url: "https://developers.google.com/search/docs/fundamentals/seo-starter-guide?hl=fr" },
+      { nom: "Google Search Central, faut-il faire appel à un référenceur ?", url: "https://developers.google.com/search/docs/fundamentals/do-i-need-seo?hl=fr" },
+      { nom: "Google Search Central, demander l'examen d'une page", url: "https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl?hl=fr" },
+      { nom: "Google Search Central, pratiques abusives", url: "https://developers.google.com/search/docs/essentials/spam-policies?hl=fr" },
+    ],
+  },
+  {
     slug: "site-3d-rapide-mobile",
     titre: "Mon site 3D saccadait sur Android : ce que j'ai changé",
     metaTitle: "Site 3D rapide sur mobile : ce que j'ai corrigé",

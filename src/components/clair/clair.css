@@ -72,6 +72,8 @@
 .bl-deux p { margin: 16px 0 0; max-width: 26em; font-size: clamp(17px, 1.25vw, 20px); line-height: 1.45; }
 .bl-deux img { position: absolute; left: 50%; bottom: -3%; width: min(96%, 58svh); height: auto; translate: -50% 0; transition: translate .5s cubic-bezier(.2, .9, .2, 1); }
 .bl-deux > a:hover img { translate: -50% -14px; }
+/* un nombre impair d'articles : le dernier prend toute la largeur au lieu de laisser un trou */
+.bl-deux > a:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
 /* ---------- un article ---------- */
 .cl-signature { display: flex; align-items: center; gap: 14px; margin: 0; font-size: 17px; line-height: 1.35; }
